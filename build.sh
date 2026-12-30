@@ -6,15 +6,43 @@ cd "$(dirname "$0")"
 OS="$(uname -s)"
 case "$OS" in
   Darwin)
-    export MACOSX_DEPLOYMENT_TARGET=14.4
     LIB_NAME="libvoice.dylib"
+    ;;
+  Linux)
+    LIB_NAME="libvoice.so"
+    ;;
+  *)
+    LIB_NAME="libvoice.so"
+    ;;
+esac
+
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+if ! "$PYTHON_BIN" -c 'import psutil' 2>/dev/null; then
+  if [ -x ".venv/bin/python" ] && ".venv/bin/python" -c 'import psutil' 2>/dev/null; then
+    PYTHON_BIN=".venv/bin/python"
+  fi
+fi
+
+# Admit and bound the build BEFORE compiling or writing any artifacts.
+# Fresh checkouts without an existing library use --bootstrap for bounded
+# supervision until the Love library is built.
+if [ -z "${VL_GUARD_PID:-}" ]; then
+  if [ -e "$LIB_NAME" ]; then
+    exec "$PYTHON_BIN" -B resource_guard.py --build --seconds 240 -- "./$(basename "$0")" "$@"
+  else
+    exec "$PYTHON_BIN" -B resource_guard.py --build --bootstrap --seconds 240 -- "./$(basename "$0")" "$@"
+  fi
+fi
+
+case "$OS" in
+  Darwin)
+    export MACOSX_DEPLOYMENT_TARGET=14.4
     TARGET_FLAGS="--target macos-arm64 --release"
     if [ -x /opt/homebrew/opt/llvm@20/bin/clang ]; then
       export BLOOD_CC="${BLOOD_CC:-/opt/homebrew/opt/llvm@20/bin/clang}"
     fi
     ;;
   Linux)
-    LIB_NAME="libvoice.so"
     if command -v clang >/dev/null 2>&1; then
       CC_FOR_C="${BLOOD_CC:-clang}"
       TARGET_FLAGS="--release"
@@ -27,26 +55,36 @@ case "$OS" in
       CC_FOR_C="$BLOOD_CC"
       TARGET_FLAGS="--dev --opt 3"
     fi
-    "$CC_FOR_C" -O3 -march=native -fPIC -c core/tensor_portable.c -o core/tensor_portable.o
-    ar rcs core/libvl_portable.a core/tensor_portable.o
-    rm -f core/tensor_portable.o
+    # Portable C kernel target:
+    # - VOICE_PORTABLE_ARCH=native (default): host-only build (-march=native; enables AVX2+FMA if supported)
+    # - VOICE_PORTABLE_ARCH=generic: portable scalar ISO C11 build (no host-specific ISA instructions)
+    PORTABLE_ARCH="${VOICE_PORTABLE_ARCH:-native}"
+    case "$PORTABLE_ARCH" in
+      native)
+        PORTABLE_CFLAGS="-O3 -march=native -fPIC"
+        ;;
+      generic)
+        PORTABLE_CFLAGS="-O3 -fPIC -DVL_PORTABLE_SCALAR=1"
+        ;;
+      *)
+        echo "Unsupported VOICE_PORTABLE_ARCH: $PORTABLE_ARCH (expected 'native' or 'generic')" >&2
+        exit 2
+        ;;
+    esac
+    TMP_OBJ="core/tensor_portable.$$.o"
+    TMP_ARC="core/libvl_portable.$$.a"
+    trap 'rm -f "$TMP_OBJ" "$TMP_ARC"' EXIT INT TERM
+    # shellcheck disable=SC2086
+    "$CC_FOR_C" $PORTABLE_CFLAGS -c core/tensor_portable.c -o "$TMP_OBJ"
+    ar rcs "$TMP_ARC" "$TMP_OBJ"
+    rm -f "$TMP_OBJ"
+    mv -f "$TMP_ARC" core/libvl_portable.a
+    trap - EXIT INT TERM
     ;;
   *)
-    LIB_NAME="libvoice.so"
     TARGET_FLAGS="--release"
     ;;
 esac
-
-PYTHON_BIN="${PYTHON_BIN:-python3}"
-if ! "$PYTHON_BIN" -c 'import psutil' 2>/dev/null; then
-  if [ -x ".venv/bin/python" ] && ".venv/bin/python" -c 'import psutil' 2>/dev/null; then
-    PYTHON_BIN=".venv/bin/python"
-  fi
-fi
-
-if [ -z "${VL_GUARD_PID:-}" ] && [ -e "$LIB_NAME" ]; then
-    exec "$PYTHON_BIN" -B resource_guard.py --build --seconds 240 -- "./$(basename "$0")" "$@"
-fi
 
 if [ -z "${LOVE_BIN:-}" ]; then
   if command -v lovec >/dev/null 2>&1; then
