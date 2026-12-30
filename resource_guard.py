@@ -3,10 +3,18 @@ import os,sys,time,signal,subprocess,ctypes,fcntl,json,contextlib
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-LOCKS=Path.home()/'Library/Caches/VoiceLab'
+LOCKS=(Path.home()/'Library/Caches/VoiceLab') if sys.platform=='darwin' else (Path(os.environ.get('XDG_CACHE_HOME',Path.home()/'.cache'))/'VoiceLab')
 ENV={name:'1' for name in ('OMP_NUM_THREADS','OMP_THREAD_LIMIT','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS',
     'BLIS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','RAYON_NUM_THREADS','BLOOD_JOBS','BLOOD_THREADS','BLOOD_JOBSERVER_SLOTS')}
 os.environ.update(ENV)
+def voice_library():
+    override=os.environ.get('VOICE_LIB')
+    if override:return Path(override)
+    names=('libvoice.dylib',) if sys.platform=='darwin' else ('voice.dll','libvoice.dll') if os.name=='nt' else ('libvoice.so','libvoice.dylib')
+    for name in names:
+        p=ROOT/name
+        if p.exists():return p
+    return ROOT/names[0]
 def native_live():
     return os.environ.get('VL_NATIVE')=='1' and not os.environ.get('VL_GUARD_PID')
 def trim():
@@ -43,7 +51,7 @@ def enter():
     os.execv(sys.executable,[sys.executable,'-B',str(ROOT/'resource_guard.py'),'--',sys.executable,'-B',str(path),*sys.argv[1:]])
 
 def policy():
-    lib=ctypes.CDLL(str(ROOT/'libvoice.dylib'))
+    lib=ctypes.CDLL(str(voice_library()))
     watch=lib.voice_watch
     watch.argtypes=[ctypes.c_float]+[ctypes.c_int32]*4
     watch.restype=ctypes.c_int32
@@ -211,8 +219,14 @@ def supervise(command,seconds,report,build=False):
                 with contextlib.suppress(subprocess.TimeoutExpired):proc.wait(timeout=.25)
                 if any(p.is_running() for p in owned):time.sleep(.12)
         proc.wait()
-        if len(owned)>1:psutil.wait_procs(list(owned),timeout=.4)
-        survivors=[p.pid for p in owned if p.is_running() and p.status()!=psutil.STATUS_ZOMBIE]
+        if len(owned)>1:
+            for p in list(owned):
+                if p.pid!=proc.pid:
+                    with contextlib.suppress(psutil.Error,OSError):p.wait(timeout=.2)
+        survivors=[]
+        for p in owned:
+            with contextlib.suppress(psutil.Error):
+                if p.is_running() and p.status()!=psutil.STATUS_ZOMBIE:survivors.append(p.pid)
         if survivors:rc=72
         if samples:
             stats=dict(return_code=rc,reason=['exit','cancel','timeout','cpu','memory','live'][why],
