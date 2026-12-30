@@ -19,9 +19,8 @@ resource_guard.enter()
 
 import numpy as np
 
-from live_room import Room, love, read
+from live_room import Room, duet_withheld_state, love, read, update_duet_features
 from meetings import summarize
-import overlap_runtime as ov
 
 ROOT = Path(__file__).resolve().parent
 
@@ -78,56 +77,20 @@ def extract_and_cache(meeting_name, clips, cache_dir):
                     l["identity"] for l in e["lanes"] if l.get("display") and l["identity"] is not None
                 )
                 xs, qs = r.engine.last if r.engine.last else ([], [])
-                room_p = np.zeros(3, "f")
-                if e.get("room", {}).get("available"):
-                    room_p[0] = float(e["room"].get("zero", 0.0))
-                    room_p[1] = float(e["room"].get("single", 0.0))
-                    room_p[2] = float(e["room"].get("overlap", 0.0))
-                m = np.zeros(31, "f")
                 n_src = len(qs)
                 feat_mat = np.zeros((n_spk, 52), "f")
-                has_feat = False
                 qa = np.zeros(384, "f")
                 qb = np.zeros(384, "f")
                 tail_q = np.zeros(384, "f")
-                if n_src in (1, 2) and 2 <= n_spk <= 7:
-                    m[0] = float(n_src)
-                    m[1] = float(e["window_ms"]) / 2500.0
-                    m[2] = min(1.0, max(0.0, float(room_p[0])))
-                    m[3] = min(1.0 - m[2], max(0.0, float(room_p[2])))
-                    lrms = e.get("lane_rms") or []
-                    if len(lrms) == 2 and max(lrms) > 1e-8:
-                        hi = max(lrms)
-                        m[17] = float(lrms[0]) / hi
-                        m[18] = float(lrms[1]) / hi
-                    else:
-                        m[17] = m[18] = 1.0
-                    act = e["activity"]
-                    for idx, k in enumerate(love.STATS):
-                        m[19 + idx] = float(act[k])
-                    m[26] = float(e.get("correlation", 0.0))
-                    fresh = e.get("overlap_review", {}).get("fresh")
-                    if fresh and len(fresh) == 4:
-                        m[27:31] = [float(v) for v in fresh]
-                    elif n_src == 2 and len(xs) == 2:
-                        en = np.zeros(4, "f")
-                        if ov.energy(xs[0], xs[1], en):
-                            m[27:31] = en
-                    else:
-                        m[27:31] = [1.0, 1.0, 1.0, 0.0]
-
-                    qa[:] = qs[0]
-                    qb[:] = qs[1] if n_src == 2 else qs[0]
-                    if e.get("recent_embedding_f32"):
-                        tail_q[:] = np.frombuffer(base64.b64decode(e["recent_embedding_f32"]), "<f4")
-                    else:
-                        tail_q[:] = qs[0]
-                    out_f = np.zeros(n_spk * 52, "f")
-                    if love.duet_features(db, qa, qb, tail_q, m, hist, out_f) == 1:
-                        feat_mat[:] = out_f.reshape(n_spk, 52)
-                        has_feat = True
-                else:
-                    hist.fill(0)
+                feats_res, m, qa_r, qb_r, tail_r = update_duet_features(db, e, xs, qs, r._last_recent_vec, hist)
+                has_feat = feats_res is not None
+                if has_feat:
+                    feat_mat[:] = feats_res
+                    qa[:] = qa_r
+                    qb[:] = qb_r
+                    tail_q[:] = tail_r
+                blocked_hop, withheld_ids, blocked_lanes = duet_withheld_state(e)
+                lane_ids = [l.get("identity") for l in (e.get("lanes") or [])]
 
                 feats_list.append(feat_mat)
                 qa_list.append(qa)
@@ -140,11 +103,15 @@ def extract_and_cache(meeting_name, clips, cache_dir):
                         hop=i,
                         truth=truth,
                         base_labels=base_labels,
+                        lane_ids=lane_ids,
                         active=int(e["active"]),
                         n_src=n_src,
                         has_feat=has_feat,
                         room_zero=float(m[2]),
                         room_both=float(m[3]),
+                        blocked_hop=blocked_hop,
+                        withheld_ids=sorted(withheld_ids),
+                        blocked_lanes=sorted(blocked_lanes),
                     )
                 )
     finally:
@@ -253,7 +220,7 @@ def evaluate_meeting(mt, w_raw, thresholds, replace_db=None, replace_labels=None
         if replace_db is not None:
             base = []
             feats = None
-            if rec["n_src"] == 2 and rec["has_feat"]:
+            if rec["n_src"] in (1, 2) and rec["has_feat"]:
                 fbuf = np.zeros(len(labels) * 52, "f")
                 if love.duet_features(db, mt["qa"][idx], mt["qb"][idx], mt["tail"][idx], mt["meta"][idx], hist, fbuf) == 1:
                     feats = fbuf.reshape(len(labels), 52)
@@ -276,7 +243,15 @@ def evaluate_meeting(mt, w_raw, thresholds, replace_db=None, replace_labels=None
             )
             if dec == 2:
                 pair = sorted([labels[int(out[0])], labels[int(out[1])]])
-                if set(base) <= set(pair) and len(base) < 2:
+                lane0 = int(feats[int(out[0]), 51])
+                ordered = [labels[int(out[0])], labels[int(out[1])]] if lane0 == 0 else [labels[int(out[1])], labels[int(out[0])]]
+                blocked_hop = bool(rec.get("blocked_hop", False))
+                withheld_ids = set(rec.get("withheld_ids") or [])
+                blocked_lanes = set(rec.get("blocked_lanes") or [])
+                lane_ids = rec.get("lane_ids") or [None, None]
+                target_lanes = [j for j in range(min(2, len(lane_ids))) if lane_ids[j] != ordered[j]]
+                blocked = blocked_hop or bool(set(pair) & withheld_ids) or any(j in blocked_lanes for j in target_lanes)
+                if not blocked and set(base) <= set(pair) and len(base) < 2:
                     chosen = pair
                     active = max(active, 2)
                     gd_adds += 1

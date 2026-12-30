@@ -199,7 +199,8 @@ function renderEvent(msg) {
 function renderTelemetry(t, rss) {
   if (!t || !t.available) return;
   $('p5095').textContent = `${t.p50_ms.toFixed(1)} / ${t.p95_ms.toFixed(1)} ms`;
-  $('maxMiss').textContent = `${t.max_ms.toFixed(1)} ms / ${t.deadline_misses}`;
+  const overBudget = t.compute_over_budget_hops ?? t.deadline_misses ?? 0;
+  $('maxMiss').textContent = `${t.max_ms.toFixed(1)} ms / ${overBudget}`;
   $('routesVal').textContent = `${t.routes.solo} / ${t.routes.overlap} / ${t.routes.quiet} / ${t.routes.pending}`;
   $('ovStats').textContent = `${t.two_active_hops} / ${t.overlap_plan_triggers} / ${t.flagged_hops}`;
   $('top1Val').textContent = `${t.mean_top1_pct.toFixed(1)}%`;

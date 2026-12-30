@@ -1,0 +1,1960 @@
+{
+  "bns001": {
+    "diagnostics_on_vs_off_parity": {
+      "total_hops": 160,
+      "mismatches": 0,
+      "sample_diffs": []
+    },
+    "shadow_vs_active_overlap_mismatches": 0,
+    "paced_shadow": {
+      "meeting": "ICSI-Bns001",
+      "gallery": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "omitted_speaker": null,
+      "diagnostics": true,
+      "paced": true,
+      "use_duet_gd": false,
+      "duet_gd_shadow": true,
+      "combined_baseline_score": {
+        "frames": 160,
+        "count_ok": 123,
+        "overcount": 34,
+        "undercount": 3,
+        "quiet": 47,
+        "quiet_ok": 20,
+        "overlap": 22,
+        "overlap_ok": 19,
+        "speaker_frames": 135,
+        "correct_labels": 119,
+        "false_labels": 22,
+        "missed_labels": 16,
+        "exact": 113,
+        "out_of_scope": 0,
+        "both_labels": 17,
+        "enrolled": 135,
+        "known_overlap": 22,
+        "unknown_frames": 0,
+        "false_on_unknown": 0
+      },
+      "combined_shadow_gd_score": {
+        "frames": 160,
+        "count_ok": 123,
+        "overcount": 34,
+        "undercount": 3,
+        "quiet": 47,
+        "quiet_ok": 20,
+        "overlap": 22,
+        "overlap_ok": 19,
+        "speaker_frames": 135,
+        "correct_labels": 120,
+        "false_labels": 22,
+        "missed_labels": 15,
+        "exact": 114,
+        "out_of_scope": 0,
+        "both_labels": 18,
+        "enrolled": 135,
+        "known_overlap": 22,
+        "unknown_frames": 0,
+        "false_on_unknown": 0
+      },
+      "eligible_promotions": [
+        {
+          "clip": "overlap",
+          "hop": 14,
+          "audio_ms": 3750,
+          "truth": [
+            "0",
+            "3"
+          ],
+          "base": [
+            "0"
+          ],
+          "proposed": [
+            "0",
+            "3"
+          ]
+        }
+      ],
+      "blocked_by_withheld": [
+        {
+          "clip": "overlap",
+          "hop": 17,
+          "audio_ms": 4500,
+          "truth": [
+            "3"
+          ],
+          "base": [
+            "3"
+          ],
+          "proposed": [
+            "0",
+            "3"
+          ],
+          "blocked_ids": [
+            "0"
+          ],
+          "blocked_lanes": [
+            1
+          ],
+          "blocked_hop": false
+        }
+      ],
+      "clips": {
+        "fixed": {
+          "hops": 80,
+          "gaps": 0,
+          "dropped_samples": 0,
+          "compute_p95_ms": 897.58,
+          "compute_over_budget_hops": 16,
+          "scheduled_p95_ms": 4041.2,
+          "scheduled_deadline_misses": 70,
+          "baseline_score": {
+            "frames": 80,
+            "count_ok": 67,
+            "overcount": 13,
+            "undercount": 0,
+            "quiet": 24,
+            "quiet_ok": 12,
+            "overlap": 2,
+            "overlap_ok": 2,
+            "speaker_frames": 58,
+            "correct_labels": 53,
+            "false_labels": 10,
+            "missed_labels": 5,
+            "exact": 63,
+            "out_of_scope": 0,
+            "both_labels": 1,
+            "enrolled": 58,
+            "known_overlap": 2,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "shadow_gd_score": {
+            "frames": 80,
+            "count_ok": 67,
+            "overcount": 13,
+            "undercount": 0,
+            "quiet": 24,
+            "quiet_ok": 12,
+            "overlap": 2,
+            "overlap_ok": 2,
+            "speaker_frames": 58,
+            "correct_labels": 53,
+            "false_labels": 10,
+            "missed_labels": 5,
+            "exact": 63,
+            "out_of_scope": 0,
+            "both_labels": 1,
+            "enrolled": 58,
+            "known_overlap": 2,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "shadow_proposals": [],
+          "love_telemetry": {
+            "available": true,
+            "hops": 80,
+            "routes": {
+              "solo": 62,
+              "overlap": 12,
+              "quiet": 2,
+              "pending": 4,
+              "turn": 0
+            },
+            "compute_clock": {
+              "budget_ms": 250.0,
+              "over_budget_hops": 16,
+              "mean_ms": 268.053,
+              "p50_ms": 208.558,
+              "p95_ms": 897.097,
+              "max_ms": 1034.008
+            },
+            "scheduled_clock": {
+              "available": true,
+              "deadline_ms": 250.0,
+              "deadline_misses": 70,
+              "mean_ms": 2694.194,
+              "p50_ms": 3006.596,
+              "p95_ms": 4039.07,
+              "max_ms": 4129.164
+            },
+            "stream_integrity": {
+              "gap_hops": 0,
+              "dropped_samples": 0
+            },
+            "compute_over_budget_hops": 16,
+            "scheduled_deadline_misses": 70,
+            "overlap_plan_triggers": 2,
+            "two_active_hops": 3,
+            "mean_ms": 268.053,
+            "p50_ms": 208.558,
+            "p95_ms": 897.097,
+            "max_ms": 1034.008,
+            "mean_top1_pct": 61.21,
+            "mean_margin_pct": 38.61,
+            "flagged_hops": 6
+          }
+        },
+        "overlap": {
+          "hops": 80,
+          "gaps": 0,
+          "dropped_samples": 0,
+          "compute_p95_ms": 922.55,
+          "compute_over_budget_hops": 49,
+          "scheduled_p95_ms": 23353.87,
+          "scheduled_deadline_misses": 78,
+          "baseline_score": {
+            "frames": 80,
+            "count_ok": 56,
+            "overcount": 21,
+            "undercount": 3,
+            "quiet": 23,
+            "quiet_ok": 8,
+            "overlap": 20,
+            "overlap_ok": 17,
+            "speaker_frames": 77,
+            "correct_labels": 66,
+            "false_labels": 12,
+            "missed_labels": 11,
+            "exact": 50,
+            "out_of_scope": 0,
+            "both_labels": 16,
+            "enrolled": 77,
+            "known_overlap": 20,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "shadow_gd_score": {
+            "frames": 80,
+            "count_ok": 56,
+            "overcount": 21,
+            "undercount": 3,
+            "quiet": 23,
+            "quiet_ok": 8,
+            "overlap": 20,
+            "overlap_ok": 17,
+            "speaker_frames": 77,
+            "correct_labels": 67,
+            "false_labels": 12,
+            "missed_labels": 10,
+            "exact": 51,
+            "out_of_scope": 0,
+            "both_labels": 17,
+            "enrolled": 77,
+            "known_overlap": 20,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "shadow_proposals": [
+            {
+              "clip": "overlap",
+              "hop": 1,
+              "audio_ms": 500,
+              "truth": [
+                "0",
+                "6"
+              ],
+              "labels": [
+                "0",
+                "6"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "6"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "6"
+                ],
+                "ordered": [
+                  "6",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 2,
+              "audio_ms": 750,
+              "truth": [
+                "0",
+                "6"
+              ],
+              "labels": [
+                "0",
+                "6"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "6"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "6"
+                ],
+                "ordered": [
+                  "6",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 3,
+              "audio_ms": 1000,
+              "truth": [
+                "0",
+                "6"
+              ],
+              "labels": [
+                "0",
+                "6"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "6"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "6"
+                ],
+                "ordered": [
+                  "6",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 14,
+              "audio_ms": 3750,
+              "truth": [
+                "0",
+                "3"
+              ],
+              "labels": [
+                "0"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "3"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "3"
+                ],
+                "ordered": [
+                  "3",
+                  "0"
+                ],
+                "eligible": true,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 15,
+              "audio_ms": 4000,
+              "truth": [
+                "0",
+                "3"
+              ],
+              "labels": [
+                "0",
+                "3"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "3"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "3"
+                ],
+                "ordered": [
+                  "3",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 16,
+              "audio_ms": 4250,
+              "truth": [
+                "0",
+                "3"
+              ],
+              "labels": [
+                "0",
+                "3"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "3"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "3"
+                ],
+                "ordered": [
+                  "3",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 17,
+              "audio_ms": 4500,
+              "truth": [
+                "3"
+              ],
+              "labels": [
+                "3"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "3"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "3"
+                ],
+                "ordered": [
+                  "3",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": true,
+                "blocked_ids": [
+                  "0"
+                ],
+                "blocked_lanes": [
+                  1
+                ],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 18,
+              "audio_ms": 4750,
+              "truth": [
+                "0",
+                "3"
+              ],
+              "labels": [
+                "0",
+                "3"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "3"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "3"
+                ],
+                "ordered": [
+                  "3",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 65,
+              "audio_ms": 16500,
+              "truth": [
+                "0",
+                "6"
+              ],
+              "labels": [
+                "0",
+                "6"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "6"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "6"
+                ],
+                "ordered": [
+                  "6",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 66,
+              "audio_ms": 16750,
+              "truth": [
+                "0",
+                "6"
+              ],
+              "labels": [
+                "0",
+                "6"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "6"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "6"
+                ],
+                "ordered": [
+                  "6",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 67,
+              "audio_ms": 17000,
+              "truth": [
+                "0",
+                "6"
+              ],
+              "labels": [
+                "0",
+                "6"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "0",
+                "6"
+              ],
+              "shadow": {
+                "pair": [
+                  "0",
+                  "6"
+                ],
+                "ordered": [
+                  "6",
+                  "0"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            }
+          ],
+          "love_telemetry": {
+            "available": true,
+            "hops": 80,
+            "routes": {
+              "solo": 28,
+              "overlap": 50,
+              "quiet": 0,
+              "pending": 1,
+              "turn": 1
+            },
+            "compute_clock": {
+              "budget_ms": 250.0,
+              "over_budget_hops": 49,
+              "mean_ms": 540.67,
+              "p50_ms": 492.63,
+              "p95_ms": 922.386,
+              "max_ms": 979.516
+            },
+            "scheduled_clock": {
+              "available": true,
+              "deadline_ms": 250.0,
+              "deadline_misses": 78,
+              "mean_ms": 12251.713,
+              "p50_ms": 14187.851,
+              "p95_ms": 23330.016,
+              "max_ms": 23967.547
+            },
+            "stream_integrity": {
+              "gap_hops": 0,
+              "dropped_samples": 0
+            },
+            "compute_over_budget_hops": 49,
+            "scheduled_deadline_misses": 78,
+            "overlap_plan_triggers": 7,
+            "two_active_hops": 24,
+            "mean_ms": 540.67,
+            "p50_ms": 492.63,
+            "p95_ms": 922.386,
+            "max_ms": 979.516,
+            "mean_top1_pct": 55.35,
+            "mean_margin_pct": 32.65,
+            "flagged_hops": 17
+          }
+        }
+      }
+    }
+  },
+  "bdb001_separate_room": {
+    "diagnostics_on_vs_off_parity": {
+      "total_hops": 160,
+      "mismatches": 0,
+      "sample_diffs": []
+    },
+    "paced_shadow": {
+      "meeting": "ICSI-Bdb001",
+      "gallery": [
+        "0",
+        "2",
+        "3",
+        "5"
+      ],
+      "omitted_speaker": null,
+      "diagnostics": true,
+      "paced": true,
+      "use_duet_gd": false,
+      "duet_gd_shadow": true,
+      "combined_baseline_score": {
+        "frames": 160,
+        "count_ok": 131,
+        "overcount": 14,
+        "undercount": 15,
+        "quiet": 19,
+        "quiet_ok": 10,
+        "overlap": 31,
+        "overlap_ok": 16,
+        "speaker_frames": 172,
+        "correct_labels": 132,
+        "false_labels": 14,
+        "missed_labels": 40,
+        "exact": 114,
+        "out_of_scope": 0,
+        "both_labels": 6,
+        "enrolled": 162,
+        "known_overlap": 23,
+        "unknown_frames": 2,
+        "false_on_unknown": 0
+      },
+      "combined_shadow_gd_score": {
+        "frames": 160,
+        "count_ok": 131,
+        "overcount": 14,
+        "undercount": 15,
+        "quiet": 19,
+        "quiet_ok": 10,
+        "overlap": 31,
+        "overlap_ok": 16,
+        "speaker_frames": 172,
+        "correct_labels": 133,
+        "false_labels": 14,
+        "missed_labels": 39,
+        "exact": 115,
+        "out_of_scope": 0,
+        "both_labels": 7,
+        "enrolled": 162,
+        "known_overlap": 23,
+        "unknown_frames": 2,
+        "false_on_unknown": 0
+      },
+      "eligible_promotions": [
+        {
+          "clip": "overlap",
+          "hop": 9,
+          "audio_ms": 2500,
+          "truth": [
+            "2",
+            "5"
+          ],
+          "base": [
+            "2"
+          ],
+          "proposed": [
+            "2",
+            "5"
+          ]
+        }
+      ],
+      "blocked_by_withheld": [
+        {
+          "clip": "overlap",
+          "hop": 55,
+          "audio_ms": 14000,
+          "truth": [
+            "0",
+            "2"
+          ],
+          "base": [],
+          "proposed": [
+            "2",
+            "5"
+          ],
+          "blocked_ids": [
+            "5"
+          ],
+          "blocked_lanes": [
+            0
+          ],
+          "blocked_hop": false
+        }
+      ],
+      "clips": {
+        "fixed": {
+          "hops": 80,
+          "gaps": 0,
+          "dropped_samples": 0,
+          "compute_p95_ms": 879.51,
+          "compute_over_budget_hops": 12,
+          "scheduled_p95_ms": 5839.39,
+          "scheduled_deadline_misses": 40,
+          "baseline_score": {
+            "frames": 80,
+            "count_ok": 72,
+            "overcount": 6,
+            "undercount": 2,
+            "quiet": 10,
+            "quiet_ok": 6,
+            "overlap": 3,
+            "overlap_ok": 1,
+            "speaker_frames": 73,
+            "correct_labels": 64,
+            "false_labels": 5,
+            "missed_labels": 9,
+            "exact": 67,
+            "out_of_scope": 0,
+            "both_labels": 0,
+            "enrolled": 73,
+            "known_overlap": 3,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "shadow_gd_score": {
+            "frames": 80,
+            "count_ok": 72,
+            "overcount": 6,
+            "undercount": 2,
+            "quiet": 10,
+            "quiet_ok": 6,
+            "overlap": 3,
+            "overlap_ok": 1,
+            "speaker_frames": 73,
+            "correct_labels": 64,
+            "false_labels": 5,
+            "missed_labels": 9,
+            "exact": 67,
+            "out_of_scope": 0,
+            "both_labels": 0,
+            "enrolled": 73,
+            "known_overlap": 3,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "shadow_proposals": [],
+          "love_telemetry": {
+            "available": true,
+            "hops": 80,
+            "routes": {
+              "solo": 66,
+              "overlap": 10,
+              "quiet": 1,
+              "pending": 3,
+              "turn": 0
+            },
+            "compute_clock": {
+              "budget_ms": 250.0,
+              "over_budget_hops": 12,
+              "mean_ms": 263.069,
+              "p50_ms": 198.444,
+              "p95_ms": 879.328,
+              "max_ms": 998.165
+            },
+            "scheduled_clock": {
+              "available": true,
+              "deadline_ms": 250.0,
+              "deadline_misses": 40,
+              "mean_ms": 2303.249,
+              "p50_ms": 227.276,
+              "p95_ms": 5837.071,
+              "max_ms": 6041.666
+            },
+            "stream_integrity": {
+              "gap_hops": 0,
+              "dropped_samples": 0
+            },
+            "compute_over_budget_hops": 12,
+            "scheduled_deadline_misses": 40,
+            "overlap_plan_triggers": 0,
+            "two_active_hops": 4,
+            "mean_ms": 263.069,
+            "p50_ms": 198.444,
+            "p95_ms": 879.328,
+            "max_ms": 998.165,
+            "mean_top1_pct": 70.06,
+            "mean_margin_pct": 43.94,
+            "flagged_hops": 6
+          }
+        },
+        "overlap": {
+          "hops": 80,
+          "gaps": 0,
+          "dropped_samples": 0,
+          "compute_p95_ms": 949.6,
+          "compute_over_budget_hops": 47,
+          "scheduled_p95_ms": 24229.34,
+          "scheduled_deadline_misses": 72,
+          "baseline_score": {
+            "frames": 80,
+            "count_ok": 59,
+            "overcount": 8,
+            "undercount": 13,
+            "quiet": 9,
+            "quiet_ok": 4,
+            "overlap": 28,
+            "overlap_ok": 15,
+            "speaker_frames": 99,
+            "correct_labels": 68,
+            "false_labels": 9,
+            "missed_labels": 31,
+            "exact": 47,
+            "out_of_scope": 0,
+            "both_labels": 6,
+            "enrolled": 89,
+            "known_overlap": 20,
+            "unknown_frames": 2,
+            "false_on_unknown": 0
+          },
+          "shadow_gd_score": {
+            "frames": 80,
+            "count_ok": 59,
+            "overcount": 8,
+            "undercount": 13,
+            "quiet": 9,
+            "quiet_ok": 4,
+            "overlap": 28,
+            "overlap_ok": 15,
+            "speaker_frames": 99,
+            "correct_labels": 69,
+            "false_labels": 9,
+            "missed_labels": 30,
+            "exact": 48,
+            "out_of_scope": 0,
+            "both_labels": 7,
+            "enrolled": 89,
+            "known_overlap": 20,
+            "unknown_frames": 2,
+            "false_on_unknown": 0
+          },
+          "shadow_proposals": [
+            {
+              "clip": "overlap",
+              "hop": 9,
+              "audio_ms": 2500,
+              "truth": [
+                "2",
+                "5"
+              ],
+              "labels": [
+                "2"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "2",
+                "5"
+              ],
+              "shadow": {
+                "pair": [
+                  "2",
+                  "5"
+                ],
+                "ordered": [
+                  "2",
+                  "5"
+                ],
+                "eligible": true,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 55,
+              "audio_ms": 14000,
+              "truth": [
+                "0",
+                "2"
+              ],
+              "labels": [],
+              "active": 2,
+              "shadow_labels": [],
+              "shadow": {
+                "pair": [
+                  "2",
+                  "5"
+                ],
+                "ordered": [
+                  "5",
+                  "2"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": true,
+                "blocked_ids": [
+                  "5"
+                ],
+                "blocked_lanes": [
+                  0
+                ],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 59,
+              "audio_ms": 15000,
+              "truth": [
+                "2",
+                "5"
+              ],
+              "labels": [
+                "2",
+                "5"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "2",
+                "5"
+              ],
+              "shadow": {
+                "pair": [
+                  "2",
+                  "5"
+                ],
+                "ordered": [
+                  "5",
+                  "2"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 60,
+              "audio_ms": 15250,
+              "truth": [
+                "2",
+                "5"
+              ],
+              "labels": [
+                "2",
+                "5"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "2",
+                "5"
+              ],
+              "shadow": {
+                "pair": [
+                  "2",
+                  "5"
+                ],
+                "ordered": [
+                  "5",
+                  "2"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 61,
+              "audio_ms": 15500,
+              "truth": [
+                "2",
+                "5"
+              ],
+              "labels": [
+                "2",
+                "5"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "2",
+                "5"
+              ],
+              "shadow": {
+                "pair": [
+                  "2",
+                  "5"
+                ],
+                "ordered": [
+                  "5",
+                  "2"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            },
+            {
+              "clip": "overlap",
+              "hop": 62,
+              "audio_ms": 15750,
+              "truth": [
+                "2",
+                "5"
+              ],
+              "labels": [
+                "2",
+                "5"
+              ],
+              "active": 2,
+              "shadow_labels": [
+                "2",
+                "5"
+              ],
+              "shadow": {
+                "pair": [
+                  "2",
+                  "5"
+                ],
+                "ordered": [
+                  "5",
+                  "2"
+                ],
+                "eligible": false,
+                "promoted": false,
+                "blocked_by_withheld": false,
+                "blocked_ids": [],
+                "blocked_lanes": [],
+                "blocked_hop": false
+              }
+            }
+          ],
+          "love_telemetry": {
+            "available": true,
+            "hops": 80,
+            "routes": {
+              "solo": 39,
+              "overlap": 39,
+              "quiet": 0,
+              "pending": 2,
+              "turn": 0
+            },
+            "compute_clock": {
+              "budget_ms": 250.0,
+              "over_budget_hops": 47,
+              "mean_ms": 539.944,
+              "p50_ms": 278.006,
+              "p95_ms": 949.388,
+              "max_ms": 1006.256
+            },
+            "scheduled_clock": {
+              "available": true,
+              "deadline_ms": 250.0,
+              "deadline_misses": 72,
+              "mean_ms": 9898.606,
+              "p50_ms": 7503.202,
+              "p95_ms": 24205.014,
+              "max_ms": 24838.068
+            },
+            "stream_integrity": {
+              "gap_hops": 0,
+              "dropped_samples": 0
+            },
+            "compute_over_budget_hops": 47,
+            "scheduled_deadline_misses": 72,
+            "overlap_plan_triggers": 0,
+            "two_active_hops": 19,
+            "mean_ms": 539.944,
+            "p50_ms": 278.006,
+            "p95_ms": 949.388,
+            "max_ms": 1006.256,
+            "mean_top1_pct": 66.53,
+            "mean_margin_pct": 53.87,
+            "flagged_hops": 11
+          }
+        }
+      }
+    }
+  },
+  "bns001_missing_speaker": {
+    "meeting": "ICSI-Bns001",
+    "gallery": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6"
+    ],
+    "omitted_speaker": "0",
+    "diagnostics": false,
+    "paced": false,
+    "use_duet_gd": false,
+    "duet_gd_shadow": true,
+    "combined_baseline_score": {
+      "frames": 160,
+      "count_ok": 126,
+      "overcount": 29,
+      "undercount": 5,
+      "quiet": 47,
+      "quiet_ok": 25,
+      "overlap": 22,
+      "overlap_ok": 17,
+      "speaker_frames": 135,
+      "correct_labels": 64,
+      "false_labels": 13,
+      "missed_labels": 71,
+      "exact": 81,
+      "out_of_scope": 0,
+      "both_labels": 1,
+      "enrolled": 92,
+      "known_overlap": 2,
+      "unknown_frames": 23,
+      "false_on_unknown": 0
+    },
+    "combined_shadow_gd_score": {
+      "frames": 160,
+      "count_ok": 126,
+      "overcount": 29,
+      "undercount": 5,
+      "quiet": 47,
+      "quiet_ok": 25,
+      "overlap": 22,
+      "overlap_ok": 17,
+      "speaker_frames": 135,
+      "correct_labels": 64,
+      "false_labels": 15,
+      "missed_labels": 71,
+      "exact": 81,
+      "out_of_scope": 0,
+      "both_labels": 1,
+      "enrolled": 92,
+      "known_overlap": 2,
+      "unknown_frames": 23,
+      "false_on_unknown": 0
+    },
+    "eligible_promotions": [
+      {
+        "clip": "overlap",
+        "hop": 65,
+        "audio_ms": 16500,
+        "truth": [
+          "0",
+          "6"
+        ],
+        "base": [
+          "6"
+        ],
+        "proposed": [
+          "3",
+          "6"
+        ]
+      },
+      {
+        "clip": "overlap",
+        "hop": 67,
+        "audio_ms": 17000,
+        "truth": [
+          "0",
+          "6"
+        ],
+        "base": [
+          "6"
+        ],
+        "proposed": [
+          "3",
+          "6"
+        ]
+      }
+    ],
+    "blocked_by_withheld": [
+      {
+        "clip": "overlap",
+        "hop": 66,
+        "audio_ms": 16750,
+        "truth": [
+          "0",
+          "6"
+        ],
+        "base": [],
+        "proposed": [
+          "3",
+          "6"
+        ],
+        "blocked_ids": [
+          "6"
+        ],
+        "blocked_lanes": [],
+        "blocked_hop": false
+      }
+    ],
+    "clips": {
+      "fixed": {
+        "hops": 80,
+        "gaps": 0,
+        "dropped_samples": 0,
+        "compute_p95_ms": 898.43,
+        "compute_over_budget_hops": 19,
+        "scheduled_p95_ms": null,
+        "scheduled_deadline_misses": null,
+        "baseline_score": {
+          "frames": 80,
+          "count_ok": 67,
+          "overcount": 13,
+          "undercount": 0,
+          "quiet": 24,
+          "quiet_ok": 12,
+          "overlap": 2,
+          "overlap_ok": 2,
+          "speaker_frames": 58,
+          "correct_labels": 53,
+          "false_labels": 10,
+          "missed_labels": 5,
+          "exact": 63,
+          "out_of_scope": 0,
+          "both_labels": 1,
+          "enrolled": 58,
+          "known_overlap": 2,
+          "unknown_frames": 0,
+          "false_on_unknown": 0
+        },
+        "shadow_gd_score": {
+          "frames": 80,
+          "count_ok": 67,
+          "overcount": 13,
+          "undercount": 0,
+          "quiet": 24,
+          "quiet_ok": 12,
+          "overlap": 2,
+          "overlap_ok": 2,
+          "speaker_frames": 58,
+          "correct_labels": 53,
+          "false_labels": 10,
+          "missed_labels": 5,
+          "exact": 63,
+          "out_of_scope": 0,
+          "both_labels": 1,
+          "enrolled": 58,
+          "known_overlap": 2,
+          "unknown_frames": 0,
+          "false_on_unknown": 0
+        },
+        "shadow_proposals": [],
+        "love_telemetry": {
+          "available": true,
+          "hops": 80,
+          "routes": {
+            "solo": 62,
+            "overlap": 12,
+            "quiet": 2,
+            "pending": 4,
+            "turn": 0
+          },
+          "compute_clock": {
+            "budget_ms": 250.0,
+            "over_budget_hops": 19,
+            "mean_ms": 277.024,
+            "p50_ms": 213.567,
+            "p95_ms": 897.649,
+            "max_ms": 1247.188
+          },
+          "scheduled_clock": {
+            "available": false,
+            "deadline_ms": 250.0,
+            "deadline_misses": null,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "stream_integrity": {
+            "gap_hops": 0,
+            "dropped_samples": 0
+          },
+          "compute_over_budget_hops": 19,
+          "scheduled_deadline_misses": null,
+          "overlap_plan_triggers": 2,
+          "two_active_hops": 3,
+          "mean_ms": 277.024,
+          "p50_ms": 213.567,
+          "p95_ms": 897.649,
+          "max_ms": 1247.188,
+          "mean_top1_pct": 61.21,
+          "mean_margin_pct": 40.56,
+          "flagged_hops": 6
+        }
+      },
+      "overlap": {
+        "hops": 80,
+        "gaps": 0,
+        "dropped_samples": 0,
+        "compute_p95_ms": 971.79,
+        "compute_over_budget_hops": 49,
+        "scheduled_p95_ms": null,
+        "scheduled_deadline_misses": null,
+        "baseline_score": {
+          "frames": 80,
+          "count_ok": 59,
+          "overcount": 16,
+          "undercount": 5,
+          "quiet": 23,
+          "quiet_ok": 13,
+          "overlap": 20,
+          "overlap_ok": 15,
+          "speaker_frames": 77,
+          "correct_labels": 11,
+          "false_labels": 3,
+          "missed_labels": 66,
+          "exact": 18,
+          "out_of_scope": 0,
+          "both_labels": 0,
+          "enrolled": 34,
+          "known_overlap": 0,
+          "unknown_frames": 23,
+          "false_on_unknown": 0
+        },
+        "shadow_gd_score": {
+          "frames": 80,
+          "count_ok": 59,
+          "overcount": 16,
+          "undercount": 5,
+          "quiet": 23,
+          "quiet_ok": 13,
+          "overlap": 20,
+          "overlap_ok": 15,
+          "speaker_frames": 77,
+          "correct_labels": 11,
+          "false_labels": 5,
+          "missed_labels": 66,
+          "exact": 18,
+          "out_of_scope": 0,
+          "both_labels": 0,
+          "enrolled": 34,
+          "known_overlap": 0,
+          "unknown_frames": 23,
+          "false_on_unknown": 0
+        },
+        "shadow_proposals": [
+          {
+            "clip": "overlap",
+            "hop": 65,
+            "audio_ms": 16500,
+            "truth": [
+              "0",
+              "6"
+            ],
+            "labels": [
+              "6"
+            ],
+            "active": 2,
+            "shadow_labels": [
+              "3",
+              "6"
+            ],
+            "shadow": {
+              "pair": [
+                "3",
+                "6"
+              ],
+              "ordered": [
+                "6",
+                "3"
+              ],
+              "eligible": true,
+              "promoted": false,
+              "blocked_by_withheld": false,
+              "blocked_ids": [],
+              "blocked_lanes": [],
+              "blocked_hop": false
+            }
+          },
+          {
+            "clip": "overlap",
+            "hop": 66,
+            "audio_ms": 16750,
+            "truth": [
+              "0",
+              "6"
+            ],
+            "labels": [],
+            "active": 2,
+            "shadow_labels": [],
+            "shadow": {
+              "pair": [
+                "3",
+                "6"
+              ],
+              "ordered": [
+                "6",
+                "3"
+              ],
+              "eligible": false,
+              "promoted": false,
+              "blocked_by_withheld": true,
+              "blocked_ids": [
+                "6"
+              ],
+              "blocked_lanes": [],
+              "blocked_hop": false
+            }
+          },
+          {
+            "clip": "overlap",
+            "hop": 67,
+            "audio_ms": 17000,
+            "truth": [
+              "0",
+              "6"
+            ],
+            "labels": [
+              "6"
+            ],
+            "active": 2,
+            "shadow_labels": [
+              "3",
+              "6"
+            ],
+            "shadow": {
+              "pair": [
+                "3",
+                "6"
+              ],
+              "ordered": [
+                "6",
+                "3"
+              ],
+              "eligible": true,
+              "promoted": false,
+              "blocked_by_withheld": false,
+              "blocked_ids": [],
+              "blocked_lanes": [],
+              "blocked_hop": false
+            }
+          }
+        ],
+        "love_telemetry": {
+          "available": true,
+          "hops": 80,
+          "routes": {
+            "solo": 28,
+            "overlap": 48,
+            "quiet": 0,
+            "pending": 3,
+            "turn": 1
+          },
+          "compute_clock": {
+            "budget_ms": 250.0,
+            "over_budget_hops": 49,
+            "mean_ms": 585.2,
+            "p50_ms": 657.605,
+            "p95_ms": 971.612,
+            "max_ms": 993.356
+          },
+          "scheduled_clock": {
+            "available": false,
+            "deadline_ms": 250.0,
+            "deadline_misses": null,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "stream_integrity": {
+            "gap_hops": 0,
+            "dropped_samples": 0
+          },
+          "compute_over_budget_hops": 49,
+          "scheduled_deadline_misses": null,
+          "overlap_plan_triggers": 3,
+          "two_active_hops": 22,
+          "mean_ms": 585.2,
+          "p50_ms": 657.605,
+          "p95_ms": 971.612,
+          "max_ms": 993.356,
+          "mean_top1_pct": 36.18,
+          "mean_margin_pct": 20.41,
+          "flagged_hops": 7
+        }
+      }
+    }
+  },
+  "bdb001_missing_speaker": {
+    "meeting": "ICSI-Bdb001",
+    "gallery": [
+      "0",
+      "2",
+      "3"
+    ],
+    "omitted_speaker": "5",
+    "diagnostics": false,
+    "paced": false,
+    "use_duet_gd": false,
+    "duet_gd_shadow": true,
+    "combined_baseline_score": {
+      "frames": 160,
+      "count_ok": 131,
+      "overcount": 13,
+      "undercount": 16,
+      "quiet": 19,
+      "quiet_ok": 11,
+      "overlap": 31,
+      "overlap_ok": 15,
+      "speaker_frames": 172,
+      "correct_labels": 79,
+      "false_labels": 8,
+      "missed_labels": 93,
+      "exact": 74,
+      "out_of_scope": 0,
+      "both_labels": 0,
+      "enrolled": 105,
+      "known_overlap": 6,
+      "unknown_frames": 42,
+      "false_on_unknown": 2
+    },
+    "combined_shadow_gd_score": {
+      "frames": 160,
+      "count_ok": 131,
+      "overcount": 13,
+      "undercount": 16,
+      "quiet": 19,
+      "quiet_ok": 11,
+      "overlap": 31,
+      "overlap_ok": 15,
+      "speaker_frames": 172,
+      "correct_labels": 79,
+      "false_labels": 8,
+      "missed_labels": 93,
+      "exact": 74,
+      "out_of_scope": 0,
+      "both_labels": 0,
+      "enrolled": 105,
+      "known_overlap": 6,
+      "unknown_frames": 42,
+      "false_on_unknown": 2
+    },
+    "eligible_promotions": [],
+    "blocked_by_withheld": [],
+    "clips": {
+      "fixed": {
+        "hops": 80,
+        "gaps": 0,
+        "dropped_samples": 0,
+        "compute_p95_ms": 898.91,
+        "compute_over_budget_hops": 10,
+        "scheduled_p95_ms": null,
+        "scheduled_deadline_misses": null,
+        "baseline_score": {
+          "frames": 80,
+          "count_ok": 72,
+          "overcount": 6,
+          "undercount": 2,
+          "quiet": 10,
+          "quiet_ok": 6,
+          "overlap": 3,
+          "overlap_ok": 1,
+          "speaker_frames": 73,
+          "correct_labels": 64,
+          "false_labels": 5,
+          "missed_labels": 9,
+          "exact": 67,
+          "out_of_scope": 0,
+          "both_labels": 0,
+          "enrolled": 72,
+          "known_overlap": 2,
+          "unknown_frames": 0,
+          "false_on_unknown": 0
+        },
+        "shadow_gd_score": {
+          "frames": 80,
+          "count_ok": 72,
+          "overcount": 6,
+          "undercount": 2,
+          "quiet": 10,
+          "quiet_ok": 6,
+          "overlap": 3,
+          "overlap_ok": 1,
+          "speaker_frames": 73,
+          "correct_labels": 64,
+          "false_labels": 5,
+          "missed_labels": 9,
+          "exact": 67,
+          "out_of_scope": 0,
+          "both_labels": 0,
+          "enrolled": 72,
+          "known_overlap": 2,
+          "unknown_frames": 0,
+          "false_on_unknown": 0
+        },
+        "shadow_proposals": [],
+        "love_telemetry": {
+          "available": true,
+          "hops": 80,
+          "routes": {
+            "solo": 66,
+            "overlap": 10,
+            "quiet": 1,
+            "pending": 3,
+            "turn": 0
+          },
+          "compute_clock": {
+            "budget_ms": 250.0,
+            "over_budget_hops": 10,
+            "mean_ms": 265.616,
+            "p50_ms": 203.142,
+            "p95_ms": 898.506,
+            "max_ms": 929.09
+          },
+          "scheduled_clock": {
+            "available": false,
+            "deadline_ms": 250.0,
+            "deadline_misses": null,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "stream_integrity": {
+            "gap_hops": 0,
+            "dropped_samples": 0
+          },
+          "compute_over_budget_hops": 10,
+          "scheduled_deadline_misses": null,
+          "overlap_plan_triggers": 0,
+          "two_active_hops": 4,
+          "mean_ms": 265.616,
+          "p50_ms": 203.142,
+          "p95_ms": 898.506,
+          "max_ms": 929.09,
+          "mean_top1_pct": 70.06,
+          "mean_margin_pct": 44.0,
+          "flagged_hops": 6
+        }
+      },
+      "overlap": {
+        "hops": 80,
+        "gaps": 0,
+        "dropped_samples": 0,
+        "compute_p95_ms": 1073.11,
+        "compute_over_budget_hops": 39,
+        "scheduled_p95_ms": null,
+        "scheduled_deadline_misses": null,
+        "baseline_score": {
+          "frames": 80,
+          "count_ok": 59,
+          "overcount": 7,
+          "undercount": 14,
+          "quiet": 9,
+          "quiet_ok": 5,
+          "overlap": 28,
+          "overlap_ok": 14,
+          "speaker_frames": 99,
+          "correct_labels": 15,
+          "false_labels": 3,
+          "missed_labels": 84,
+          "exact": 7,
+          "out_of_scope": 0,
+          "both_labels": 0,
+          "enrolled": 33,
+          "known_overlap": 4,
+          "unknown_frames": 42,
+          "false_on_unknown": 2
+        },
+        "shadow_gd_score": {
+          "frames": 80,
+          "count_ok": 59,
+          "overcount": 7,
+          "undercount": 14,
+          "quiet": 9,
+          "quiet_ok": 5,
+          "overlap": 28,
+          "overlap_ok": 14,
+          "speaker_frames": 99,
+          "correct_labels": 15,
+          "false_labels": 3,
+          "missed_labels": 84,
+          "exact": 7,
+          "out_of_scope": 0,
+          "both_labels": 0,
+          "enrolled": 33,
+          "known_overlap": 4,
+          "unknown_frames": 42,
+          "false_on_unknown": 2
+        },
+        "shadow_proposals": [],
+        "love_telemetry": {
+          "available": true,
+          "hops": 80,
+          "routes": {
+            "solo": 39,
+            "overlap": 39,
+            "quiet": 0,
+            "pending": 2,
+            "turn": 0
+          },
+          "compute_clock": {
+            "budget_ms": 250.0,
+            "over_budget_hops": 39,
+            "mean_ms": 564.647,
+            "p50_ms": 242.09,
+            "p95_ms": 1071.574,
+            "max_ms": 1172.807
+          },
+          "scheduled_clock": {
+            "available": false,
+            "deadline_ms": 250.0,
+            "deadline_misses": null,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null
+          },
+          "stream_integrity": {
+            "gap_hops": 0,
+            "dropped_samples": 0
+          },
+          "compute_over_budget_hops": 39,
+          "scheduled_deadline_misses": null,
+          "overlap_plan_triggers": 0,
+          "two_active_hops": 18,
+          "mean_ms": 564.647,
+          "p50_ms": 242.09,
+          "p95_ms": 1071.574,
+          "max_ms": 1172.807,
+          "mean_top1_pct": 28.47,
+          "mean_margin_pct": 14.28,
+          "flagged_hops": 4
+        }
+      }
+    }
+  },
+  "guard_stats": {
+    "bns_on_sh": {
+      "return_code": 0,
+      "reason": "exit",
+      "cpu_avg": 167.6,
+      "cpu_peak": 306.62,
+      "rss_peak_mib": 349.53,
+      "threads_peak": 6,
+      "elapsed_s": 67.8881,
+      "app_processes": 0,
+      "left": [],
+      "unconfirmed": [],
+      "sample_columns": [
+        "sec",
+        "cpu",
+        "rss_mib",
+        "threads",
+        "processes"
+      ]
+    },
+    "bns_off_sh": {
+      "return_code": 0,
+      "reason": "exit",
+      "cpu_avg": 153.5,
+      "cpu_peak": 313.39,
+      "rss_peak_mib": 353.11,
+      "threads_peak": 6,
+      "elapsed_s": 74.64,
+      "app_processes": 0,
+      "left": [],
+      "unconfirmed": [],
+      "sample_columns": [
+        "sec",
+        "cpu",
+        "rss_mib",
+        "threads",
+        "processes"
+      ]
+    },
+    "bns_off_act": {
+      "return_code": 0,
+      "reason": "exit",
+      "cpu_avg": 151.0,
+      "cpu_peak": 316.68,
+      "rss_peak_mib": 350.39,
+      "threads_peak": 6,
+      "elapsed_s": 50.6638,
+      "app_processes": 0,
+      "left": [],
+      "unconfirmed": [],
+      "sample_columns": [
+        "sec",
+        "cpu",
+        "rss_mib",
+        "threads",
+        "processes"
+      ]
+    },
+    "bdb_on_sh": {
+      "return_code": 0,
+      "reason": "exit",
+      "cpu_avg": 162.2,
+      "cpu_peak": 301.62,
+      "rss_peak_mib": 355.87,
+      "threads_peak": 6,
+      "elapsed_s": 70.1952,
+      "app_processes": 0,
+      "left": [],
+      "unconfirmed": [],
+      "sample_columns": [
+        "sec",
+        "cpu",
+        "rss_mib",
+        "threads",
+        "processes"
+      ]
+    },
+    "bdb_off_sh": {
+      "return_code": 0,
+      "reason": "exit",
+      "cpu_avg": 153.7,
+      "cpu_peak": 307.75,
+      "rss_peak_mib": 354.11,
+      "threads_peak": 6,
+      "elapsed_s": 74.1462,
+      "app_processes": 0,
+      "left": [],
+      "unconfirmed": [],
+      "sample_columns": [
+        "sec",
+        "cpu",
+        "rss_mib",
+        "threads",
+        "processes"
+      ]
+    },
+    "bns_miss": {
+      "return_code": 0,
+      "reason": "exit",
+      "cpu_avg": 154.2,
+      "cpu_peak": 306.47,
+      "rss_peak_mib": 357.61,
+      "threads_peak": 6,
+      "elapsed_s": 78.3648,
+      "app_processes": 0,
+      "left": [],
+      "unconfirmed": [],
+      "sample_columns": [
+        "sec",
+        "cpu",
+        "rss_mib",
+        "threads",
+        "processes"
+      ]
+    },
+    "bdb_miss": {
+      "return_code": 0,
+      "reason": "exit",
+      "cpu_avg": 155.4,
+      "cpu_peak": 308.38,
+      "rss_peak_mib": 354.76,
+      "threads_peak": 6,
+      "elapsed_s": 75.7807,
+      "app_processes": 0,
+      "left": [],
+      "unconfirmed": [],
+      "sample_columns": [
+        "sec",
+        "cpu",
+        "rss_mib",
+        "threads",
+        "processes"
+      ]
+    }
+  }
+}

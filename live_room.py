@@ -9,8 +9,85 @@ def wav(x):
     sf.write(b,x,RATE,format='WAV',subtype='PCM_16')
     return b.getvalue()
 
+def build_duet_meta(e,xs,qs):
+    """Shared 31-float duet feature metadata used by both live scoring and offline extraction."""
+    n_src=len(qs)
+    m=np.zeros(31,'f')
+    m[0]=float(n_src)
+    m[1]=float(e['window_ms'])/2500.0
+    rm=e.get('room') or {}
+    if rm.get('available'):
+        z=float(rm.get('zero',0.0))
+        b=float(rm.get('overlap',0.0))
+    else:
+        z=1.0-float(e['activity']['tail_speech'])
+        b=max(float(e['activity']['overlap']),float(e['activity']['tail_overlap']))
+    m[2]=min(1.0,max(0.0,z))
+    m[3]=min(1.0-m[2],max(0.0,b))
+    lrms=e.get('lane_rms') or []
+    if len(lrms)==2 and max(lrms)>1e-8:
+        hi=max(lrms);m[17]=float(lrms[0])/hi;m[18]=float(lrms[1])/hi
+    else:
+        m[17]=m[18]=1.0
+    act=e['activity']
+    for idx,k in enumerate(love.STATS):
+        m[19+idx]=float(act[k])
+    m[26]=float(e.get('correlation',0.0))
+    fresh=(e.get('overlap_review') or {}).get('fresh')
+    if fresh and len(fresh)==4:
+        m[27:31]=[float(v) for v in fresh]
+    elif n_src==2 and len(xs)==2:
+        try:
+            import overlap_runtime as ov
+            en=np.zeros(4,'f')
+            if ov.energy(xs[0],xs[1],en):m[27:31]=en
+            else:m[27:31]=[1.0,1.0,0.5,0.5]
+        except Exception:
+            m[27:31]=[1.0,1.0,0.5,0.5]
+    else:
+        m[27:31]=[1.0,1.0,1.0,0.0]
+    return m
+
+def update_duet_features(db,e,xs,qs,recent_vec,hist):
+    """Single shared feature-history update for live_room.py and gd_pair_eval.py.
+    Advances hist identically on 1- and 2-source hops; clears on gap or invalid source/gallery count.
+    """
+    n_src=len(qs) if qs else 0
+    n_spk=len(db) if db is not None else 0
+    if e.get('gap') or n_src not in (1,2) or not (2<=n_spk<=7):
+        hist.fill(0)
+        return None,np.zeros(31,'f'),None,None,None
+    m=build_duet_meta(e,xs,qs)
+    qa=np.ascontiguousarray(qs[0],dtype='f')
+    qb=np.ascontiguousarray(qs[1] if n_src==2 else qs[0],dtype='f')
+    tail_q=np.ascontiguousarray(recent_vec if recent_vec is not None else qs[0],dtype='f')
+    feats=np.zeros(n_spk*52,'f')
+    if love.duet_features(db,qa,qb,tail_q,m,hist,feats)!=1:
+        return None,m,qa,qb,tail_q
+    return feats.reshape(n_spk,52),m,qa,qb,tail_q
+
+def duet_withheld_state(e):
+    """Return (blocked_hop, withheld_ids, blocked_lanes).
+    Any vetoed, pending, or expired identity stays withheld even if GD proposes it.
+    """
+    ov=e.get('overlap_review') or {}
+    blocked_hop=bool(e.get('route')=='pending' or ov.get('pending'))
+    withheld_ids=set()
+    blocked_lanes=set()
+    for j,l in enumerate(e.get('lanes') or []):
+        reason=l.get('reason')
+        is_vetoed=bool(l.get('withheld_identity') is not None or l.get('freshness_veto') or reason in ('expired','freshness_veto','pending'))
+        if is_vetoed:
+            blocked_lanes.add(j)
+            for k in ('withheld_identity','original_identity'):
+                if l.get(k) is not None:withheld_ids.add(l[k])
+            if l.get('nearest'):withheld_ids.add(l['nearest'][0]['id'])
+        if l.get('pending_profile') is not None:
+            withheld_ids.add(l['pending_profile'])
+    return blocked_hop,withheld_ids,blocked_lanes
+
 class Room:
-    def __init__(self,path,*,review_overlap=False,use_duet_gd=False):
+    def __init__(self,path,*,review_overlap=False,use_duet_gd=False,duet_gd_shadow=False):
         self.main=Profiles(path)
         self.demo=None
         self.conference=None;self.use_conference=False;self.current=None
@@ -19,17 +96,25 @@ class Room:
         self.source='mic'
         self._trace_ring=np.zeros(512*8,'f')
         self._trace_meta=np.array([0.0,0.0,512.0,250.0],'f')
+        self._sched_ring=np.zeros(512*8,'f')
+        self._sched_meta=np.array([0.0,0.0,512.0,250.0],'f')
         self._trace_scratch=np.zeros(512,'f')
         self._trace_out=np.zeros(16,'f')
+        self._sched_out=np.zeros(16,'f')
         self._trace_rec=np.zeros(8,'f')
+        self._gap_hops=0
+        self._dropped_samples=0
+        self._last_recent_vec=None
         self.overlap_review=None
         if review_overlap:
             from overlap_runtime import OverlapReview
             self.overlap_review=OverlapReview()
             self.engine.share_encoder=True
         self.duet_gd=None
+        self.use_duet_gd=bool(use_duet_gd)
+        self.duet_gd_shadow=bool(duet_gd_shadow)
         self._duet_hist=np.zeros(28,'f')
-        if use_duet_gd:
+        if self.use_duet_gd or self.duet_gd_shadow:
             import json
             p=ROOT/'models'/'duet_gd.json'
             if p.is_file():
@@ -49,6 +134,9 @@ class Room:
         self.engine.reset()
         if getattr(self,'overlap_review',None):self.overlap_review.reset()
         self._trace_meta[0]=0.0;self._trace_meta[1]=0.0
+        self._sched_meta[0]=0.0;self._sched_meta[1]=0.0
+        self._gap_hops=0;self._dropped_samples=0
+        self._last_recent_vec=None
         self._duet_hist.fill(0)
         if self.conference:self.conference.model.reset()
         if self.current:self.current.previous={}
@@ -231,26 +319,52 @@ class Room:
         if not love.trace_summary(self._trace_ring,self._trace_meta,self._trace_scratch,self._trace_out):
             return dict(available=False)
         o=self._trace_out
-        return dict(
-            available=True,
-            hops=int(o[0]),
-            routes=dict(solo=int(o[1]),overlap=int(o[2]),quiet=int(o[3]),pending=int(o[4]),turn=int(o[5])),
-            deadline_misses=int(o[6]),
-            overlap_plan_triggers=int(o[7]),
-            two_active_hops=int(o[8]),
+        sched_count=int(self._sched_meta[1])
+        sched_avail=bool(sched_count>0 and love.trace_summary(self._sched_ring,self._sched_meta,self._trace_scratch,self._sched_out))
+        so=self._sched_out
+        compute_clock=dict(
+            budget_ms=round(float(self._trace_meta[3]),1),
+            over_budget_hops=int(o[6]),
             mean_ms=round(float(o[9]),3),
             p50_ms=round(float(o[10]),3),
             p95_ms=round(float(o[11]),3),
             max_ms=round(float(o[12]),3),
+        )
+        scheduled_clock=dict(
+            available=sched_avail,
+            deadline_ms=round(float(self._sched_meta[3]),1),
+            deadline_misses=int(so[6]) if sched_avail else None,
+            mean_ms=round(float(so[9]),3) if sched_avail else None,
+            p50_ms=round(float(so[10]),3) if sched_avail else None,
+            p95_ms=round(float(so[11]),3) if sched_avail else None,
+            max_ms=round(float(so[12]),3) if sched_avail else None,
+        )
+        return dict(
+            available=True,
+            hops=int(o[0]),
+            routes=dict(solo=int(o[1]),overlap=int(o[2]),quiet=int(o[3]),pending=int(o[4]),turn=int(o[5])),
+            compute_clock=compute_clock,
+            scheduled_clock=scheduled_clock,
+            stream_integrity=dict(gap_hops=int(self._gap_hops),dropped_samples=int(self._dropped_samples)),
+            compute_over_budget_hops=int(o[6]),
+            scheduled_deadline_misses=int(so[6]) if sched_avail else None,
+            overlap_plan_triggers=int(o[7]),
+            two_active_hops=int(o[8]),
+            mean_ms=compute_clock['mean_ms'],
+            p50_ms=compute_clock['p50_ms'],
+            p95_ms=compute_clock['p95_ms'],
+            max_ms=compute_clock['max_ms'],
             mean_top1_pct=round(float(o[13]),2),
             mean_margin_pct=round(float(o[14]),2),
             flagged_hops=int(o[15]),
         )
 
-    def feed(self,data):
+    def feed(self,data,*,scheduled_at=None):
         if not self.running:return {'type':'ignored'}
         if len(data) not in [16008,32008,48008,64008]:raise ValueError('גודל מקטע שגוי')
         start=time.perf_counter()
+        mono_start=time.monotonic()
+        self._last_recent_vec=None
         header=np.frombuffer(data,dtype='<u4',count=2)
         x=np.frombuffer(data,offset=8,dtype='<f4').copy()
         if not np.isfinite(x).all() or np.max(np.abs(x))>8:raise ValueError('נתוני שמע שגויים')
@@ -270,6 +384,7 @@ class Room:
         e['peak']=round(float(np.abs(x).max()),5)
         e['rms_db']=round(10*np.log10(max(1e-10,float(np.mean(x*x)))),1)
         f=elapsed=None
+        recent_vec=None
         if self.use_conference:
             e['room']=dict(available=False)
             if aux_job:
@@ -289,6 +404,8 @@ class Room:
                             short=love.template(pair[1].result(),pair[2].result())
                             e['recent_parallel']=True
                         else:short=self.engine.fingerprint(tail)
+                        recent_vec=short
+                        self._last_recent_vec=short.copy()
                         posterior=np.zeros(3,'f')
                         if love.room_vote(f,self.conference.weights,posterior)<0:raise ValueError('invalid acoustics')
                         self.current.choose(self.book.db,self.book.labels,e,self.engine.last[1],short,f,posterior)
@@ -317,48 +434,48 @@ class Room:
         if self.use_conference and f is not None:
             try:self.conference.apply(e,f,elapsed)
             except Exception:e['room']=dict(available=False)
-        if self.duet_gd is not None and self.engine.last and len(self.engine.last[1])==2 and 2<=len(self.book.labels)<=7:
+        if self.duet_gd is not None:
             try:
-                xs,qs=self.engine.last
-                n_spk=len(self.book.labels)
-                m=np.zeros(31,'f')
-                m[0]=2.0;m[1]=float(e['window_ms'])/2500.0
-                rm=e.get('room',{})
-                z=float(rm.get('zero',1.0-e['activity']['tail_speech']))
-                b=float(rm.get('overlap',max(e['activity']['overlap'],e['activity']['tail_overlap'])))
-                m[2]=min(1.0,max(0.0,z));m[3]=min(1.0-m[2],max(0.0,b))
-                lrms=e.get('lane_rms') or []
-                if len(lrms)==2 and max(lrms)>1e-8:
-                    hi=max(lrms);m[17]=float(lrms[0])/hi;m[18]=float(lrms[1])/hi
-                else:m[17]=m[18]=1.0
-                for idx,k in enumerate(love.STATS):m[19+idx]=float(e['activity'][k])
-                m[26]=float(e.get('correlation',0.0))
-                fresh=e.get('overlap_review',{}).get('fresh')
-                if fresh and len(fresh)==4:m[27:31]=[float(v) for v in fresh]
-                else:m[27:31]=[1.0,1.0,0.5,0.5]
-                tail_q=qs[0]
-                if e.get('recent_embedding_f32'):
-                    tail_q=np.frombuffer(base64.b64decode(e['recent_embedding_f32']),'<f4').copy()
-                feats=np.zeros(n_spk*52,'f');out=np.zeros(6,'f')
-                if love.duet_features(self.book.db,qs[0],qs[1],tail_q,m,self._duet_hist,feats)==1:
+                xs,qs=self.engine.last if self.engine.last else ([],[])
+                feats,m,_,_,_=update_duet_features(self.book.db,e,xs,qs,recent_vec,self._duet_hist)
+                if feats is not None and len(qs)==2 and len(e.get('lanes') or [])==2:
                     w_raw,thr=self.duet_gd
-                    if love.duet_score(feats,w_raw,m[2],m[3],thr,out)==2:
-                        pair=[self.book.labels[int(out[0])],self.book.labels[int(out[1])]]
+                    out=np.zeros(6,'f')
+                    if love.duet_score(np.ascontiguousarray(feats.ravel(),dtype='f'),w_raw,float(m[2]),float(m[3]),thr,out)==2:
+                        pair=sorted([self.book.labels[int(out[0])],self.book.labels[int(out[1])]])
                         existing={l['identity'] for l in e['lanes'] if l['identity'] is not None}
-                        if existing<=set(pair) and len(existing)<2:
-                            lane0=int(feats[int(out[0])*52+51])
-                            ordered=[pair[0],pair[1]] if lane0==0 else [pair[1],pair[0]]
+                        lane0=int(feats[int(out[0]),51])
+                        ordered=[self.book.labels[int(out[0])],self.book.labels[int(out[1])]] if lane0==0 else [self.book.labels[int(out[1])],self.book.labels[int(out[0])]]
+                        blocked_hop,withheld_ids,blocked_lanes=duet_withheld_state(e)
+                        target_lanes=[j for j,lane in enumerate(e['lanes']) if lane['identity']!=ordered[j]]
+                        blocked_by_withheld=bool(blocked_hop or (set(pair)&withheld_ids) or any(j in blocked_lanes for j in target_lanes))
+                        eligible=bool(existing<=set(pair) and len(existing)<2 and not blocked_by_withheld)
+                        e['duet_gd_shadow']=dict(
+                            pair=pair,
+                            ordered=ordered,
+                            eligible=eligible,
+                            promoted=False,
+                            blocked_by_withheld=blocked_by_withheld,
+                            blocked_ids=sorted(set(pair)&withheld_ids),
+                            blocked_lanes=sorted(blocked_lanes),
+                            blocked_hop=blocked_hop,
+                        )
+                        if eligible and self.use_duet_gd and not self.duet_gd_shadow:
                             for j,lane in enumerate(e['lanes']):
                                 if lane['identity']!=ordered[j]:
                                     lane.update(identity=ordered[j],reason='duet_gd',display=True)
-                            e['active']=max(e['active'],2);e['duet_gd_pair']=pair
-            except Exception:pass
-        elif self.duet_gd is not None:self._duet_hist.fill(0)
+                            e['active']=max(e['active'],2)
+                            e['duet_gd_pair']=pair
+                            e['duet_gd_shadow']['promoted']=True
+            except Exception as err:
+                e['duet_gd_error']=f'{type(err).__name__}: {err}'
         if getattr(self,'diagnostics',False):self.project(e);love.pair_guess(e)
         if self.meter:
             try:e['resources']=self.meter.sample()
             except Exception:self.meter=None
         e['runtime_ms']=millis(start)
+        self._gap_hops+=int(bool(e.get('gap')))
+        self._dropped_samples+=int(e.get('dropped',0))
         route_code=love.ROUTES.index(e['route']) if e['route'] in love.ROUTES else 0
         top1=max((l['nearest'][0]['similarity_pct'] for l in e['lanes'] if l.get('nearest')),default=0.0)
         margin=max(((l.get('margin') or 0.0)*100.0 for l in e['lanes']),default=0.0)
@@ -366,6 +483,11 @@ class Room:
         flag=1.0 if (e.get('gap') or any(l.get('reason') in ('freshness_veto','expired','duplicate','weak_tail') for l in e['lanes'])) else 0.0
         self._trace_rec[:]=(float(e['seq']),float(route_code),float(e.get('active',0)),float(e['runtime_ms']),float(top1),float(margin),plan,flag)
         love.trace_record(self._trace_rec,self._trace_ring,self._trace_meta)
+        if scheduled_at is not None:
+            resp_ms=max(float(e['runtime_ms']),(time.monotonic()-scheduled_at)*1000.0)
+            e['response_ms']=round(resp_ms,2)
+            self._trace_rec[3]=float(resp_ms)
+            love.trace_record(self._trace_rec,self._sched_ring,self._sched_meta)
         return {**self.state('event',include_profiles=changed),'event':e}
 
     @staticmethod
