@@ -1,0 +1,88 @@
+namespace voicelab
+// Input is 16 kHz mono. Use real energy, including short consonants,
+// in subframes of 125 samples. No samples are part of the UI event log.
+@export("vl_levels")
+pub fn levels(samples: [f32], mut bars: [f32]) -> i32 {
+    if samples.len() != 4000 || bars.len() != 32 { return 0 }
+    for i in 0..32 {
+        let total: f32 = 0.0
+        for k in 0..125 {
+            let v = samples[i*125+k]
+            total += v*v
+        }
+        let level = ((total / 125.0).sqrt() * 6.0).sqrt()
+        bars[i] = if !level.is_finite() { 0.0 } else if level > 1.0 { 1.0 } else { level }
+    }
+    1
+}
+@export("vl_timing")
+pub fn timing(mut t: [f32], mut result: [f32]) -> i32 {
+    if t.len() == 0 || t.len() > 120 || result.len() != 3 { return 0 }
+    let late: f32 = 0.0
+    for i in 0..t.len() {
+        let v = t[i]
+        if v > 250.0 { late += 1.0 }
+        let j = i
+        while j > 0 && t[j-1] > v {
+            t[j] = t[j-1]
+            j -= 1
+        }
+        t[j] = v
+    }
+    result[0] = (t[(t.len()-1)/2]+t[t.len()/2])/2.0
+    result[1] = t[(t.len()*95+99)/100-1]
+    result[2] = late
+    1
+}
+test "one audio frame and timing window" {
+    let samples = [0.0f32; 4000]
+    let bars = [0.0f32; 32]
+    samples[1000] = 0.6
+    assert levels(samples, mut bars) == 1
+    assert bars[8] > 0.05 && bars[9] == 0.0
+    let costs = [50.0f32, 300.0, 250.0, 10.0]
+    let out = [0.0f32; 3]
+    assert timing(mut costs, mut out) == 1
+    assert out[0] == 150.0 && out[1] == 300.0 && out[2] == 1.0
+}
+
+// Candidate microphones are scored independently. No gain stage or summing.
+@export("vl_quality")
+pub fn quality(x: [f32]) -> f32 {
+    if x.len()!=4000 { return 0.0 }
+    let energy: f32 = 0.0
+    let avg: f32 = 0.0
+    let clips: f32 = 0.0
+    for i in 0..10 {
+        let a: f32 = 0.0
+        for j in 0..400 {
+            let z = x[i*400+j]
+            a += z*z
+            if z > 0.98 || z < -0.98 { clips += 1.0 }
+        }
+        energy += a
+        avg += (a/400.0).sqrt()
+    }
+    let rms = (energy/4000.0).sqrt()
+    let modulation = 1.0-avg*0.1/(rms+0.000001)
+    (rms/(0.008+rms))*(0.07+modulation)/(1.0+clips/25.0)
+}
+@export("vl_mix")
+pub fn mix(a: [f32], b: [f32], gain_a: f32, gain_b: f32, delay: u64, mut out: [f32]) -> i32 {
+    for i in 0..out.len() {
+        let v: f32 = 0.0
+        if i < a.len() { v += gain_a*a[i] }
+        if i >= delay && i-delay < b.len() { v += gain_b*b[i-delay] }
+        out[i] = if v>0.999 { 0.999 } else if v < -0.999 { -0.999 } else { v }
+    }
+    1
+}
+test "mix timing and microphone preference" {
+    let x = [0.02f32;4000]
+    let y = [0.02f32;4000]
+    let out = [0.0f32;4000]
+    for j in 1000..3000 { y[j]=0.16 }
+    assert quality(y)>quality(x)
+    assert mix(x,y,0.5,0.25,500,mut out)==1
+    assert out[0]==0.01 && out[1550]>0.049
+}

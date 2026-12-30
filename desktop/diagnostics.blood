@@ -1,0 +1,132 @@
+namespace voicelab
+
+fn route(key: str) -> str {
+    if key == "overlap" { "הפרדה" } else if key == "turn" { "חילופי דובר" } else if key == "quiet" { "שקט" } else if key == "pending" { "איסוף שמע" } else if key == "single" { "דובר יחיד" } else { "ממתין" }
+}
+fn reason(key: str) -> str {
+    if key=="recent" { "השערה לפי דיבור אחרון" } else if key=="paired" { "השערה בחפיפה" } else if key=="expired" { "אין תמיכה עדכנית" } else if key == "accepted" { "אושר" } else if key == "consistent" { "הסכמה רציפה" } else if key == "ambiguous" { "פער קטן" } else if key == "duplicate" { "כפילות" } else if key == "disagreement" { "מחלוקת" } else if key == "below_threshold" { "מתחת לסף" } else if key == "empty_gallery" { "מאגר ריק" } else if key == "weak_tail" { "דעיכת דיבור" } else if key == "short" { "קצר מדי" } else { "—" }
+}
+fn stat(x: i32,y: i32,w: i32,label: str,value: str) needs { Mac } {
+    slab(x,y,w,74)
+    small(x+10,y+10,w-26,label)
+    Mac.text(x+10,y+31,w-26,30,20,INK,8,value)
+}
+fn pair(x: i32, y: i32, w: i32, label: str, value: str) needs { Mac } {
+    small(x+w/2-15,y,w/2+15,label)
+    Mac.text(x,y,w/2-18,20,13,INK,0,value)
+}
+fn line(x: i32, y: i32,w: i32,label: str,path: str,mode: i32,ink: i32) needs { Mac } {
+    let width = w-226
+    let rate = if mode == 1 { Mac.number(path,10)/25 } else if mode == 2 { num(path) } else { Mac.number(path,100) }
+    progress(x+90,y+9,width,rate,ink)
+    Mac.text(x,y,89,22,13,INK,7,fmt(path,mode))
+    small(x+w-133,y+1,133,label)
+}
+fn channel(x: i32,y: i32,w: i32,idx: i32) needs { Mac } {
+    let path = "d.lanes.$idx"
+    let label = get("$path.identity")
+    let n = num("$path.track_number")
+    let name = if label != "" { label.clone() } else if get("$path.pending_profile")!="" { "בבדיקה" } else if n > 0 { "דגימה זמנית $n" } else { "לא מזוהה" }
+    slab(x,y,w,316)
+    Mac.text(x+18,y+9,w-36,31,16,color(if n > 0 { n } else { idx+1 }),6,"ערוץ ${idx+1} · $name")
+    let a = x+18
+    let b = w-36
+    rule(a,y+46,b)
+    pair(a,y+54,b,"החלטה",reason(get("$path.reason")))
+    let rows = num("$path.nearest.count")
+    let i: i32 = 0
+    while i < rows && i < 3 {
+        let candidate = "$path.nearest.$i"
+        line(a,y+82+i*26,b,get("$candidate.id"),"$candidate.similarity_pct",2,color(i+1))
+        i += 1
+    }
+    if rows == 0 { small(a,y+87,b,"אין חתימות במאגר להשוואה") }
+    rule(a,y+163,b)
+    pair(a,y+172,b,"CAM++",fmt("$path.cam",3))
+    pair(a,y+194,b,"ReDimNet2",fmt("$path.red",3))
+    pair(a,y+216,b,"סף אישור",fmt("$path.threshold",3))
+    let gap = fmt("$path.margin",3)
+    let limit = fmt("$path.min_margin",3)
+    pair(a,y+238,b,"פער בפועל / נדרש","$gap / $limit")
+    pair(a,y+260,b,"הסכמה בין המודלים",if num("$path.agree") == 1 { "כן" } else { "לא" })
+    if get("$path.recent_similarity_pct")!="" {
+        pair(a,y+282,b,"דמיון ב־700 מ״ש",fmt("$path.recent_similarity_pct",2))
+    } else { pair(a,y+282,b,"דמיון לקול זמני",fmt("$path.session_similarity_pct",2)) }
+}
+fn diagnostics(x: i32, y: i32, w: i32, pause: bool) -> i32 needs { Mac } {
+    let n = num("log.count")
+    Mac.text(x+w-280,y,280,34,19,INK,6,if pause { "אבחון · תמונה קפואה" } else { "אבחון בזמן אמת" })
+    if n > 0 {
+        pill(8,x+122,y,140,if pause { "חזרה לשידור" } else { "הקפאת נתונים" },if pause { "play" } else { "pause" })
+        pill(9,x,y,114,"ייצוא JSON","square.and.arrow.up")
+        pill(10,x+270,y,124,"אירוע מלא","curlybraces")
+    }
+    let u = (w-36)/4
+    stat(x,y+46,u,"פעימות שאבדו",fmt("d.dropped",6))
+    stat(x+u+12,y+46,u,"עוצמת קלט",fmt("d.rms_db",5))
+    stat(x+(u+12)*2,y+46,u,"חלון שמע",fmt("d.window_ms",1))
+    stat(x+(u+12)*3,y+46,u,"הלוך וחזור",fmt("d.roundtrip_ms",1))
+    let h = (w-16)/2
+    let a = x+h+16
+    let b = y+134
+    let d = h-36
+    slab(a,b,h,262)
+    slab(x,b,h,262)
+    Mac.text(a+16,b+10,d,30,17,INK,6,"זמני עיבוד")
+    Mac.text(x+16,b+10,d,30,17,INK,6,"פעילות דיבור")
+    line(a+18,b+49,d,"חלוקה","d.cpu_wall_ms.segment",1,LIME)
+    line(a+18,b+79,d,"הפרדה","d.cpu_wall_ms.separate",1,color(2))
+    line(a+18,b+109,d,"חילוץ חתימות","d.cpu_wall_ms.embed",1,color(3))
+    line(a+18,b+139,d,"חיפוש","d.cpu_wall_ms.search",1,color(4))
+    if get("d.recent_ms")!="" { line(a+18,b+169,d,if num("d.recent_parallel")==1 { "המתנה להצלבה" } else { "חתימה קצרה" },"d.recent_ms",1,MINT) }
+    else { line(a+18,b+169,d,"מנוע בסיסי","d.cpu_wall_ms.total",1,MINT) }
+    rule(a+18,b+201,d)
+    let p50 = fmt("p50",1)
+    let p95 = fmt("p95",1)
+    pair(a+18,b+208,d,"חציון · אחוזון 95","$p50 · $p95")
+    pair(a+18,b+231,d,"חריגות מ־250 מ״ש",get("late"))
+    line(x+18,b+49,d,"דיבור","d.activity.speech",3,LIME)
+    line(x+18,b+79,d,"חפיפה","d.activity.overlap",3,color(2))
+    line(x+18,b+109,d,"חפיפה בסוף","d.activity.tail_overlap",3,color(3))
+    pair(x+18,b+142,d,"מסלול ניתוח",route(get("d.route")))
+    pair(x+18,b+164,d,"קולות פעילים",fmt("d.active",6))
+    pair(x+18,b+186,d,"יחס בין ערוצים",fmt("d.balance",3))
+    pair(x+18,b+208,d,"משך כולל במנוע",fmt("d.runtime_ms",1))
+    pair(x+18,b+230,d,"הקשר לפעימה הבאה",fmt("d.keep_ms",1))
+    let v = b+276
+    let chans = num("d.lanes.count")
+    if chans > 0 {
+        channel(a,v,h,0)
+        if chans == 2 { channel(x,v,h,1) } else {
+            slab(x,v,h,316)
+            mid(x,v+130,h,50,15,MUTED,"אין ערוץ דיבור נוסף בחלון הנבחר")
+        }
+        v += 330
+    }
+    let rows = if n > 24 { 24 } else { n }
+    let height = 86+35*rows
+    slab(x,v,w,height)
+    Mac.text(x+16,v+8,w-34,30,17,INK,6,"יומן החלטות")
+    Mac.text(x+18,v+10,w/2,26,13,MUTED,0,"$n אירועים · בחירת זמן מציגה את נתוני האירוע")
+    let xs = x+w
+    small(xs-123,v+46,88,"זמן")
+    small(xs-279,v+46,132,"מסלול")
+    small(xs-375,v+46,69,"פעילים")
+    small(x+315,v+46,w-720,"זיהוי")
+    small(x+124,v+46,147,"החלטה")
+    Mac.text(x+18,v+46,100,20,13,MUTED,0,"עיבוד")
+    let j: i32 = 0
+    while j < rows {
+        let path = "log.$j"
+        let cy = v+72+j*35
+        rule(x+16,cy,w-32)
+        Mac.button(700+j,xs-120,cy+3,96,29,if num("$path.seq") == num("d.seq") { 5 } else { 0 },fmt("$path.audio_ms",7),"")
+        small(xs-279,cy+7,132,route(get("$path.route")))
+        small(xs-375,cy+7,69,get("$path.active"))
+        Mac.text(x+286,cy+6,w-691,23,14,INK,2,get("$path.names"))
+        small(x+115,cy+7,156,reason(get("$path.lanes.0.reason")))
+        Mac.text(x+18,cy+6,99,23,13,MINT,7,fmt("$path.cpu_wall_ms.total",1))
+        j += 1
+    }
+    v+height
+}

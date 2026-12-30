@@ -1,0 +1,109 @@
+namespace voice
+
+// Display simultaneous activity separately from the decision to split.
+// A weak secondary source or duplicated voice shouldn't double the count.
+@export("voice_live_count")
+pub fn live_count(kind: i32, stats: [f32], x: [f32], y: [f32], names: i32, duplicate: i32, mut detail: [f32]) -> i32 {
+    if stats.len() != 7 || detail.len() != 4 { return -1 }
+    if kind == 3 || stats[4] < 0.0004 || stats[2] < 0.22 { return 0 }
+    if kind == 4 && stats[0] < 0.40 { return 0 }
+    if fading(stats, kind) == 1 { return 0 }
+    if kind != 2 { return 1 }
+    if x.len() != y.len() || x.len() < 4000 { return -1 }
+    let aa: f32 = 0.0
+    let bb: f32 = 0.0
+    let cross: f32 = 0.0
+    let tail = if x.len() > 8000 { x.len() - 8000 } else { 0u64 }
+    for j in tail..x.len() {
+        aa += x[j] * x[j]
+        bb += y[j] * y[j]
+        cross += x[j] * y[j]
+    }
+    let a = (aa / (x.len()-tail).to_f32()).sqrt()
+    let b = (bb / (x.len()-tail).to_f32()).sqrt()
+    let ratio = if a < b { a / (b + 0.0000001) } else { b / (a + 0.0000001) }
+    let corr = cross / ((aa*bb).sqrt() + 0.0000001)
+    detail[0] = a
+    detail[1] = b
+    detail[2] = ratio
+    detail[3] = corr
+    if corr > 0.88 || corr < -0.88 || ratio < 0.022 { return 1 }
+    if names == 2 { return 2 }
+    if duplicate == 1 && stats[3] < 0.33 { return 1 }
+    if stats[1] > 0.18 || stats[3] > 0.44 { return 2 }
+    if ratio > 0.20 && stats[1] > 0.10 && stats[3] > 0.10 { return 2 }
+    1
+}
+
+// One clean lane can be proposed for saving. Separated examples must have
+// strong overlap evidence and a nontrivial signal in both outputs.
+@export("voice_offer")
+pub fn offer(kind: i32, ms: u64, stats: [f32], active: i32, detail: [f32]) -> i32 {
+    if stats.len() != 7 || detail.len() != 4 || stats[0] < 0.60 || active == 0 { return 0 }
+    if kind == 1 && ms >= 1500 && stats[1] < 0.045 && stats[5] == 0.0 && stats[4] > 0.001 { return 1 }
+    if kind == 2 && ms >= 2000 && stats[1] > 0.30 && active == 2 && detail[2] > 0.095 { return 2 }
+    0
+}
+
+// Temporary clusters never become saved identities without a user action.
+@export("voice_same_track")
+pub fn same_track(trace: [f32], split: i32, recent: i32, repeated: i32) -> i32 {
+    if trace.len() != 12 || trace[11] < 0.5 || trace[8] < 0.24 || trace[9] < 0.24 { return 0 }
+    // A lone candidate has no real runner-up. Its gap cannot support a weak match.
+    if trace[3] < -1.5 && recent == 0 && trace[1] < 0.48 { return 0 }
+    let cutoff: f32 = if repeated >= 3 && split == 0 && track_evidence(trace) == 1 { 0.33 } else if recent == 1 { 0.39 } else { 0.44 }
+    if trace[1] >= cutoff && trace[7] >= 0.060 { 1 } else { 0 }
+}
+
+test "a known name is not necessary to count two voices" {
+    let a = [0.05f32; 4000]
+    let b = [0.03f32; 4000]
+    for i in 0..2000 { b[i] = -0.03 }
+    let stats = [0.95f32,0.65,0.97,0.54,0.04,0.0,0.4]
+    let d = [0.0f32; 4]
+    assert live_count(2, stats, a, b, 0, 0, mut d) == 2
+    assert offer(2, 2000, stats, 2, d) == 2
+    assert live_count(2, stats, a, a, 0, 0, mut d) == 1
+    assert offer(2, 2000, stats, 1, d) == 0
+}
+
+test "suggest only long enough clean examples" {
+    let clear = [0.95f32,0.01,0.98,0.005,0.04,0.0,0.94]
+    let empty = [0.0f32; 4]
+    assert offer(1, 1499, clear, 1, empty) == 0
+    assert offer(1, 1500, clear, 1, empty) == 1
+}
+
+// The lower continuity bound applies only to anonymous tracks. It cannot
+// authorize a name or update a profile. At most one vote per 250 ms frame.
+@export("voice_track_evidence")
+pub fn track_evidence(trace: [f32]) -> i32 {
+    if trace.len() != 12 || trace[1] < 0.30 || trace[7] < 0.08 || trace[8] < 0.24 || trace[9] < 0.24 { return 0 }
+    1
+}
+
+test "anonymous continuity needs successive evidence and agreement" {
+    let t = [0.0f32,0.36,1.0,0.20,2.0,0.10,0.50,0.16,0.38,0.34,0.10,1.0]
+    assert track_evidence(t) == 1
+    assert same_track(t, 0, 0, 2) == 0
+    assert same_track(t, 0, 0, 3) == 1
+    assert same_track(t, 1, 0, 3) == 0
+    t[11] = 0.0
+    assert same_track(t, 0, 0, 5) == 0
+}
+
+// Defer a potential new speaker when two existing temporary tracks are tied.
+@export("voice_wait_for_gap")
+pub fn wait_for_gap(trace: [f32]) -> i32 {
+    if trace.len() == 12 && trace[1] >= 0.42 && trace[3] >= 0.36 && trace[7] < 0.08 { 1 } else { 0 }
+}
+
+test "ambiguous tracks and a missing runner up" {
+    let t = [0.0f32,0.46,0.0,-2.0,0.0,-2.0,0.50,2.0,0.45,0.47,0.10,1.0]
+    assert same_track(t, 0, 0, 4) == 0
+    assert wait_for_gap(t) == 0
+    t[3] = 0.44
+    t[7] = 0.02
+    assert wait_for_gap(t) == 1
+    assert same_track(t, 0, 0, 4) == 0
+}

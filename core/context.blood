@@ -1,0 +1,80 @@
+namespace voice
+
+// A second reference belongs to the current room and expires with the track.
+// It only participates in anonymous tracking. Profile scores stay independent.
+@export("voice_local_reference")
+pub fn local_reference(main: [f32], local: [f32], q: [f32]) -> i32 {
+    if main.len()!=384 || local.len()!=384 || q.len()!=384 { return 0 }
+    let a=dot(main,q)
+    let b=dot(local,q)
+    if b.is_finite() && a.is_finite() && b>a { 1 } else { 0 }
+}
+@export("voice_local_update")
+pub fn local_update(mut local: [f32], q: [f32], fresh: i32, trusted: i32, match_pct: f32) -> i32 {
+    if local.len()!=384 || q.len()!=384 { return 0 }
+    if trusted==0 && (!match_pct.is_finite() || match_pct<45.0) { return 0 }
+    if fresh==1 { return add(mut local,q,0,0.0) }
+    add(mut local,q,3,0.325)
+}
+
+// One inference for the leading candidate in a lane. 'a' is the causal
+// acoustic context, 'v' contains the lane and its competitor, including
+// the candidate's immediately preceding similarity and running evidence.
+// The linear coefficients come from development meetings only.
+@export("voice_membership")
+pub fn membership(a: [f32], v: [f32], w: [f32], mut out: [f32]) -> i32 {
+    if a.len()!=13 || v.len()!=19 || w.len()!=51 || out.len()!=3 { return -1 }
+    let score=v[0]
+    let margin=v[1]
+    let low=if v[2]<v[3] { v[2] } else { v[3] }
+    let energy=v[5]
+    let weak=1.0-energy
+    let lm=v[10]
+    let overlap=v[13]
+    let old=v[17]
+    let history=v[18]
+    let f=[1.0f32,(score-0.40)*5.0,margin*4.0,(low-0.38)*3.0,(v[2]-v[3])*3.0,v[4],energy,weak,v[6],v[7],v[8],v[9],lm,v[11],v[12],overlap,v[14],v[15],v[16],
+        a[0],a[2],a[4],a[6],a[7],a[8],a[9],a[10],a[11],a[12],(old-0.4)*4.0,(score-old)*5.0,history*2.0,history*energy,energy*lm,energy*a[9],weak*a[10],weak*overlap,weak*a[12],weak*v[15],weak*score,weak*a[0],weak*a[6],weak*margin,score*a[9],score*lm,margin*lm,score*overlap,score*a[0],margin*a[0],score*a[10],margin*a[10]]
+    let z: f32 = 0.0
+    for i in 0..51 { z+=w[i]*f[i] }
+    if !z.is_finite() { return -1 }
+    out[0]=z
+    out[1]=0.65*history+0.35*score
+    out[2]=if z>0.0 { 1.0/(1.0+room_exp(0.0-z)) } else { room_exp(z)/(1.0+room_exp(z)) }
+    if v[4]<0.5 { return 0 }
+    if v[7]>0.5 && v[6]<0.5 && margin>=0.09 && low>=0.25 && z>=0.40 { return 2 }
+    0
+}
+test "local room evidence cannot overwrite a profile" {
+    let main=[0.0f32;384]
+    let other=[0.0f32;384]
+    let local=[0.0f32;384]
+    main[0]=1.0
+    main[192]=1.0
+    other[1]=1.0
+    other[193]=1.0
+    assert local_update(mut local,other,1,0,40.0)==0
+    assert local_update(mut local,other,1,1,0.0)==1
+    assert local_reference(main,local,other)==1
+    assert local_reference(main,local,main)==0
+    assert main[0]==1.0 && main[1]==0.0
+    assert local_update(mut local,main,0,1,0.0)<1
+}
+test "ambiguous lanes and duplicate proposals do not promote a pair" {
+    let acoustic=[0.0f32;13]
+    let w=[0.0f32;51]
+    let v=[0.0f32;19]
+    let out=[0.0f32;3]
+    w[0]=0.70
+    v[0]=0.47
+    v[1]=0.13
+    v[2]=0.45
+    v[3]=0.49
+    v[7]=1.0
+    assert membership(acoustic,v,w,mut out)==0
+    v[4]=1.0
+    assert membership(acoustic,v,w,mut out)==2
+    v[6]=1.0
+    assert membership(acoustic,v,w,mut out)==0
+    assert membership(acoustic,v,w[..2],mut out)==-1
+}

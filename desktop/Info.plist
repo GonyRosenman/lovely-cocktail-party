@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleIdentifier</key><string>local.voicelab.love.studio</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleName</key><string>VoiceLab</string>
+<key>CFBundleDisplayName</key><string>VoiceLab Studio</string>
+<key>CFBundleExecutable</key><string>VoiceLab</string>
+<key>CFBundleVersion</key><string>6</string>
+<key>CFBundleShortVersionString</key><string>1.4</string>
+<key>CFBundleIconFile</key><string>VoiceLab.icns</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>LSMinimumSystemVersion</key><string>14.4</string>
+<key>NSMicrophoneUsageDescription</key><string>VoiceLab Studio מקליט את השיחה ושומר אותה לזיהוי וניתוח מקומי. השמע אינו עולה לרשת.</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+</dict>
+</plist>

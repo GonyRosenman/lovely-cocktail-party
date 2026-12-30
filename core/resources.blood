@@ -1,0 +1,44 @@
+namespace voice
+
+// Never trade an audio window for a lower resource reading. One foreground
+// call and one single-threaded task can coexist with one ONNX helper.
+@export("voice_workers")
+pub fn workers(stage: i32) -> i32 {
+    // 0 executor, 1 CAM++, 2 segmentation, 3 separator, 4 ReDimNet
+    if stage==3 || stage==4 { 2 } else { 1 }
+}
+
+// CPU in percent of one core. RAM is the sum of resident MiB, with shared
+// pages deliberately counted twice. Test cancellation never targets live UI.
+@export("voice_watch")
+pub fn watch(cpu: f32, mib: i32, elapsed: i32, timeout: i32, cancelled: i32) -> i32 {
+    if cancelled!=0 { return 1 }
+    if timeout<1 || elapsed>=timeout { return 2 }
+    if !cpu.is_finite() || cpu>335.0 || cpu<0.0 { return 3 }
+    if mib>2048 || mib<0 { return 4 }
+    0
+}
+
+@export("voice_progress")
+pub fn progress(index: i32, audio_end: i32, lost: i32, gap: i32) -> i32 {
+    if index<1 || audio_end!=index*250 || lost!=0 || gap!=0 { 0 } else { 1 }
+}
+test "bound concurrency inside and across sessions" {
+    assert workers(0)==1
+    assert workers(1)+workers(4)<=3
+    assert workers(3)+workers(5)<=3
+    assert workers(17)==1
+}
+test "one high sample ends a test and idle can enter" {
+    assert watch(0.0,100,0,400,0)==0
+    assert watch(300.0,400,399,400,1)==1
+    assert watch(2.0,220,400,400,0)==2
+    assert watch(336.0,160,50,1000,0)==3
+    assert watch(50.0,2049,1,100,0)==4
+}
+test "no hidden hop, reset or early success" {
+    assert progress(6,1500,0,0)==1
+    assert progress(6,1500,1,0)==0
+    assert progress(6,1250,0,0)==0
+    assert progress(6,1500,0,1)==0
+}

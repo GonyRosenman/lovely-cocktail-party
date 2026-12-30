@@ -1,0 +1,56 @@
+namespace voice
+
+// Original 24-block Conv-TasNet in time-major order. Accelerate supplies
+// dense matrix products. The platform adapter fuses adjacent FP32 vector ops.
+// One caller-owned slab contains the encoder output, normalized activations,
+// residual state, skip sum and a pair of masks. No per-block allocations.
+extern service Accelerate {
+    fn analysis(x: [f32], w: [f32], mut tmp: [f32]) = "vl_analysis"
+    fn project(t: u64, w: [f32], mut tmp: [f32]) = "vl_project"
+    fn temporal(t: u64, dilation: u64, w: [f32], mut tmp: [f32]) = "vl_temporal"
+    fn accumulate(t: u64, skip: i32, w: [f32], mut tmp: [f32]) = "vl_accumulate"
+    fn synthesis(t: u64, w: [f32], mut tmp: [f32], mut y: [f32]) = "vl_synthesis"
+}
+priv fn dilation(layer: u64) -> u64 {
+    let stride=1u64
+    for i in 0..(layer%8) { stride *= 2 }
+    stride
+}
+@export("voice_separator")
+pub fn separator(x: [f32], weights: [f32], mut work: [f32], mut y: [f32]) -> i32 {
+    if x.len()<4000 || x.len()>160000 || y.len()!=x.len()*2 { return 0 }
+    let t=x.len()/16-1
+    if work.len()<t*1792 || weights.len()!=5001265 { return 0 }
+    let at=16384u64+1024+65536+128
+    provide { Accelerate } {
+        Accelerate.analysis(x,weights[..at],mut work)
+        for layer in 0..24 {
+            let next=at+65536+512+1+1024
+            Accelerate.project(t,weights[at..next],mut work)
+            at=next
+            next+=1536+512+1+1024
+            Accelerate.temporal(t,dilation(layer),weights[at..next],mut work)
+            at=next
+            next+=65536+128
+            Accelerate.accumulate(t,1,weights[at..next],mut work)
+            at=next
+            if layer<23 {
+                next+=65536+128
+                Accelerate.accumulate(t,0,weights[at..next],mut work)
+                at=next
+            }
+        }
+        if at+1+131072+1024+16384!=weights.len() { return 0 }
+        Accelerate.synthesis(t,weights[at..weights.len()],mut work,mut y)
+    }
+    1
+}
+test "temporal scales repeat after eight blocks and missing weights are refused" {
+    assert dilation(0)==1 && dilation(7)==128
+    assert dilation(8)==1 && dilation(23)==128
+    let x=[0.0f32;4]
+    let w=[0.0f32;4]
+    let a=[0.0f32;4]
+    let y=[0.0f32;8]
+    assert separator(x,w,mut a,mut y)==0
+}

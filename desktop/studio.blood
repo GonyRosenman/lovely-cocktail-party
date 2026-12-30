@@ -1,0 +1,109 @@
+namespace voicelab
+
+fn recording_bar(x: i32,y: i32,w: i32,phase: i32) needs { Mac } {
+    pill(30,x,y,120,"תיקיית שמע","folder")
+    if phase == 1 || phase == 4 {
+        pill(32,x+128,y,142,"האזנה חוזרת","clock.arrow.circlepath")
+        pill(33,x+278,y,110,"מיקסר","slider.vertical.3")
+        pill(34,x+396,y,132,if num("experiment")==1 { "עצירת ניסוי" } else { "27 ניסויים" },"flask")
+    }
+    if phase == 4 { pill(6,x+536,y,117,"שיחה חדשה","arrow.counterclockwise") }
+    let right = x+w
+    let n = num("sensitivity")
+    let value = if n<0 { "כבוי" } else { "$n" }
+    let name = if phase == 3 { "מקליט מקומית" } else if phase == 4 { "רגישות · $value" } else { "רגישות לדיבור · $value" }
+    Mac.text(right-159,y,138,32,14,INK,2,name)
+    Mac.box(right-11,y+12,8,8,4,if phase == 3 { 0xff8277 } else { MINT },0)
+    if phase == 3 && num("e.ambient.available")==1 {
+        let level = fmt("e.ambient.background",3)
+        Mac.text(right-390,y,183,32,14,MUTED,2,"רקע יציב · $level")
+    }
+}
+fn cloud(x: i32,y: i32,w: i32) needs { Mac } {
+    slab(x,y,w,260)
+    let width = w/2-32
+    Mac.text(x+16,y+10,width,26,15,INK,6,"מפת חתימות · ביחס לקול הראשון")
+    let left = x+20
+    let top = y+49
+    Mac.box(left,top,width-8,128,9,BASE,EDGE)
+    for j in 1..4 {
+        Mac.box(left+(width-8)*j.to_i32()/4,top+4,1,120,0,EDGE,0)
+        Mac.box(left+4,top+32*j.to_i32(),width-16,1,0,EDGE,0)
+    }
+    let i = if num("log.count")>100 { 100 } else { num("log.count") }
+    while i>0 {
+        i -= 1
+        for j in 0..2 {
+            let p = "log.$i.lanes.$j"
+            if get("$p.xcos")!="" {
+                let cx = left+9+(1000+Mac.number("$p.xcos",1000))*(width-26)/2000
+                let cy = top+8+(1000-Mac.number("$p.ycos",1000))*112/2000
+                let k = num("$p.track_number")
+                let ink = if k>0 { color(k) } else { QUIET }
+                let size = if num("log.$i.seq")==num("d.seq") { 11 } else { 5 }
+                Mac.box(cx-size/2,cy-size/2,size,size,(size+1)/2,ink,if size==11 { INK } else { 0 })
+            }
+        }
+    }
+    Mac.text(left,y+183,width,24,12,MUTED,0,"X  CAM++     /     Y  ReDimNet2          −1 … +1")
+    let a = x+w/2+16
+    Mac.text(a,y+10,width,26,16,INK,6,"רקע ודיבור · אומדן משני")
+    line(a,y+49,width,"רקע יציב","d.ambient.background",3,color(3))
+    line(a,y+81,width,"דיבור גולמי","d.activity.tail_speech",3,color(2))
+    line(a,y+113,width,"דיבור משוקלל","d.ambient.adjusted",3,LIME)
+    pair(a,y+148,width,"רצפת רעש",fmt("d.ambient.floor_db",5))
+    if num("d.room.available")==1 {
+        let none = fmt("d.room.zero",3)
+        let both = fmt("d.room.overlap",3)
+        pair(a,y+175,width,"חדר · שקט / חפיפה","$none / $both")
+    } else { pair(a,y+175,width,"ערוץ קלט",fmt("d.mic",6)) }
+    rule(x+16,y+212,w-32)
+    if num("d.pair_hypothesis.count")==2 {
+        let a1 = get("d.pair_hypothesis.0.id")
+        let a2 = get("d.pair_hypothesis.1.id")
+        let v1 = fmt("d.pair_hypothesis.0.similarity_pct",2)
+        let v2 = fmt("d.pair_hypothesis.1.similarity_pct",2)
+        Mac.text(x+18,y+219,w-36,28,14,color(3),2,"השערת צמד בלבד   ·   $a1  $v1    /    $a2  $v2")
+    } else {
+        small(x+16,y+222,w-32,"בחפיפה יוצג כאן הצמד הקרוב ביותר · ההשערה אינה מאשרת זהות")
+    }
+}
+fn badge(x: i32,y: i32,p: str) needs { Mac } {
+    let v = num(p)
+    let missing = get(p)=="" || get(p)=="na"
+    let ink = if missing { QUIET } else if v>=4 { 0x99bdff } else if v==3 { MINT } else if v==2 { 0xffcd80 } else { 0xff867c }
+    Mac.box(x,y,77,27,8,BASE,EDGE)
+    mid(x,y,77,27,12,ink,if missing { "לא נבדק" } else if v>=4 { "טוב" } else if v==3 { "עובד" } else if v==2 { "חלקי" } else { "חסר" })
+}
+fn ways(x: i32,w: i32) needs { Mac } {
+    Mac.text(x,16,w,38,24,INK,6,"Love Ways  /  מפת הבקשות")
+    pill(39,x,18,138,"חזרה לזיהוי","arrow.turn.up.right")
+    small(x,61,w,get("plan.intro"))
+    let y: i32 = 96
+    let i: i32 = 0
+    while i<num("plan.batches.count") {
+        let p = "plan.batches.$i"
+        let name = get("$p.name")
+        let k = i+1
+        Mac.text(x+264,y,w-266,30,18,color(k),6,"$k   /   $name")
+        mid(x,y,77,30,12,MUTED,"חוויה")
+        mid(x+84,y,77,30,12,MUTED,"נגישות")
+        mid(x+168,y,77,30,12,MUTED,"ביצוע")
+        y += 40
+        let j: i32 = 0
+        while j<num("$p.items.count") {
+            let r = "$p.items.$j"
+            rule(x,y,w)
+            badge(x,y+16,"$r.scores.2")
+            badge(x+84,y+16,"$r.scores.1")
+            badge(x+168,y+16,"$r.scores.0")
+            Mac.text(x+260,y+5,w-262,25,15,INK,6,get("$r.ask"))
+            small(x+260,y+32,w-262,get("$r.basis.0"))
+            y+=61
+            j+=1
+        }
+        y+=20
+        i+=1
+    }
+    Mac.end(y+20)
+}

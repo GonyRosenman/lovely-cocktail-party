@@ -1,0 +1,12 @@
+Package {
+    name: "voicelab"
+    entry: "voicelab.main"
+    ffi: Ffi {
+        symbols: ["vl_*"]
+        macos: Link {
+            c_sources: ["mac.m"]
+            c_flags: ["-fobjc-arc"]
+            frameworks: ["AppKit", "AVFoundation", "AudioToolbox", "CoreAudio", "CoreMedia", "UniformTypeIdentifiers"]
+        }
+    }
+}

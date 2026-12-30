@@ -1,0 +1,157 @@
+namespace voicelab
+
+// Native macOS platform boundary. AppKit owns views and system sheets.
+// All navigation, layout, actions and the listening state machine live in Love.
+extern service Mac {
+    fn run() -> i32 = "vl_run"
+    fn read(path: [u8], format: i32, mut out: [u8]) -> u64 = "vl_read"
+    fn number(path: [u8], scale: i32) -> i32 = "vl_number"
+    fn width() -> i32 = "vl_width"
+    fn begin() = "vl_begin"
+    fn end(h: i32) = "vl_end"
+    fn box(x: i32, y: i32, w: i32, h: i32, radius: i32, fill: i32, stroke: i32) = "vl_box"
+    fn text(x: i32, y: i32, w: i32, h: i32, size: i32, ink: i32, style: i32, value: [u8]) = "vl_text"
+    fn button(id: i32, x: i32, y: i32, w: i32, h: i32, theme: i32, title: [u8], symbol: [u8]) = "vl_button"
+    fn symbol(x: i32, y: i32, size: i32, ink: i32, name: [u8]) = "vl_symbol"
+    fn wave(x: i32, y: i32, w: i32, h: i32, live: i32, left: i32, right: i32) = "vl_wave"
+    fn rail(x: i32, y: i32, w: i32, h: i32) = "vl_rail"
+    fn action(code: i32) = "vl_action"
+    fn select(row: i32) = "vl_select"
+    fn notice(message: [u8]) = "vl_notice"
+    fn dialog(code: i32, key: [u8], title: [u8], body: [u8], button: [u8], field: i32, initial: [u8]) = "vl_dialog"
+    fn send(op: [u8], key: [u8], value: [u8], target: [u8], consensus: i32) = "vl_send"
+}
+
+fn fmt(path: str, mode: i32) -> str needs { Mac } {
+    let buf = [0u8; 2048]
+    let n = Mac.read(path, mode, mut buf)
+    std.text.from_utf8_lossy(buf[..n])
+}
+fn get(path: str) -> str needs { Mac } { fmt(path, 0) }
+fn num(path: str) -> i32 needs { Mac } { Mac.number(path, 1) }
+fn on(flag: bool) -> i32 { if flag { 1 } else { 0 } }
+fn request(op: str) needs { Mac } { Mac.send(op, "", "", "", 1) }
+fn start(demo: bool, consensus: bool) needs { Mac } {
+    let input = if demo { "demo" } else { "mic" }
+    Mac.send("begin", "", input, "", on(consensus))
+}
+
+// s[0] diagnostic tab, [1] demo, [2] phase, [3] freeze,
+// [4..6] pagination. Phase 0 loading, 1 ready, 2 opening, 3 live,
+// 4 stopped, 5 stopping, 6 engine disconnected.
+fn update(mut s: [i32]) needs { Mac } {
+    let kind = get("msg.type")
+    if kind == "ready" { s[2] = 1 }
+    if kind == "started" {
+        if s[2] != 2 { request("stop"); return }
+        s[1] = on(get("msg.source") == "demo")
+        s[2] = 3
+        s[3] = 0
+        s[4] = 0
+        s[5] = 0
+        Mac.action(if s[1] == 1 { 3 } else { 2 })
+    }
+    if kind == "stopped" { s[2] = 4 }
+    if kind == "cleared" {
+        for i in 1..7 { s[i] = 0 }
+        s[2] = 1
+    }
+    if kind == "error" && s[2] == 2 { s[2] = 1 }
+    if kind == "changed" || kind == "error" { Mac.notice(get("msg.message")) }
+    if kind == "preview" && s[2] == 4 { Mac.action(6) }
+}
+fn track_name(row: str) -> str needs { Mac } {
+    let label = get("$row.label")
+    if label != "" { return label }
+    let n = num("$row.number")
+    "דגימה זמנית $n"
+}
+fn manage(code: i32, demo: bool, page_t: i32, page_p: i32) needs { Mac } {
+    let i = code % 100
+    let group = code / 100
+    let t = "tracks.${page_t * 6 + i}"
+    let p = "profiles.${page_p * 6 + i}"
+    let key = get("$t.key")
+    let name = get("$p.label")
+    let who = track_name(t)
+    let note = if demo { " השינויים בדוגמה זמניים." } else { "" }
+    if group == 1 {
+        let clean = num("$t.split") == 0
+        let hint = if clean { "" } else { "הקול הופרד מחפיפה. כדאי להאזין לדגימה לפני השמירה. " }
+        let mode = if clean && num("profiles.count") > 0 { 2 } else { 1 }
+        Mac.dialog(21, key, "שמירת $who", "${hint}שמרו חתימה מקומית בהסכמת הדובר. אפשר להשאיר את השם ריק ולקבל מספר אוטומטי.$note", "שמירה", mode, "")
+    }
+    if group == 2 { Mac.send("preview", key, "", "", 1) }
+    if group == 3 { Mac.send("dismiss", key, "", "", 1) }
+    if group == 4 { Mac.dialog(22, key, "חיזוק החתימה", "להוסיף את הדגימה לחתימה של $who? אשרו רק אם הזיהוי נכון.$note", "הוספה", 0, "") }
+    let anonymous = num("$p.anonymous")==1
+    let amount = num("$p.n")
+    if group == 5 { Mac.dialog(23, name, if anonymous { "הוספת שם" } else { "שינוי שם" }, "השינוי חל על השם בלבד. כל דגימות הזיהוי יישמרו.$note", "שמירת שם", 1, if anonymous { "" } else { name.clone() }) }
+    if group == 6 { Mac.dialog(24, name, "מחיקת הקול של $name מהמאגר?", "השם והחתימה הקולית יימחקו, כולל כל דגימות הזיהוי ששימשו לבנייתה ($amount). לזיהוי עתידי יהיה צורך לשמור את הקול מחדש. הקלטות קודמות והיומנים שלהן יישארו במחשב.$note", "מחיקת דגימות הקול", 0, "") }
+    if group == 8 && !anonymous { Mac.dialog(25, name, "להסיר רק את השם $name?", "הקול ימשיך להיות מזוהה תחת כינוי אוטומטי. כל דגימות הזיהוי יישמרו. אפשר להוסיף שם חדש בכל עת. הקלטות ויומנים קודמים לא ישתנו.$note", "הסרת שם בלבד", 0, "") }
+}
+
+fn dispatch(k: i32, mut s: [i32]) needs { Mac } {
+    if k == -3 { update(mut s); return }
+    if k == -4 && s[2] == 2 { start(false, num("consensus") == 1) }
+    if k == -5 || k == -6 {
+        Mac.action(4)
+        if k == -6 { s[2] = 6 } else {
+            if s[2] == 3 { request("stop") }
+            s[2] = if num("log.count") > 0 { 4 } else { 1 }
+        }
+        Mac.notice(get("failure"))
+    }
+    if k == -7 && s[2] == 3 { Mac.action(4); request("stop"); s[2] = 5 }
+    if k == 1 || k == 2 { s[0] = k - 1; Mac.action(9) }
+    if (k == 3 || k == 4) && (s[2] == 1 || s[2] == 4) {
+        s[2] = 2
+        Mac.action(4)
+        Mac.notice("")
+        if k == 3 { Mac.action(1) } else { start(true, num("consensus") == 1) }
+    }
+    if k == 5 && (s[2] == 2 || s[2] == 3) {
+        Mac.action(4)
+        s[2] = 5
+        request("stop")
+    }
+    if k == 6 { Mac.action(4); request("clear"); Mac.notice("") }
+    if k >= 30 && k <= 49 { Mac.action(k) }
+    if k == 7 { Mac.action(7) }
+    if k == 8 && num("log.count") > 0 {
+        s[3] = 1 - s[3]
+        Mac.select(if s[3] == 0 { -1 } else { 0 })
+    }
+    if k == 9 { Mac.action(8) }
+    if k == 10 { Mac.action(10) }
+    if k == 11 { Mac.action(11) }
+    if k == 12 { s[4] = s[4] - 1 }
+    if k == 13 { s[4] = s[4] + 1 }
+    if k == 14 { s[5] = s[5] - 1 }
+    if k == 15 { s[5] = s[5] + 1 }
+    if k == 16 { Mac.action(12); s[5] = 0 }
+    if k == 17 { s[2] = 0; Mac.notice(""); Mac.action(13) }
+    if k >= 21 && k <= 25 {
+        let key = get("dialog.key")
+        let value = get("dialog.value")
+        let target = get("dialog.target")
+        let op = if k == 25 { "clear_name" } else if k == 23 { "rename" } else if k == 24 { "delete" } else if k == 22 || target != "" { "improve" } else { "save" }
+        Mac.send(op, key, value, target, 1)
+    }
+    if (k >= 100 && k < 700) || (k>=800 && k<806) { manage(k, s[1] == 1, s[4], s[5]) }
+    if k >= 700 && k < 740 { s[3] = 1; Mac.select(k - 700) }
+}
+@export("vl_event")
+pub fn event(k: i32, mut s: [i32]) -> i32 needs { Mac } {
+    if s.len() < 8 { return 0 }
+    dispatch(k, mut s)
+    let tn = num("tracks.count")
+    let pn = num("profiles.count")
+    if s[4] < 0 || s[4] * 6 >= tn { s[4] = 0 }
+    if s[5] < 0 || s[5] * 6 >= pn { s[5] = 0 }
+    screen(s)
+    1
+}
+pub fn main() -> u8 {
+    provide { Mac } { Mac.run().to_u8() }
+}
