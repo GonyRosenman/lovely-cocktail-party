@@ -1,0 +1,1671 @@
+{
+  "summary": {
+    "design": {
+      "n": 27,
+      "stable": 23,
+      "extra": 4,
+      "miss": 0,
+      "swapped": 0,
+      "no_far": 0,
+      "separate": 27,
+      "both": 18,
+      "solo_double": 2
+    },
+    "holdout": {
+      "n": 12,
+      "stable": 12,
+      "extra": 0,
+      "miss": 0,
+      "swapped": 0,
+      "no_far": 0,
+      "separate": 12,
+      "both": 7,
+      "solo_double": 0
+    }
+  },
+  "runs": [
+    {
+      "params": {
+        "index": 0,
+        "speaker": 0,
+        "other": 1,
+        "db": -6,
+        "hz": 2300,
+        "wet": 0.2,
+        "tail": 0.15,
+        "snr": 30,
+        "ratio": -6,
+        "delay": 0
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 1,
+        "speaker": 1,
+        "other": 3,
+        "db": -6,
+        "hz": 2300,
+        "wet": 0.75,
+        "tail": 0.15,
+        "snr": 38,
+        "ratio": 0,
+        "delay": 200
+      },
+      "out": {
+        "n": 3,
+        "extra": true,
+        "miss": false,
+        "stable": false,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          2,
+          3
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 2,
+        "speaker": 2,
+        "other": 5,
+        "db": -6,
+        "hz": 2300,
+        "wet": 1.35,
+        "tail": 0.15,
+        "snr": 46,
+        "ratio": 6,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 3,
+        "speaker": 3,
+        "other": 5,
+        "db": -6,
+        "hz": 3400,
+        "wet": 0.2,
+        "tail": 0.35,
+        "snr": 30,
+        "ratio": 0,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 4,
+        "speaker": 4,
+        "other": 7,
+        "db": -6,
+        "hz": 3400,
+        "wet": 0.75,
+        "tail": 0.35,
+        "snr": 38,
+        "ratio": 6,
+        "delay": 0
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 5,
+        "speaker": 5,
+        "other": 6,
+        "db": -6,
+        "hz": 3400,
+        "wet": 1.35,
+        "tail": 0.35,
+        "snr": 46,
+        "ratio": -6,
+        "delay": 200
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 6,
+        "speaker": 6,
+        "other": 9,
+        "db": -6,
+        "hz": 6000,
+        "wet": 0.2,
+        "tail": 0.6,
+        "snr": 30,
+        "ratio": 6,
+        "delay": 200
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 7,
+        "speaker": 7,
+        "other": 8,
+        "db": -6,
+        "hz": 6000,
+        "wet": 0.75,
+        "tail": 0.6,
+        "snr": 38,
+        "ratio": -6,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 8,
+        "speaker": 8,
+        "other": 10,
+        "db": -6,
+        "hz": 6000,
+        "wet": 1.35,
+        "tail": 0.6,
+        "snr": 46,
+        "ratio": 0,
+        "delay": 0
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": true,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 9,
+        "speaker": 9,
+        "other": 10,
+        "db": -13,
+        "hz": 2300,
+        "wet": 0.2,
+        "tail": 0.35,
+        "snr": 38,
+        "ratio": 0,
+        "delay": 200
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 10,
+        "speaker": 10,
+        "other": 0,
+        "db": -13,
+        "hz": 2300,
+        "wet": 0.75,
+        "tail": 0.35,
+        "snr": 46,
+        "ratio": 6,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 11,
+        "speaker": 11,
+        "other": 2,
+        "db": -13,
+        "hz": 2300,
+        "wet": 1.35,
+        "tail": 0.35,
+        "snr": 30,
+        "ratio": -6,
+        "delay": 0
+      },
+      "out": {
+        "n": 3,
+        "extra": true,
+        "miss": false,
+        "stable": false,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          2,
+          3
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 12,
+        "speaker": 0,
+        "other": 2,
+        "db": -13,
+        "hz": 3400,
+        "wet": 0.2,
+        "tail": 0.6,
+        "snr": 38,
+        "ratio": 6,
+        "delay": 0
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 13,
+        "speaker": 1,
+        "other": 4,
+        "db": -13,
+        "hz": 3400,
+        "wet": 0.75,
+        "tail": 0.6,
+        "snr": 46,
+        "ratio": -6,
+        "delay": 200
+      },
+      "out": {
+        "n": 3,
+        "extra": true,
+        "miss": false,
+        "stable": false,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          2,
+          3
+        ],
+        "overlap": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 14,
+        "speaker": 2,
+        "other": 3,
+        "db": -13,
+        "hz": 3400,
+        "wet": 1.35,
+        "tail": 0.6,
+        "snr": 30,
+        "ratio": 0,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 15,
+        "speaker": 3,
+        "other": 6,
+        "db": -13,
+        "hz": 6000,
+        "wet": 0.2,
+        "tail": 0.15,
+        "snr": 38,
+        "ratio": -6,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 16,
+        "speaker": 4,
+        "other": 5,
+        "db": -13,
+        "hz": 6000,
+        "wet": 0.75,
+        "tail": 0.15,
+        "snr": 46,
+        "ratio": 0,
+        "delay": 0
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 17,
+        "speaker": 5,
+        "other": 7,
+        "db": -13,
+        "hz": 6000,
+        "wet": 1.35,
+        "tail": 0.15,
+        "snr": 30,
+        "ratio": 6,
+        "delay": 200
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 18,
+        "speaker": 6,
+        "other": 7,
+        "db": -20,
+        "hz": 2300,
+        "wet": 0.2,
+        "tail": 0.6,
+        "snr": 46,
+        "ratio": 6,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 19,
+        "speaker": 7,
+        "other": 9,
+        "db": -20,
+        "hz": 2300,
+        "wet": 0.75,
+        "tail": 0.6,
+        "snr": 30,
+        "ratio": -6,
+        "delay": 0
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": true,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 20,
+        "speaker": 8,
+        "other": 11,
+        "db": -20,
+        "hz": 2300,
+        "wet": 1.35,
+        "tail": 0.6,
+        "snr": 38,
+        "ratio": 0,
+        "delay": 200
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 21,
+        "speaker": 9,
+        "other": 11,
+        "db": -20,
+        "hz": 3400,
+        "wet": 0.2,
+        "tail": 0.15,
+        "snr": 46,
+        "ratio": -6,
+        "delay": 200
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 22,
+        "speaker": 10,
+        "other": 1,
+        "db": -20,
+        "hz": 3400,
+        "wet": 0.75,
+        "tail": 0.15,
+        "snr": 30,
+        "ratio": 0,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 23,
+        "speaker": 11,
+        "other": 0,
+        "db": -20,
+        "hz": 3400,
+        "wet": 1.35,
+        "tail": 0.15,
+        "snr": 38,
+        "ratio": 6,
+        "delay": 0
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 24,
+        "speaker": 0,
+        "other": 3,
+        "db": -20,
+        "hz": 6000,
+        "wet": 0.2,
+        "tail": 0.35,
+        "snr": 46,
+        "ratio": 0,
+        "delay": 0
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 25,
+        "speaker": 1,
+        "other": 2,
+        "db": -20,
+        "hz": 6000,
+        "wet": 0.75,
+        "tail": 0.35,
+        "snr": 30,
+        "ratio": 6,
+        "delay": 200
+      },
+      "out": {
+        "n": 3,
+        "extra": true,
+        "miss": false,
+        "stable": false,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          2,
+          3
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 26,
+        "speaker": 2,
+        "other": 4,
+        "db": -20,
+        "hz": 6000,
+        "wet": 1.35,
+        "tail": 0.35,
+        "snr": 38,
+        "ratio": -6,
+        "delay": 450
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 27,
+        "speaker": 12,
+        "other": 17,
+        "db": -9,
+        "hz": 2700,
+        "wet": 0.9,
+        "tail": 0.42,
+        "snr": 31,
+        "ratio": -5,
+        "delay": 100
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 28,
+        "speaker": 13,
+        "other": 18,
+        "db": -17,
+        "hz": 2700,
+        "wet": 1.15,
+        "tail": 0.42,
+        "snr": 42,
+        "ratio": -5,
+        "delay": 350
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 29,
+        "speaker": 14,
+        "other": 19,
+        "db": -22,
+        "hz": 2700,
+        "wet": 0.35,
+        "tail": 0.42,
+        "snr": 39,
+        "ratio": -5,
+        "delay": 100
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 30,
+        "speaker": 15,
+        "other": 20,
+        "db": -9,
+        "hz": 2700,
+        "wet": 0.9,
+        "tail": 0.42,
+        "snr": 31,
+        "ratio": -5,
+        "delay": 350
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 31,
+        "speaker": 16,
+        "other": 21,
+        "db": -17,
+        "hz": 3850,
+        "wet": 1.15,
+        "tail": 0.42,
+        "snr": 42,
+        "ratio": 0,
+        "delay": 100
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 32,
+        "speaker": 17,
+        "other": 22,
+        "db": -22,
+        "hz": 3850,
+        "wet": 0.35,
+        "tail": 0.42,
+        "snr": 39,
+        "ratio": 0,
+        "delay": 350
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 33,
+        "speaker": 18,
+        "other": 23,
+        "db": -9,
+        "hz": 3850,
+        "wet": 0.9,
+        "tail": 0.42,
+        "snr": 31,
+        "ratio": 0,
+        "delay": 100
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 34,
+        "speaker": 19,
+        "other": 12,
+        "db": -17,
+        "hz": 3850,
+        "wet": 1.15,
+        "tail": 0.42,
+        "snr": 42,
+        "ratio": 0,
+        "delay": 350
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 35,
+        "speaker": 20,
+        "other": 13,
+        "db": -22,
+        "hz": 5100,
+        "wet": 0.35,
+        "tail": 0.42,
+        "snr": 39,
+        "ratio": 5,
+        "delay": 100
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "index": 36,
+        "speaker": 21,
+        "other": 14,
+        "db": -9,
+        "hz": 5100,
+        "wet": 0.9,
+        "tail": 0.42,
+        "snr": 31,
+        "ratio": 5,
+        "delay": 350
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 37,
+        "speaker": 22,
+        "other": 15,
+        "db": -17,
+        "hz": 5100,
+        "wet": 1.15,
+        "tail": 0.42,
+        "snr": 42,
+        "ratio": 5,
+        "delay": 100
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": false,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "params": {
+        "index": 38,
+        "speaker": 23,
+        "other": 16,
+        "db": -22,
+        "hz": 5100,
+        "wet": 0.35,
+        "tail": 0.42,
+        "snr": 39,
+        "ratio": 5,
+        "delay": 350
+      },
+      "out": {
+        "n": 2,
+        "extra": false,
+        "miss": false,
+        "stable": true,
+        "separate": true,
+        "swapped": false,
+        "both": true,
+        "no_far": false,
+        "solo_double": false,
+        "assignments": [
+          1,
+          1,
+          2
+        ],
+        "overlap": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  ]
+}

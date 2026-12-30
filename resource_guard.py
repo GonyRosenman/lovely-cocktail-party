@@ -133,7 +133,7 @@ def supervise(command,seconds,report,build=False):
     watch=policy()
     lock=lease('tests')
     if not lock or occupied('live'):
-        print('VoiceLab is busy. No job was queued.',file=sys.stderr)
+        print('Lovely Cocktail Party is busy. No job was queued.',file=sys.stderr)
         return 73
     me=psutil.Process()
     parent=os.getppid()
@@ -142,7 +142,7 @@ def supervise(command,seconds,report,build=False):
         nonlocal stop
         stop=s
     for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGHUP):signal.signal(sig,cancel)
-    mine=ROOT.parent if ROOT.name=='VoiceLab' else ROOT.parents[3]
+    mine=ROOT.parents[3] if ROOT.name=='engine' and ROOT.parent.name=='Resources' else ROOT
     # Include idle app copies and their engine children in the aggregate.
     apps=[]
     for p in psutil.process_iter(['pid','name']):
@@ -158,7 +158,7 @@ def supervise(command,seconds,report,build=False):
             if Path(p.exe()).is_relative_to(mine):
                 apps.append(p)
                 apps.extend(p.children(recursive=True))
-    archive=mine/'VoiceLab/private/Recordings'
+    archive=mine/'private/Recordings'
     def recording():
         if occupied('live'):return True
         if not archive.is_dir():return False
@@ -220,7 +220,7 @@ def supervise(command,seconds,report,build=False):
                 rss_peak_mib=max(r[2]for r in samples),threads_peak=max(r[3]for r in samples),
                 elapsed_s=samples[-1][0],app_processes=len(apps),left=survivors)
             if report:report.write_text(json.dumps(dict(**stats,sample_columns=['sec','cpu','rss_mib','threads','processes'],samples=samples)))
-            print('VoiceLab guard',stats,file=sys.stderr)
+            print('Lovely Cocktail Party guard',stats,file=sys.stderr)
         lock.close()
     return rc
 

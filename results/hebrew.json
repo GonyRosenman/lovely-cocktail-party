@@ -1,0 +1,4756 @@
+{
+  "summary": {
+    "total": 791,
+    "with_candidates": 774,
+    "accepted": 0,
+    "peak_pct": 41.91
+  },
+  "clips": [
+    {
+      "clip": "10021985945417760756",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.95
+    },
+    {
+      "clip": "10038716172933916115",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.93
+    },
+    {
+      "clip": "10049162159769856528",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.13
+    },
+    {
+      "clip": "10058361494606296661",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.14
+    },
+    {
+      "clip": "10062352599179116465",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.19
+    },
+    {
+      "clip": "10062579830028370163",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.75
+    },
+    {
+      "clip": "10072864448619362839",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.57
+    },
+    {
+      "clip": "10084140871285206364",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.8
+    },
+    {
+      "clip": "10134852631230695304",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.56
+    },
+    {
+      "clip": "10190521013872509345",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.59
+    },
+    {
+      "clip": "10203204494190593120",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.14
+    },
+    {
+      "clip": "10219432526584345872",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.83
+    },
+    {
+      "clip": "10243867899518812236",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.03
+    },
+    {
+      "clip": "10249538063522799887",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.0
+    },
+    {
+      "clip": "10249943519601240684",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.68
+    },
+    {
+      "clip": "10260222940973317656",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.01
+    },
+    {
+      "clip": "10263266185176824960",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.94
+    },
+    {
+      "clip": "10271661549681845441",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.83
+    },
+    {
+      "clip": "102772611047274998",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.8
+    },
+    {
+      "clip": "10281724858029264537",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.83
+    },
+    {
+      "clip": "10296947044088826955",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.27
+    },
+    {
+      "clip": "10313687850734189313",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.66
+    },
+    {
+      "clip": "10336609034681531374",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.11
+    },
+    {
+      "clip": "10336635898979686281",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.96
+    },
+    {
+      "clip": "10343161966501835152",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.75
+    },
+    {
+      "clip": "10365291785740985871",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.9
+    },
+    {
+      "clip": "10379002690752254011",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.83
+    },
+    {
+      "clip": "10405588310312483740",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.09
+    },
+    {
+      "clip": "10411778062797696632",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.07
+    },
+    {
+      "clip": "10527083781363523307",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.89
+    },
+    {
+      "clip": "10527270537425705538",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.89
+    },
+    {
+      "clip": "10531870898267354731",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.54
+    },
+    {
+      "clip": "10573557091529397830",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.13
+    },
+    {
+      "clip": "10595680865457232695",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.83
+    },
+    {
+      "clip": "10609928287871712594",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.92
+    },
+    {
+      "clip": "1062031265143490849",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.66
+    },
+    {
+      "clip": "10623722249756930454",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.67
+    },
+    {
+      "clip": "10644564750491259525",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.55
+    },
+    {
+      "clip": "10671296103375413199",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.34
+    },
+    {
+      "clip": "1071817449427799096",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.2
+    },
+    {
+      "clip": "10736655925083790059",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.41
+    },
+    {
+      "clip": "10737946571711796133",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.37
+    },
+    {
+      "clip": "10742549029185862320",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.33
+    },
+    {
+      "clip": "10744260442384711132",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.37
+    },
+    {
+      "clip": "10789836476789544416",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.58
+    },
+    {
+      "clip": "10802447565377436171",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "10823026879284156965",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.54
+    },
+    {
+      "clip": "10831444241015139432",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.16
+    },
+    {
+      "clip": "10868245891768666791",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.42
+    },
+    {
+      "clip": "10903617939455240478",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.93
+    },
+    {
+      "clip": "10914643593281297282",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.08
+    },
+    {
+      "clip": "10920187114030805529",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.6
+    },
+    {
+      "clip": "10993079350425251272",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.3
+    },
+    {
+      "clip": "1100366397166414472",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.33
+    },
+    {
+      "clip": "1101526482926374971",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.05
+    },
+    {
+      "clip": "11019446152981901816",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.13
+    },
+    {
+      "clip": "11035479380456217672",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.06
+    },
+    {
+      "clip": "11046573150726385474",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.92
+    },
+    {
+      "clip": "11071141880375017489",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.99
+    },
+    {
+      "clip": "11086736344915854194",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.23
+    },
+    {
+      "clip": "11089017973699285510",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.87
+    },
+    {
+      "clip": "11094902400624753564",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.32
+    },
+    {
+      "clip": "11135991040261476809",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.07
+    },
+    {
+      "clip": "11145584623559134796",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.4
+    },
+    {
+      "clip": "11210687672221881246",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.85
+    },
+    {
+      "clip": "11218913600946265333",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.53
+    },
+    {
+      "clip": "11245875030612691124",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.25
+    },
+    {
+      "clip": "11247048670329678599",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.3
+    },
+    {
+      "clip": "11264832587461763954",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.35
+    },
+    {
+      "clip": "11291940748470064256",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.54
+    },
+    {
+      "clip": "11354706396061848884",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.41
+    },
+    {
+      "clip": "11363578695777639513",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.47
+    },
+    {
+      "clip": "1141171045527282400",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.71
+    },
+    {
+      "clip": "11412142412381281855",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.8
+    },
+    {
+      "clip": "11413014742868006761",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.44
+    },
+    {
+      "clip": "11424175491077116093",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.33
+    },
+    {
+      "clip": "11459815817096072207",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.45
+    },
+    {
+      "clip": "11511558707780033151",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.77
+    },
+    {
+      "clip": "11513663521343337904",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.0
+    },
+    {
+      "clip": "11526705735519681230",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.47
+    },
+    {
+      "clip": "115411100000062677",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.59
+    },
+    {
+      "clip": "11566479950791269345",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.25
+    },
+    {
+      "clip": "1157339901408437272",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.73
+    },
+    {
+      "clip": "11578488637645358414",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.93
+    },
+    {
+      "clip": "11591156888474460300",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.54
+    },
+    {
+      "clip": "11605931082756990952",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.45
+    },
+    {
+      "clip": "11669293372136100660",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.89
+    },
+    {
+      "clip": "11682821826289835544",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.14
+    },
+    {
+      "clip": "11698512828432127218",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.11
+    },
+    {
+      "clip": "11701753093323344410",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.2
+    },
+    {
+      "clip": "11711956225540733263",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.61
+    },
+    {
+      "clip": "11720398088470259363",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.36
+    },
+    {
+      "clip": "11778128680191506306",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.92
+    },
+    {
+      "clip": "1178180014757906645",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.96
+    },
+    {
+      "clip": "11820054623908755150",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.78
+    },
+    {
+      "clip": "118335972364008818",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.17
+    },
+    {
+      "clip": "11866478067948157498",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.09
+    },
+    {
+      "clip": "11874041063215440187",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.93
+    },
+    {
+      "clip": "11891017583706203133",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.93
+    },
+    {
+      "clip": "11904253951210866719",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.55
+    },
+    {
+      "clip": "11941365985719293653",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.28
+    },
+    {
+      "clip": "11984434273244661719",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.34
+    },
+    {
+      "clip": "11988306597403706395",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.0
+    },
+    {
+      "clip": "11999960736761393335",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.89
+    },
+    {
+      "clip": "12010375412324118246",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.95
+    },
+    {
+      "clip": "12015737174680349393",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.02
+    },
+    {
+      "clip": "12019586015774085586",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.51
+    },
+    {
+      "clip": "12035658920135218056",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 33.73
+    },
+    {
+      "clip": "1204643699591682546",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.98
+    },
+    {
+      "clip": "1205190553872503994",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.73
+    },
+    {
+      "clip": "1206484256336283512",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.38
+    },
+    {
+      "clip": "12066816263241993375",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.45
+    },
+    {
+      "clip": "12100109585933981637",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.25
+    },
+    {
+      "clip": "12129198041973738268",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.01
+    },
+    {
+      "clip": "12170875451503309371",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.35
+    },
+    {
+      "clip": "12212339298498190994",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.47
+    },
+    {
+      "clip": "12245272347551287353",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.59
+    },
+    {
+      "clip": "12296757357528132667",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.91
+    },
+    {
+      "clip": "1232838452575659627",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.49
+    },
+    {
+      "clip": "12371410563917411442",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.96
+    },
+    {
+      "clip": "12417936699823742969",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.15
+    },
+    {
+      "clip": "1244362518199363897",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.13
+    },
+    {
+      "clip": "12451823994695799311",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.6
+    },
+    {
+      "clip": "12538644876945988670",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.53
+    },
+    {
+      "clip": "12611137999256020927",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.81
+    },
+    {
+      "clip": "12628456909527018635",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.17
+    },
+    {
+      "clip": "12652390966998183763",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.16
+    },
+    {
+      "clip": "12656459249986063319",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.97
+    },
+    {
+      "clip": "12660419218700563156",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.54
+    },
+    {
+      "clip": "12670349978739832720",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.2
+    },
+    {
+      "clip": "12743127299691769337",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 31.59
+    },
+    {
+      "clip": "12744063884727789771",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.5
+    },
+    {
+      "clip": "12758750200296686683",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.63
+    },
+    {
+      "clip": "127949745835207457",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 11.53
+    },
+    {
+      "clip": "12800461503461265408",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.46
+    },
+    {
+      "clip": "1281343321426409533",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.37
+    },
+    {
+      "clip": "128371006194048665",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.1
+    },
+    {
+      "clip": "12839277547901490382",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.0
+    },
+    {
+      "clip": "12865929532887352091",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.62
+    },
+    {
+      "clip": "12877459052574236982",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.61
+    },
+    {
+      "clip": "12890547490073560208",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.84
+    },
+    {
+      "clip": "12920707565469808761",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.79
+    },
+    {
+      "clip": "12952154743528659681",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.66
+    },
+    {
+      "clip": "12952347325659663193",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.05
+    },
+    {
+      "clip": "1300713957658026302",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.09
+    },
+    {
+      "clip": "13007223986933300059",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 12.9
+    },
+    {
+      "clip": "13007795820992507465",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.63
+    },
+    {
+      "clip": "13028115191747328489",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.81
+    },
+    {
+      "clip": "1303006885509680164",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.47
+    },
+    {
+      "clip": "13067321935727059767",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.65
+    },
+    {
+      "clip": "1307637785513701847",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.66
+    },
+    {
+      "clip": "13096711117161658986",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.25
+    },
+    {
+      "clip": "13113235844109965310",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.3
+    },
+    {
+      "clip": "1311936908506296328",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.65
+    },
+    {
+      "clip": "13153440397656749934",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.35
+    },
+    {
+      "clip": "1315908630363601059",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.46
+    },
+    {
+      "clip": "13170566870467032642",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.07
+    },
+    {
+      "clip": "13170900235678541504",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.74
+    },
+    {
+      "clip": "13177662097666235252",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 12.77
+    },
+    {
+      "clip": "13178624103677055472",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.91
+    },
+    {
+      "clip": "13191152583395217092",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.26
+    },
+    {
+      "clip": "13191301977081138910",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.07
+    },
+    {
+      "clip": "13253590574249124046",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.02
+    },
+    {
+      "clip": "13305586757656329574",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.27
+    },
+    {
+      "clip": "13309232283142589039",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.7
+    },
+    {
+      "clip": "13362618662710044109",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.69
+    },
+    {
+      "clip": "13407968475845125084",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.19
+    },
+    {
+      "clip": "13408113937173743911",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.37
+    },
+    {
+      "clip": "1341942902607128697",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.44
+    },
+    {
+      "clip": "13421447310762653539",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.62
+    },
+    {
+      "clip": "134216819342480992",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.02
+    },
+    {
+      "clip": "13426576379177634010",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.92
+    },
+    {
+      "clip": "13433699987376628062",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.46
+    },
+    {
+      "clip": "13473447436672958983",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.95
+    },
+    {
+      "clip": "13497424680035423388",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.41
+    },
+    {
+      "clip": "1350826441917093375",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.62
+    },
+    {
+      "clip": "13510172393620867189",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.45
+    },
+    {
+      "clip": "13518209440213262082",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.81
+    },
+    {
+      "clip": "1354847933574255036",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.23
+    },
+    {
+      "clip": "13557899465202629504",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.79
+    },
+    {
+      "clip": "13584319801451565517",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.57
+    },
+    {
+      "clip": "13586556662917749214",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.18
+    },
+    {
+      "clip": "13588472686434372118",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.18
+    },
+    {
+      "clip": "13607936325573370935",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.22
+    },
+    {
+      "clip": "13663261434495714627",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.67
+    },
+    {
+      "clip": "13665306490465162429",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.98
+    },
+    {
+      "clip": "13665587235809092174",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.67
+    },
+    {
+      "clip": "1366913496093593999",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.24
+    },
+    {
+      "clip": "136706895809187888",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.57
+    },
+    {
+      "clip": "13672638088780268563",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.49
+    },
+    {
+      "clip": "13694940700456112025",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.13
+    },
+    {
+      "clip": "13701706937244368169",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.34
+    },
+    {
+      "clip": "13705365572880813854",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.87
+    },
+    {
+      "clip": "13757186269567716642",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.9
+    },
+    {
+      "clip": "13769277993402400810",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.8
+    },
+    {
+      "clip": "13782547426842122818",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.86
+    },
+    {
+      "clip": "13783489656423310557",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.16
+    },
+    {
+      "clip": "13821167176569319969",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.63
+    },
+    {
+      "clip": "13907454317651428314",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.44
+    },
+    {
+      "clip": "1392579902666627168",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.48
+    },
+    {
+      "clip": "13981864000952012586",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.4
+    },
+    {
+      "clip": "1398936206005087514",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "14010129869445818742",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.04
+    },
+    {
+      "clip": "14039060376235392092",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.53
+    },
+    {
+      "clip": "14079969306090199165",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.7
+    },
+    {
+      "clip": "14084216550246875859",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.46
+    },
+    {
+      "clip": "14098153000556256241",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.96
+    },
+    {
+      "clip": "14100747669537807524",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.8
+    },
+    {
+      "clip": "14108045826300448685",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.13
+    },
+    {
+      "clip": "14141548538127878536",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.3
+    },
+    {
+      "clip": "1416196117909884763",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.27
+    },
+    {
+      "clip": "14168915761357006067",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 12.12
+    },
+    {
+      "clip": "14171171448183806996",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.68
+    },
+    {
+      "clip": "14200614441802638343",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.14
+    },
+    {
+      "clip": "14242896808024142945",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.46
+    },
+    {
+      "clip": "14245740898789534412",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.55
+    },
+    {
+      "clip": "1427225464792498559",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.68
+    },
+    {
+      "clip": "14282989823198777049",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.21
+    },
+    {
+      "clip": "14297765389723600132",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.64
+    },
+    {
+      "clip": "14314181287001146640",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.27
+    },
+    {
+      "clip": "14315388296718780907",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.62
+    },
+    {
+      "clip": "14365052970722664422",
+      "route": "overlap",
+      "accepted": [],
+      "nearest_pct": 17.27
+    },
+    {
+      "clip": "14379569790704174161",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.69
+    },
+    {
+      "clip": "14404375325070134017",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.21
+    },
+    {
+      "clip": "14417200281264563207",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.26
+    },
+    {
+      "clip": "14417711859370835383",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.23
+    },
+    {
+      "clip": "1443333815922756325",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "1449323185503264876",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.77
+    },
+    {
+      "clip": "14499034024519646219",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 11.05
+    },
+    {
+      "clip": "1451165072797025383",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.88
+    },
+    {
+      "clip": "145147663882214386",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.36
+    },
+    {
+      "clip": "14545994604144341648",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.91
+    },
+    {
+      "clip": "14570863990518339747",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.12
+    },
+    {
+      "clip": "14583058590229144909",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.62
+    },
+    {
+      "clip": "14614647569731607369",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.31
+    },
+    {
+      "clip": "1467441046171459902",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.11
+    },
+    {
+      "clip": "14676924391686850542",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.01
+    },
+    {
+      "clip": "14691929615451673279",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.42
+    },
+    {
+      "clip": "14731336939500426819",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.7
+    },
+    {
+      "clip": "14758755701845963261",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.83
+    },
+    {
+      "clip": "14769667179376428325",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.73
+    },
+    {
+      "clip": "14792346370738899208",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.21
+    },
+    {
+      "clip": "1481441369999340582",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.16
+    },
+    {
+      "clip": "14865289081922307763",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.6
+    },
+    {
+      "clip": "14877959096286409520",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 34.71
+    },
+    {
+      "clip": "14885722533385172285",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.82
+    },
+    {
+      "clip": "14908441627362672994",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.53
+    },
+    {
+      "clip": "14908703106957150450",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.21
+    },
+    {
+      "clip": "14918032145925018189",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.2
+    },
+    {
+      "clip": "14981203743281918118",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.9
+    },
+    {
+      "clip": "15011168956922080339",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.41
+    },
+    {
+      "clip": "15045078882521565707",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.27
+    },
+    {
+      "clip": "15059412152971708790",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 35.13
+    },
+    {
+      "clip": "15062436619055482008",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.28
+    },
+    {
+      "clip": "15069269380806688583",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.36
+    },
+    {
+      "clip": "15124304320556410610",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.99
+    },
+    {
+      "clip": "15128130980123975857",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.16
+    },
+    {
+      "clip": "15150323464030951532",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.33
+    },
+    {
+      "clip": "15183158283356967532",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.12
+    },
+    {
+      "clip": "15218384011303943290",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.45
+    },
+    {
+      "clip": "15261591593939756460",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.96
+    },
+    {
+      "clip": "15274554963702571165",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.31
+    },
+    {
+      "clip": "15325133389011962110",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.32
+    },
+    {
+      "clip": "15326679477862451102",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.72
+    },
+    {
+      "clip": "15331612683969783035",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.77
+    },
+    {
+      "clip": "15362721814614630528",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.79
+    },
+    {
+      "clip": "15377187658709998929",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.85
+    },
+    {
+      "clip": "15389355567831567202",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.79
+    },
+    {
+      "clip": "15392229731810915822",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.35
+    },
+    {
+      "clip": "15409247670048183127",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.81
+    },
+    {
+      "clip": "15416582844149274339",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.91
+    },
+    {
+      "clip": "15424787583666696859",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.43
+    },
+    {
+      "clip": "15430156460915445807",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.53
+    },
+    {
+      "clip": "15440993504150702562",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.23
+    },
+    {
+      "clip": "15443384694759316031",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.14
+    },
+    {
+      "clip": "15465539665409710566",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.16
+    },
+    {
+      "clip": "15466348292603730337",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.95
+    },
+    {
+      "clip": "1550527893477099483",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.0
+    },
+    {
+      "clip": "15506544225629295194",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.33
+    },
+    {
+      "clip": "15524208655653693595",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.97
+    },
+    {
+      "clip": "15536323864973483004",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.42
+    },
+    {
+      "clip": "15549337232523171759",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.87
+    },
+    {
+      "clip": "15557066513410047147",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 12.71
+    },
+    {
+      "clip": "1556250077419748112",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.49
+    },
+    {
+      "clip": "15568139959751035772",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.48
+    },
+    {
+      "clip": "15588239404626878612",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.96
+    },
+    {
+      "clip": "15593837463781673623",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.26
+    },
+    {
+      "clip": "15601811875600220643",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.12
+    },
+    {
+      "clip": "15606475319623053141",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.5
+    },
+    {
+      "clip": "15627130382982267556",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.02
+    },
+    {
+      "clip": "15635813267193318722",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.74
+    },
+    {
+      "clip": "15660110952069985610",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.32
+    },
+    {
+      "clip": "15713840504788281974",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.72
+    },
+    {
+      "clip": "15826498716795262467",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.53
+    },
+    {
+      "clip": "15829726637738138381",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.36
+    },
+    {
+      "clip": "15895414148349638118",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "15943094121992656592",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.56
+    },
+    {
+      "clip": "15966946057398725549",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.18
+    },
+    {
+      "clip": "15992318982873520093",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.24
+    },
+    {
+      "clip": "16030424849072703150",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.0
+    },
+    {
+      "clip": "16048281977742897081",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.83
+    },
+    {
+      "clip": "16064089784871041574",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.73
+    },
+    {
+      "clip": "16111125278981483867",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.2
+    },
+    {
+      "clip": "16140100248761956903",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.73
+    },
+    {
+      "clip": "16141014779864328918",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.42
+    },
+    {
+      "clip": "16142358346089399782",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.97
+    },
+    {
+      "clip": "16273471537402969711",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.5
+    },
+    {
+      "clip": "16284820307439975102",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.96
+    },
+    {
+      "clip": "16297135884113793361",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.91
+    },
+    {
+      "clip": "16316672777252545880",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 10.92
+    },
+    {
+      "clip": "16333798965857769498",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.96
+    },
+    {
+      "clip": "16364039004554691394",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.36
+    },
+    {
+      "clip": "16381808263149128412",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.2
+    },
+    {
+      "clip": "1639304694742236115",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.46
+    },
+    {
+      "clip": "16399478934663246649",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.49
+    },
+    {
+      "clip": "16403801482831355729",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.34
+    },
+    {
+      "clip": "16408910007373380577",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.32
+    },
+    {
+      "clip": "16421114489183652170",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.38
+    },
+    {
+      "clip": "16453283347598888040",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.66
+    },
+    {
+      "clip": "16456974619127617639",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.23
+    },
+    {
+      "clip": "16459082286470025342",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.44
+    },
+    {
+      "clip": "16473915741881200993",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.61
+    },
+    {
+      "clip": "16479600006104411400",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.8
+    },
+    {
+      "clip": "16487136811118385007",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.71
+    },
+    {
+      "clip": "16488683140757056346",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.95
+    },
+    {
+      "clip": "16508735418084789035",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.01
+    },
+    {
+      "clip": "16522631569528702810",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.99
+    },
+    {
+      "clip": "16570756632344975359",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.31
+    },
+    {
+      "clip": "16573126625569226671",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.96
+    },
+    {
+      "clip": "16584489468204416274",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.06
+    },
+    {
+      "clip": "1658907253719317189",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.02
+    },
+    {
+      "clip": "16592067940643737323",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.0
+    },
+    {
+      "clip": "16601375463745177096",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.6
+    },
+    {
+      "clip": "16656706951664950083",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.35
+    },
+    {
+      "clip": "16657518632944061473",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.51
+    },
+    {
+      "clip": "16672946004381861096",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.74
+    },
+    {
+      "clip": "16689718980874752228",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.6
+    },
+    {
+      "clip": "16746569958697254944",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.24
+    },
+    {
+      "clip": "16780677233167450761",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.71
+    },
+    {
+      "clip": "16826958811735709904",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.34
+    },
+    {
+      "clip": "16837859773279749335",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.23
+    },
+    {
+      "clip": "16862265334605410716",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "16867790402899841910",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.79
+    },
+    {
+      "clip": "16873225076627294220",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.62
+    },
+    {
+      "clip": "16913271691643748985",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.16
+    },
+    {
+      "clip": "16959021777950414304",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.47
+    },
+    {
+      "clip": "16970929642273978723",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.41
+    },
+    {
+      "clip": "17016200815461819421",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.72
+    },
+    {
+      "clip": "17038713050749449127",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.92
+    },
+    {
+      "clip": "17041029659392314430",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.19
+    },
+    {
+      "clip": "17094305295227949694",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.48
+    },
+    {
+      "clip": "17099999142202755138",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.34
+    },
+    {
+      "clip": "1710299217902565017",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.56
+    },
+    {
+      "clip": "17103514183588460100",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.65
+    },
+    {
+      "clip": "17108244049108775069",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.62
+    },
+    {
+      "clip": "17140442764424353107",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.46
+    },
+    {
+      "clip": "17154226079752134082",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.42
+    },
+    {
+      "clip": "17167364164350097546",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.52
+    },
+    {
+      "clip": "17171468810841175967",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.7
+    },
+    {
+      "clip": "17174121506585503677",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.26
+    },
+    {
+      "clip": "1717508788353201410",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.59
+    },
+    {
+      "clip": "17208336396491929920",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.86
+    },
+    {
+      "clip": "17212403881791929618",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.92
+    },
+    {
+      "clip": "17233941433381026730",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.61
+    },
+    {
+      "clip": "1731152035784795960",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.49
+    },
+    {
+      "clip": "17313814750521752487",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.69
+    },
+    {
+      "clip": "17329732227728678194",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.25
+    },
+    {
+      "clip": "17395938412993818130",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.9
+    },
+    {
+      "clip": "17415419679774546703",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.28
+    },
+    {
+      "clip": "17416182556218603799",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.07
+    },
+    {
+      "clip": "17422642249099597140",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.37
+    },
+    {
+      "clip": "17425601106312478953",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 12.0
+    },
+    {
+      "clip": "17463028995367213269",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.46
+    },
+    {
+      "clip": "17470277514719176770",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.35
+    },
+    {
+      "clip": "17502416460633918551",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.13
+    },
+    {
+      "clip": "1752079472088383675",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.42
+    },
+    {
+      "clip": "17525566664925780617",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.46
+    },
+    {
+      "clip": "1753785722599710407",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.46
+    },
+    {
+      "clip": "17545957858627277804",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.11
+    },
+    {
+      "clip": "17547645865864153550",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.57
+    },
+    {
+      "clip": "17562120368297921742",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.58
+    },
+    {
+      "clip": "17610207843197082137",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.93
+    },
+    {
+      "clip": "17616472487509301569",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.94
+    },
+    {
+      "clip": "17621479855053023638",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.03
+    },
+    {
+      "clip": "17680456456681125114",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.97
+    },
+    {
+      "clip": "17732008058042686714",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.73
+    },
+    {
+      "clip": "17741132970954560077",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.57
+    },
+    {
+      "clip": "17746677372281360430",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.22
+    },
+    {
+      "clip": "1776070829168832837",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.85
+    },
+    {
+      "clip": "17807003702992529363",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.31
+    },
+    {
+      "clip": "17836043836335908674",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.43
+    },
+    {
+      "clip": "17889127849086304627",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.85
+    },
+    {
+      "clip": "17897185874604093392",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.27
+    },
+    {
+      "clip": "17934997436791967344",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.67
+    },
+    {
+      "clip": "17977212741754698469",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 12.49
+    },
+    {
+      "clip": "18025095235031802972",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.59
+    },
+    {
+      "clip": "18026689619231812649",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "1803155917495283910",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 31.06
+    },
+    {
+      "clip": "18069485623740110588",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.02
+    },
+    {
+      "clip": "18075849667448385185",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.7
+    },
+    {
+      "clip": "18137878778724190770",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.49
+    },
+    {
+      "clip": "18143111251187381886",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.69
+    },
+    {
+      "clip": "18152938696901276132",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.51
+    },
+    {
+      "clip": "18157833681597154960",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.69
+    },
+    {
+      "clip": "18180836638504194206",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "18203889582629821715",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "18204404774006265751",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.21
+    },
+    {
+      "clip": "18243260560414274552",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.87
+    },
+    {
+      "clip": "1825231251315814481",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.95
+    },
+    {
+      "clip": "18256374564461513668",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.18
+    },
+    {
+      "clip": "1826461933953624880",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.78
+    },
+    {
+      "clip": "1828348126740160384",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "18285205352164437344",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.83
+    },
+    {
+      "clip": "18291349890117349166",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.46
+    },
+    {
+      "clip": "18301793800104091197",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.31
+    },
+    {
+      "clip": "18380370258677329994",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.77
+    },
+    {
+      "clip": "18388432421038365321",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.77
+    },
+    {
+      "clip": "18425374277907008005",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.91
+    },
+    {
+      "clip": "1848800282811664068",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.31
+    },
+    {
+      "clip": "1905682190669457422",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.44
+    },
+    {
+      "clip": "1914978747461179103",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.96
+    },
+    {
+      "clip": "1924152499567266129",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.1
+    },
+    {
+      "clip": "1938006426987990567",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.76
+    },
+    {
+      "clip": "1950608661904759133",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.49
+    },
+    {
+      "clip": "1977254704584339893",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.79
+    },
+    {
+      "clip": "1993053513262316912",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.32
+    },
+    {
+      "clip": "2016343060719594102",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.07
+    },
+    {
+      "clip": "2044448750948175341",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.68
+    },
+    {
+      "clip": "2051441846618755650",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.81
+    },
+    {
+      "clip": "2158126778855122738",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.83
+    },
+    {
+      "clip": "2173089715592222976",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "2188117767842163173",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.87
+    },
+    {
+      "clip": "2189564583299042035",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.53
+    },
+    {
+      "clip": "22119077384141289",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.0
+    },
+    {
+      "clip": "2227947490314777414",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.29
+    },
+    {
+      "clip": "2278689604633412778",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.78
+    },
+    {
+      "clip": "2294405282867555319",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.99
+    },
+    {
+      "clip": "2302906079471812116",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.94
+    },
+    {
+      "clip": "2358187161719325198",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.58
+    },
+    {
+      "clip": "2360658388181844369",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.16
+    },
+    {
+      "clip": "2376795629362019508",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.06
+    },
+    {
+      "clip": "2403644012540006840",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.32
+    },
+    {
+      "clip": "2414977713285495405",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.91
+    },
+    {
+      "clip": "2417148924122989382",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.77
+    },
+    {
+      "clip": "2426602498535238008",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.03
+    },
+    {
+      "clip": "2467605686175383350",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.9
+    },
+    {
+      "clip": "2536754040552485702",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.99
+    },
+    {
+      "clip": "2614689955257278327",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.04
+    },
+    {
+      "clip": "2632913006542210439",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.07
+    },
+    {
+      "clip": "2680183392013837255",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.03
+    },
+    {
+      "clip": "2764972795437098700",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.34
+    },
+    {
+      "clip": "285981967346146760",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.79
+    },
+    {
+      "clip": "2874102260202993477",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.69
+    },
+    {
+      "clip": "292762740585221028",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.32
+    },
+    {
+      "clip": "2934702866881307461",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.74
+    },
+    {
+      "clip": "2994588356574538696",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.25
+    },
+    {
+      "clip": "3105307215979761623",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.97
+    },
+    {
+      "clip": "3110296995424734888",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.01
+    },
+    {
+      "clip": "3133500906775585341",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.01
+    },
+    {
+      "clip": "3182284832674191542",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.41
+    },
+    {
+      "clip": "3185912097554848911",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.89
+    },
+    {
+      "clip": "3187396485011382477",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.4
+    },
+    {
+      "clip": "3188173570641068005",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.22
+    },
+    {
+      "clip": "3228826676518798356",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.01
+    },
+    {
+      "clip": "3267293553124454901",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.89
+    },
+    {
+      "clip": "3293916253527557419",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.38
+    },
+    {
+      "clip": "3298857803578350942",
+      "route": "overlap",
+      "accepted": [],
+      "nearest_pct": 24.4
+    },
+    {
+      "clip": "3308856717849765187",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.05
+    },
+    {
+      "clip": "337150516266567835",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.74
+    },
+    {
+      "clip": "3417351342939527329",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.52
+    },
+    {
+      "clip": "3426623040458733657",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.74
+    },
+    {
+      "clip": "3445988181539980871",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.0
+    },
+    {
+      "clip": "3446562879854852618",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "3471313510990959749",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.88
+    },
+    {
+      "clip": "349286455314685593",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.58
+    },
+    {
+      "clip": "3511001494266511079",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.3
+    },
+    {
+      "clip": "3566282365835741673",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.6
+    },
+    {
+      "clip": "3578379940132885379",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 11.6
+    },
+    {
+      "clip": "3594381885148744179",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.96
+    },
+    {
+      "clip": "3598140641113031108",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.02
+    },
+    {
+      "clip": "3620760712687522450",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.41
+    },
+    {
+      "clip": "3625786575614857833",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.95
+    },
+    {
+      "clip": "3649372328310370657",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.09
+    },
+    {
+      "clip": "3651895604436189646",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.47
+    },
+    {
+      "clip": "3671575528988004161",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.72
+    },
+    {
+      "clip": "368225608199230632",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.58
+    },
+    {
+      "clip": "3699409920495336925",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.17
+    },
+    {
+      "clip": "3719582582170094624",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.23
+    },
+    {
+      "clip": "3739795321985011811",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.82
+    },
+    {
+      "clip": "3745638736212203570",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.23
+    },
+    {
+      "clip": "3750836440158533658",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 35.48
+    },
+    {
+      "clip": "3781407519544336184",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.19
+    },
+    {
+      "clip": "3843366906530735237",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.23
+    },
+    {
+      "clip": "3855547207156836579",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.44
+    },
+    {
+      "clip": "3859318937167018375",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.9
+    },
+    {
+      "clip": "3862117937271614148",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.02
+    },
+    {
+      "clip": "3896791539706540034",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.52
+    },
+    {
+      "clip": "3901458312553252407",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 41.91
+    },
+    {
+      "clip": "3916788000864021273",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.33
+    },
+    {
+      "clip": "3971044500906008349",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.97
+    },
+    {
+      "clip": "4006498820324443479",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.8
+    },
+    {
+      "clip": "4027215294228027163",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.0
+    },
+    {
+      "clip": "4045023671488945822",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.14
+    },
+    {
+      "clip": "4090861235138222032",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.0
+    },
+    {
+      "clip": "412325559014925898",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.88
+    },
+    {
+      "clip": "4139006748747288580",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.14
+    },
+    {
+      "clip": "4143123695716347309",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.97
+    },
+    {
+      "clip": "4151780316900016461",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.75
+    },
+    {
+      "clip": "418127212713285378",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.37
+    },
+    {
+      "clip": "4186191355862532533",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.94
+    },
+    {
+      "clip": "4190226935603703886",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.79
+    },
+    {
+      "clip": "4198258171289432534",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.68
+    },
+    {
+      "clip": "4224965381999081510",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.13
+    },
+    {
+      "clip": "4232200015686490270",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.68
+    },
+    {
+      "clip": "4239376441045314500",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.38
+    },
+    {
+      "clip": "4258902070517195719",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.23
+    },
+    {
+      "clip": "4285795402003739431",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.45
+    },
+    {
+      "clip": "4325190247732163591",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.97
+    },
+    {
+      "clip": "4376672893551825476",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.45
+    },
+    {
+      "clip": "4416510037029296109",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.13
+    },
+    {
+      "clip": "4426468367029759",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.22
+    },
+    {
+      "clip": "4430744393901199558",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.83
+    },
+    {
+      "clip": "4447044175284732509",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.72
+    },
+    {
+      "clip": "4483874849492820167",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.68
+    },
+    {
+      "clip": "4493266625100873781",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.91
+    },
+    {
+      "clip": "4495391131531371818",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.19
+    },
+    {
+      "clip": "4517844366475620192",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.49
+    },
+    {
+      "clip": "4525070041174845959",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.4
+    },
+    {
+      "clip": "4582818829796848120",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.98
+    },
+    {
+      "clip": "4600619609092480735",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.4
+    },
+    {
+      "clip": "461956400888680732",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 33.12
+    },
+    {
+      "clip": "4621840870354467786",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.92
+    },
+    {
+      "clip": "4626770377306458060",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "4677335928352915",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.13
+    },
+    {
+      "clip": "4693528253646085376",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.43
+    },
+    {
+      "clip": "4696331394367031218",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.28
+    },
+    {
+      "clip": "470628412296319075",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.07
+    },
+    {
+      "clip": "4707896467700473066",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.17
+    },
+    {
+      "clip": "4730272277316357196",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.03
+    },
+    {
+      "clip": "4746617393576640629",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.33
+    },
+    {
+      "clip": "4769133127672208430",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.24
+    },
+    {
+      "clip": "4811517839799391663",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.75
+    },
+    {
+      "clip": "4848975138898370237",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.7
+    },
+    {
+      "clip": "4896836908679664197",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.72
+    },
+    {
+      "clip": "498982485409335311",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.76
+    },
+    {
+      "clip": "5003424012824870622",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.78
+    },
+    {
+      "clip": "503538750307051307",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.41
+    },
+    {
+      "clip": "5056781210640378869",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.21
+    },
+    {
+      "clip": "5083235250359668793",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.09
+    },
+    {
+      "clip": "5097503844861580355",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.63
+    },
+    {
+      "clip": "5098333604583021274",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.65
+    },
+    {
+      "clip": "5110910480841529348",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.54
+    },
+    {
+      "clip": "5133065852656902634",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.15
+    },
+    {
+      "clip": "513849669864365401",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.14
+    },
+    {
+      "clip": "5148046338599852572",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.69
+    },
+    {
+      "clip": "5156914199749737320",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.73
+    },
+    {
+      "clip": "5181265305826391033",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.19
+    },
+    {
+      "clip": "5236609378509141982",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.75
+    },
+    {
+      "clip": "5245150500611152204",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.7
+    },
+    {
+      "clip": "5270410456969655420",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.16
+    },
+    {
+      "clip": "5275954813279224138",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.03
+    },
+    {
+      "clip": "5291803291472180612",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.6
+    },
+    {
+      "clip": "5293540415821176707",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.73
+    },
+    {
+      "clip": "5308727244131092499",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.61
+    },
+    {
+      "clip": "5343210011794755573",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.11
+    },
+    {
+      "clip": "5352498098071448308",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.67
+    },
+    {
+      "clip": "5353416627521676303",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.22
+    },
+    {
+      "clip": "5356372740148719937",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.62
+    },
+    {
+      "clip": "537462911578235443",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.9
+    },
+    {
+      "clip": "5374746259013756204",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.94
+    },
+    {
+      "clip": "5392668473758084211",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.45
+    },
+    {
+      "clip": "5404112682557272827",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.93
+    },
+    {
+      "clip": "5423524089006250858",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.77
+    },
+    {
+      "clip": "5431742866462939445",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.4
+    },
+    {
+      "clip": "5439590505738209009",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.0
+    },
+    {
+      "clip": "5452574985631436817",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.61
+    },
+    {
+      "clip": "5469554551818280182",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 38.04
+    },
+    {
+      "clip": "5473983122376786467",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "5484073204577725964",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.76
+    },
+    {
+      "clip": "5485949744890970807",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.79
+    },
+    {
+      "clip": "5490932233512376835",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.27
+    },
+    {
+      "clip": "5499483053545132443",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.72
+    },
+    {
+      "clip": "5515850014263809074",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.93
+    },
+    {
+      "clip": "5527973158294065695",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.21
+    },
+    {
+      "clip": "5535565094893039804",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.35
+    },
+    {
+      "clip": "5540354478120321839",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.82
+    },
+    {
+      "clip": "5553286140074973337",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.82
+    },
+    {
+      "clip": "5558014128922932264",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.06
+    },
+    {
+      "clip": "5562113320663778712",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.53
+    },
+    {
+      "clip": "5639235138407395845",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.67
+    },
+    {
+      "clip": "5711306182016862793",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.0
+    },
+    {
+      "clip": "5715002913907859535",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.93
+    },
+    {
+      "clip": "5731093844812578772",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.95
+    },
+    {
+      "clip": "5768255046727250732",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.39
+    },
+    {
+      "clip": "5788331725696033091",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.75
+    },
+    {
+      "clip": "5790674406721399370",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.36
+    },
+    {
+      "clip": "5790702002164129779",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.95
+    },
+    {
+      "clip": "5824436983916664750",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.22
+    },
+    {
+      "clip": "5878971049352960793",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.06
+    },
+    {
+      "clip": "5879118567815085116",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 31.56
+    },
+    {
+      "clip": "5888785696584066034",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.62
+    },
+    {
+      "clip": "5899055808849790888",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.23
+    },
+    {
+      "clip": "5904907176764029270",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 33.27
+    },
+    {
+      "clip": "5906024097913999394",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.64
+    },
+    {
+      "clip": "5926191186410908722",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.31
+    },
+    {
+      "clip": "5948635800874858091",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.05
+    },
+    {
+      "clip": "6046723156113257538",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.47
+    },
+    {
+      "clip": "6089396081800629353",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.11
+    },
+    {
+      "clip": "6120486090503987321",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.33
+    },
+    {
+      "clip": "6133561208749206479",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.69
+    },
+    {
+      "clip": "6136139495381313944",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.24
+    },
+    {
+      "clip": "6167241284002674137",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.06
+    },
+    {
+      "clip": "6181780802557994676",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.31
+    },
+    {
+      "clip": "6182380449283490978",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.24
+    },
+    {
+      "clip": "6196492547426735867",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.36
+    },
+    {
+      "clip": "6212640720280709545",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.3
+    },
+    {
+      "clip": "6223484838121402365",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.52
+    },
+    {
+      "clip": "6237437026946257854",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.4
+    },
+    {
+      "clip": "6280519902338658127",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.47
+    },
+    {
+      "clip": "6293074006159391054",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.29
+    },
+    {
+      "clip": "6310851759183136958",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.85
+    },
+    {
+      "clip": "6347506349681292133",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.61
+    },
+    {
+      "clip": "6383494371921548265",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.32
+    },
+    {
+      "clip": "6388256301679122745",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.08
+    },
+    {
+      "clip": "6395630672659544940",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.49
+    },
+    {
+      "clip": "6413359253296060137",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.69
+    },
+    {
+      "clip": "6421571694426990416",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.86
+    },
+    {
+      "clip": "6443462765208343074",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.92
+    },
+    {
+      "clip": "6457361672708840513",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.27
+    },
+    {
+      "clip": "6461023259704534136",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.39
+    },
+    {
+      "clip": "648611628065505246",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.38
+    },
+    {
+      "clip": "6491846884791904795",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.31
+    },
+    {
+      "clip": "650677105312656256",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.96
+    },
+    {
+      "clip": "6535547824916890906",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.7
+    },
+    {
+      "clip": "6536052824760207976",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.83
+    },
+    {
+      "clip": "6546517111437617912",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.46
+    },
+    {
+      "clip": "6566652838844893136",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.64
+    },
+    {
+      "clip": "6584265755967325909",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.8
+    },
+    {
+      "clip": "6586149398476897836",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.53
+    },
+    {
+      "clip": "6586947758557214115",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.83
+    },
+    {
+      "clip": "6601044378792710466",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.65
+    },
+    {
+      "clip": "6624795461513795755",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.19
+    },
+    {
+      "clip": "6627243191445752194",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.44
+    },
+    {
+      "clip": "666674049402560058",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.32
+    },
+    {
+      "clip": "6682836572802223990",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.86
+    },
+    {
+      "clip": "6727535227487407219",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.92
+    },
+    {
+      "clip": "6737471300044588226",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.31
+    },
+    {
+      "clip": "6737644381592650335",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.1
+    },
+    {
+      "clip": "675706660021731777",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 33.83
+    },
+    {
+      "clip": "6760416197800351141",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.87
+    },
+    {
+      "clip": "6766843289156759878",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.83
+    },
+    {
+      "clip": "6776136641471416732",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.19
+    },
+    {
+      "clip": "6812262748067659262",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.99
+    },
+    {
+      "clip": "696992825286876960",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.51
+    },
+    {
+      "clip": "6977850617608600585",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.92
+    },
+    {
+      "clip": "6984518649443390324",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.83
+    },
+    {
+      "clip": "6985392582296601957",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.12
+    },
+    {
+      "clip": "7046959740509759316",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 30.9
+    },
+    {
+      "clip": "7069344602374522850",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.53
+    },
+    {
+      "clip": "7119260526295231281",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.55
+    },
+    {
+      "clip": "7128669446962065644",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.0
+    },
+    {
+      "clip": "7128695855118359447",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.55
+    },
+    {
+      "clip": "7129576228138861701",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.76
+    },
+    {
+      "clip": "7135388436747476599",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.54
+    },
+    {
+      "clip": "714473878012221078",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.44
+    },
+    {
+      "clip": "7147767845591306975",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.46
+    },
+    {
+      "clip": "7151673752467324945",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "7220279646335086300",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.51
+    },
+    {
+      "clip": "7220901400489669549",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 7.52
+    },
+    {
+      "clip": "728884113632491368",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.89
+    },
+    {
+      "clip": "7311299865766395705",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.99
+    },
+    {
+      "clip": "7319883657272548816",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.31
+    },
+    {
+      "clip": "7335822662112256376",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.85
+    },
+    {
+      "clip": "7367333736985554414",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.68
+    },
+    {
+      "clip": "7375540448520121816",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.42
+    },
+    {
+      "clip": "7398568372619572512",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.14
+    },
+    {
+      "clip": "7405357711414295992",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "7405484618743045434",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.29
+    },
+    {
+      "clip": "7407125163151484391",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.26
+    },
+    {
+      "clip": "7436246625843986352",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.06
+    },
+    {
+      "clip": "7442509082881087391",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.05
+    },
+    {
+      "clip": "7445046442018019752",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.37
+    },
+    {
+      "clip": "7445923464111472706",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.86
+    },
+    {
+      "clip": "7473062683910628534",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.52
+    },
+    {
+      "clip": "7520410610104036652",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.52
+    },
+    {
+      "clip": "7577950733587849001",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.31
+    },
+    {
+      "clip": "7589997178589035392",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.58
+    },
+    {
+      "clip": "7638503712630700216",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.97
+    },
+    {
+      "clip": "7640413850584881147",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.98
+    },
+    {
+      "clip": "7644865062714981973",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.96
+    },
+    {
+      "clip": "7651652466621788694",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.86
+    },
+    {
+      "clip": "7678728235395688747",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.0
+    },
+    {
+      "clip": "7687004484777328385",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.46
+    },
+    {
+      "clip": "7723987328832982429",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.53
+    },
+    {
+      "clip": "7756895913620037470",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.49
+    },
+    {
+      "clip": "7829822062321812909",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.74
+    },
+    {
+      "clip": "7845804563434525979",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.08
+    },
+    {
+      "clip": "7873232664363740860",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.09
+    },
+    {
+      "clip": "7877686767045469239",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.7
+    },
+    {
+      "clip": "7887470378180177563",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.14
+    },
+    {
+      "clip": "7899806767207041369",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.94
+    },
+    {
+      "clip": "7913448261542785396",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 31.96
+    },
+    {
+      "clip": "7975975959704903424",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.04
+    },
+    {
+      "clip": "798473565536423561",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.41
+    },
+    {
+      "clip": "8004052246608740668",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.96
+    },
+    {
+      "clip": "8069328362636040438",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.31
+    },
+    {
+      "clip": "8112345673510644611",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.23
+    },
+    {
+      "clip": "8139398818360073401",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.63
+    },
+    {
+      "clip": "8158837269506403858",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.7
+    },
+    {
+      "clip": "8162479462472335678",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 34.48
+    },
+    {
+      "clip": "8180293613733908401",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.67
+    },
+    {
+      "clip": "8184357916402486927",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.59
+    },
+    {
+      "clip": "8193119912657260640",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.31
+    },
+    {
+      "clip": "8282382885607944575",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.91
+    },
+    {
+      "clip": "8295310909362487708",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.07
+    },
+    {
+      "clip": "8299928303964194360",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 12.54
+    },
+    {
+      "clip": "8310531612788957757",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.73
+    },
+    {
+      "clip": "831366016177804295",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.66
+    },
+    {
+      "clip": "8337767910881034370",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.09
+    },
+    {
+      "clip": "838864343441292617",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.62
+    },
+    {
+      "clip": "8396922802117354721",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.75
+    },
+    {
+      "clip": "841228677209963758",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.99
+    },
+    {
+      "clip": "8444156852965282396",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.12
+    },
+    {
+      "clip": "8465650220565707915",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.82
+    },
+    {
+      "clip": "8471852062808222855",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.37
+    },
+    {
+      "clip": "8476398016443969997",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.76
+    },
+    {
+      "clip": "8477322149845985730",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.02
+    },
+    {
+      "clip": "8503294721410625986",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.03
+    },
+    {
+      "clip": "8509749116312895306",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.0
+    },
+    {
+      "clip": "8534058662390300854",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 13.9
+    },
+    {
+      "clip": "8558548981062030936",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.43
+    },
+    {
+      "clip": "8596161895885048565",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.46
+    },
+    {
+      "clip": "8603466089678699205",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.61
+    },
+    {
+      "clip": "8636021633490030186",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.21
+    },
+    {
+      "clip": "8639341642091668722",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.67
+    },
+    {
+      "clip": "869141894264447654",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 32.44
+    },
+    {
+      "clip": "8694071924468902932",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.53
+    },
+    {
+      "clip": "8747637083940848859",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.11
+    },
+    {
+      "clip": "877485761542230138",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.52
+    },
+    {
+      "clip": "8790580890171065686",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.34
+    },
+    {
+      "clip": "8803885229398908609",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.25
+    },
+    {
+      "clip": "8847368506816861438",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.43
+    },
+    {
+      "clip": "8862258624383326156",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.16
+    },
+    {
+      "clip": "8879531117843766353",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.84
+    },
+    {
+      "clip": "8994917089148515196",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.86
+    },
+    {
+      "clip": "908742415294882253",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.8
+    },
+    {
+      "clip": "9134784979161643608",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.47
+    },
+    {
+      "clip": "918527764237823379",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.24
+    },
+    {
+      "clip": "9213850798017114991",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.38
+    },
+    {
+      "clip": "9230704744502262655",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "9238382276619029135",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 28.37
+    },
+    {
+      "clip": "9252617576304800920",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.5
+    },
+    {
+      "clip": "9301142751181904063",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.46
+    },
+    {
+      "clip": "9320457162832293178",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.02
+    },
+    {
+      "clip": "9351935286769387255",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.96
+    },
+    {
+      "clip": "937807298699863112",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.54
+    },
+    {
+      "clip": "9381170680856757203",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.4
+    },
+    {
+      "clip": "9431313282226281043",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.9
+    },
+    {
+      "clip": "9476563984789168422",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.3
+    },
+    {
+      "clip": "9500806732321828625",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.58
+    },
+    {
+      "clip": "9533958110700018715",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 26.66
+    },
+    {
+      "clip": "9535540938771666149",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.81
+    },
+    {
+      "clip": "9562271198906985578",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.29
+    },
+    {
+      "clip": "9571223702842798113",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 14.49
+    },
+    {
+      "clip": "9579780332085286248",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.22
+    },
+    {
+      "clip": "9601269123629227360",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.76
+    },
+    {
+      "clip": "9607548471405012004",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.81
+    },
+    {
+      "clip": "9614971001381707303",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.84
+    },
+    {
+      "clip": "9616037737667540130",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 15.23
+    },
+    {
+      "clip": "9646758822868841208",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.78
+    },
+    {
+      "clip": "9654388647026378351",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 17.59
+    },
+    {
+      "clip": "9671640108187051049",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.37
+    },
+    {
+      "clip": "9677910411599000791",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 24.44
+    },
+    {
+      "clip": "9720495597394741216",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 22.6
+    },
+    {
+      "clip": "9732336186557830546",
+      "route": "quiet",
+      "accepted": [],
+      "nearest_pct": null
+    },
+    {
+      "clip": "9737455660894075678",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.2
+    },
+    {
+      "clip": "9744367613432305098",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.8
+    },
+    {
+      "clip": "9768676858635362852",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.82
+    },
+    {
+      "clip": "9779923481430508155",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.66
+    },
+    {
+      "clip": "9820397420785835550",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.1
+    },
+    {
+      "clip": "9821937412903709951",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 25.18
+    },
+    {
+      "clip": "9854665193577160905",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 18.84
+    },
+    {
+      "clip": "9859725698255055164",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 16.15
+    },
+    {
+      "clip": "9862303843404667133",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.31
+    },
+    {
+      "clip": "9882296549860200214",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 20.69
+    },
+    {
+      "clip": "9903525086187726132",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.2
+    },
+    {
+      "clip": "9906031507016983636",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 27.68
+    },
+    {
+      "clip": "9926121608317060973",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 21.44
+    },
+    {
+      "clip": "993922475782408730",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 23.15
+    },
+    {
+      "clip": "9940086604379242708",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 19.42
+    },
+    {
+      "clip": "9966968806315010777",
+      "route": "single",
+      "accepted": [],
+      "nearest_pct": 29.0
+    }
+  ]
+}

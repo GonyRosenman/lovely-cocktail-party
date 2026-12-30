@@ -12,7 +12,7 @@ if [[ -d /opt/homebrew/opt/lld@20/bin ]]; then export PATH="/opt/homebrew/opt/ll
 export BLOOD_STD_STORE="${BLOOD_STD_STORE:-$(dirname "$(command -v "$LOVE_BIN")")/std-store}"
 scratch="$(mktemp -d "${TMPDIR:-/tmp}/voicebuild.XXXXXX")"
 trap 'rm -r "$scratch"' EXIT
-bundle="${VOICELAB_BUNDLE:-../VoiceLab Studio 1.4.app}"
+bundle="${VOICELAB_BUNDLE:-./Lovely Cocktail Party.app}"
 root="$bundle/Contents"
 res="$root/Resources"
 engine="$res/engine"
@@ -24,12 +24,16 @@ if [[ -z "${PREBUILT_LOVE:-}" ]]; then
 fi
 cp "$PREBUILT_LOVE" "$root/MacOS/VoiceLab"
 cp "$PREBUILT_LOVE.love-map.json" desktop/VoiceLab.love-map.json
-printf '%s\n' '{"batches":[]}' > "$res/review.json"
+cp Map/review.json "$res/review.json"
 cp desktop/Info.plist "$root/"
 cp resource_guard.py engines.py native.py service.py live_room.py room_context.py current_voice.py lab.py review.py libvoice.dylib SOURCES.md "$engine/"
-cp -R models "$engine/"
+mkdir -p "$engine/models"
+cp models/{*.LICENSE,*.json,tas.onnx,tas.f32,pyannote.onnx,red.onnx,silero.onnx,3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx} "$engine/models/"
 cp demo/{solo-a,solo-b,guest}.flac demo/{A[012],B[012]}.flac demo/{LICENSE.txt,sources.json} "$engine/demo/"
-rsync -a --exclude=__pycache__ vendor/sherpa_onnx* "$engine/vendor/"
+if [[ -d vendor/sherpa_onnx ]]; then rsync -a --exclude=__pycache__ vendor/sherpa_onnx* "$engine/vendor/"; fi
+if [[ -f compiled/media/VoiceLab.icns && -n "${PREBUILT_LOVE:-}" ]]; then
+    cp compiled/media/{a.wav,b.wav,sample.wav,VoiceLab.icns} "$res/"
+else
 ffmpeg -nostdin -hide_banner -loglevel error -y -i demo/session.flac -ar 16000 -ac 1 -c:a pcm_s16le "$res/sample.wav"
 for source in a b; do
     ffmpeg -nostdin -loglevel error -y -i "demo/solo-$source.flac" -ar 16000 -ac 1 -c:a pcm_s16le "$res/$source.wav"
@@ -39,5 +43,6 @@ for n in 16 32 128 256 512; do
     rsvg-convert -w $((n*2)) -h $((n*2)) desktop/icon.svg -o "$scratch/VoiceLab.iconset/icon_${n}x${n}@2x.png"
 done
 iconutil -c icns "$scratch/VoiceLab.iconset" -o "$res/VoiceLab.icns"
+fi
 codesign --force -s - --timestamp=none "$bundle"
 codesign --verify --strict "$bundle"

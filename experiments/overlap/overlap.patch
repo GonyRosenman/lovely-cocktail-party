@@ -1,0 +1,327 @@
+--- a/service.py
++++ b/service.py
+@@ -58,6 +58,7 @@
+ 
+ class Pipeline:
+     def __init__(self,profiles,consensus=False,fast=False):
++        self.overlap_review=None
+         self.fast=fast
+         self.sensitivity=50
+         self.consensus=consensus
+@@ -108,6 +109,13 @@
+         if ms<250:raise ValueError('need >=250 ms')
+         if ms>10000:raise ValueError('use streaming for long recordings')
+         status,stats=love.route(x,self.seg(x))
++        review=self.overlap_review if streaming and self.fast else None
++        if review and review.select(status,ms):
++            # Keep the input history for the next step. Only the neural
++            # separation and matching consume the selected shorter window.
++            x=x[-12000:]
++            ms=len(x)//16
++            status=2
+         seg_ms=millis(start)
+         event=dict(window_ms=ms,profiles=len(self.book.labels),route=love.ROUTES[status],
+                    activity={k:round(float(v),5) for k,v in zip(love.STATS,stats)},lanes=[])
+@@ -141,6 +149,7 @@
+             stage['embed']=millis(tick)
+             tick=time.perf_counter()
+             hits=[love.rank(self.book.db,q,ms,status==2) for q in qs]
++            if review:review.observe(hits,xs)
+             promoted=[]
+             if streaming and self.consensus:
+                 flags,self.evidence=love.streak(hits,self.evidence,len(self.book.labels))
+--- a/live_room.py
++++ b/live_room.py
+@@ -10,7 +10,7 @@
+     return b.getvalue()
+ 
+ class Room:
+-    def __init__(self,path):
++    def __init__(self,path,*,review_overlap=False):
+         self.main=Profiles(path)
+         self.demo=None
+         self.conference=None;self.use_conference=False;self.current=None
+@@ -19,12 +19,17 @@
+         self.source='mic'
+         self.clear()
+         self.lease=None;self.meter=None
++        self.overlap_review=None
++        if review_overlap:
++            from overlap_runtime import OverlapReview
++            self.overlap_review=OverlapReview()
+ 
+     @property
+     def book(self):return self.engine.book
+ 
+     def clear(self):
+         self.engine.reset()
++        if getattr(self,'overlap_review',None):self.overlap_review.reset()
+         if self.conference:self.conference.model.reset()
+         if self.current:self.current.previous={}
+         self.tracks={}
+@@ -214,6 +219,12 @@
+         if self.use_conference and self.conference:
+             aux_job=self.engine.pool.submit(self.conference.features,x,bool(header[1]))
+         self.engine.prefetch_recent=bool(aux_job and 2<=len(self.book.labels)<=7 and self.engine.consensus)
++        review=self.overlap_review
++        use_review=review is not None and self.engine.prefetch_recent and not changed and not header[1] and len(x)==4000
++        if use_review:
++            review.prepare(aux_job,self.conference.weights)
++        elif review:review.reset()
++        self.engine.overlap_review=review if use_review else None
+         e=self.engine.step(x,gap=bool(header[1]))
+         e['seq']=int(header[0]);e['gap']=bool(header[1])
+         e['peak']=round(float(np.abs(x).max()),5)
+@@ -250,6 +261,8 @@
+                     e['recent_error']=type(err).__name__
+                     if self.current:self.current.previous={}
+             elif self.current:self.current.previous={}
++        if use_review and f is not None and 'recent_error' not in e:
++            review.apply(e)
+         self.assign(e)
+         if self.use_conference and f is not None:
+             try:self.conference.apply(e,f,elapsed)
+--- /dev/null
++++ b/overlap_runtime.py
+@@ -0,0 +1,110 @@
++"""Adapter for the Love overlap module. No audio capture, model loading or database writes."""
++from pathlib import Path
++import ctypes as c
++from engines import np
++import native as love
++
++def bind(lib,method,args):
++    fn=getattr(lib,'voice_overlap_'+method)
++    fn.restype=c.c_int32
++    fn.argtypes=args
++    def call(*vs):
++        args=[]
++        for v in vs:
++            if isinstance(v,np.ndarray): args.extend((v,v.size))
++            else: args.append(v)
++        rc=fn(*args)
++        if lib.blood_last_trap_code():raise ValueError('overlap core error')
++        return rc
++    return call
++
++def library():
++    if hasattr(love.lib,'voice_overlap_plan'):return love.lib
++    return c.CDLL(str(Path(__file__).with_name('liboverlap.dylib')))
++
++lib=library()
++plan=bind(lib,'plan',[love.i,love.i,love.f,love.f,love.f]+love.buf)
++pair=bind(lib,'pair',love.buf*3)
++energy=bind(lib,'energy',love.buf*3)
++stale=bind(lib,'stale',[love.f]*5)
++
++class OverlapReview:
++    def __init__(self):
++        self.memory=np.zeros(3,'f')
++        self.posterior=np.zeros(3,'f')
++        self.strength=np.zeros(4,'f')
++        self.reset()
++
++    def reset(self):
++        self.memory[:]=(0.,0.,2000.)
++        self.request=None
++        self.decision=0
++        self.available=False
++        self.pair_ok=False
++        self.timing={}
++
++    def prepare(self,job,weights):
++        self.request=(job,weights)
++        self.decision=0
++        self.available=False
++        self.pair_ok=False
++        self.timing={}
++
++    def select(self,status,ms):
++        if self.request is None:return 0
++        job,weights=self.request
++        self.request=None
++        try:
++            f,_=job.result()
++            if f is None or love.room_vote(f,weights,self.posterior)<0:
++                self.reset()
++                return 0
++            self.vad=float(f[0])
++            self.decision=plan(status,ms,self.posterior[0],self.posterior[2],self.vad,self.memory)
++            if self.decision<0:
++                self.reset()
++                return 0
++            self.available=True
++            self.timing=dict(plan=self.decision,history_ms=ms)
++            return self.decision
++        except Exception:
++            self.reset()
++            return 0
++
++    def observe(self,hits,lanes):
++        if not self.available or not len(lanes):return
++        if not energy(lanes[0],lanes[-1],self.strength):
++            self.available=False
++            return
++        if self.decision and len(hits)==2:
++            self.pair_ok=bool(pair(hits[0][1],hits[1][1],self.strength))
++        self.timing.update(fresh=[round(float(n),4) for n in self.strength],pair_ok=self.pair_ok)
++
++    def apply(self,e):
++        if not self.available or not e['lanes']:return
++        audit=e['overlap_review']=self.timing
++        lanes=e['lanes']
++        if self.decision:
++            e['offer']=0
++            keys={l['identity'] for l in lanes if l['identity'] is not None}
++            proposed={l['nearest'][0]['id'] for l in lanes if l['nearest']}
++            if self.pair_ok and len(proposed)==2 and keys<=proposed and (self.decision==1 or keys):
++                for l in lanes:
++                    best=l['nearest'][0]
++                    l.update(identity=best['id'],reason='fresh_pair',match_source='fresh_pair',
++                             matched_similarity_pct=best['similarity_pct'])
++                e['active']=2
++                audit['pair_applied']=True
++            elif self.decision==1:
++                # Without a supported pair retain the original pending state.
++                e.update(lanes=[],route='pending',active=0,lane_rms=[])
++                audit['pending']=True
++                return
++        for j,l in enumerate(lanes):
++            if l['identity'] is None:continue
++            why=stale(self.posterior[0],self.vad,self.strength[j],self.strength[2+j],self.posterior[2])
++            if why:
++                l.update(withheld_identity=l['identity'],identity=None,reason='expired',freshness_veto=why)
++                e['offer']=0
++                audit['withheld']=True
++
+--- /dev/null
++++ b/core/overlap.blood
+@@ -0,0 +1,128 @@
++namespace voice
++
++// State is local to a single input stream. The host calls once for each hop.
++// A positive value requests one bounded separation instead of the long pass.
++// 1 is the onset of a pair. 2 is a restart inside a stale long window.
++@export("voice_overlap_plan")
++pub fn overlap_plan(route: i32, duration: i32, zero: f32, both: f32, vad: f32, mut state: [f32]) -> i32 {
++    if state.len()!=3 || duration<250 || !zero.is_finite() || !both.is_finite() || !vad.is_finite() { return -1 }
++    if zero<0.0 || zero>1.0 || both<0.0 || both>1.0 || vad<0.0 || vad>1.0 || zero+both>1.001 { return -1 }
++    let onset=state[0]>0.5 && state[1]<0.25
++    state[0]=both
++    state[1]=zero
++    if zero>0.5 { state[2]=0.0 }
++    else if state[2]<2000.0 { state[2]+=250.0 }
++    if zero>0.10 || vad<0.60 || duration<500 { return 0 }
++    if route==4 && duration<1000 && both>0.5 && onset { return 1 }
++    if route==2 && both>=0.2 && state[2]>=500.0 && state[2]<=1500.0 && state[2]<duration.to_f32() { return 2 }
++    0
++}
++
++// Dimensionless energy evidence. Absolute amplitudes are not comparable
++// between a microphone and a scale-invariant separator. Use only ratios.
++// For each lane report last 250 ms energy / recent mean, then mean share
++// across ten 25 ms blocks. Exact silence has no positive evidence.
++@export("voice_overlap_energy")
++pub fn overlap_energy(a: [f32], b: [f32], mut out: [f32]) -> i32 {
++    if a.len()!=b.len() || a.len()<4000 || a.len()>40000 || out.len()!=4 { return 0 }
++    let end=a.len()
++    let from=if end>12000 { end-12000 } else { 0u64 }
++    let total_a: f32=0.0
++    let total_b: f32=0.0
++    for i in from..(end-4000) {
++        total_a+=a[i]*a[i]
++        total_b+=b[i]*b[i]
++    }
++    let tail_a: f32=0.0
++    let tail_b: f32=0.0
++    let share_a: f32=0.0
++    let share_b: f32=0.0
++    for j in 0..10 {
++        let begin=end-4000+j*400
++        let x: f32=0.0
++        let y: f32=0.0
++        for i in begin..(begin+400) {
++            x+=a[i]*a[i]
++            y+=b[i]*b[i]
++        }
++        tail_a+=x
++        tail_b+=y
++        share_a+=x/(x+y+0.000000000001)
++        share_b+=y/(x+y+0.000000000001)
++    }
++    total_a+=tail_a
++    total_b+=tail_b
++    if !total_a.is_finite() || !total_b.is_finite() { return 0 }
++    let ratio=(end-from).to_f32()/4000.0
++    out[0]=ratio*tail_a/(total_a+0.000000000001)
++    out[1]=ratio*tail_b/(total_b+0.000000000001)
++    out[2]=share_a*0.1
++    out[3]=share_b*0.1
++    1
++}
++
++priv fn overlap_confident(hit: [f32]) -> bool {
++    hit[0]>=0.0 && hit[1]>=0.275 && hit[7]>=0.075 && hit[8]>=0.15 && hit[9]>=0.15 && hit[11]>0.5
++}
++
++// Require two independent winners, model agreement in each lane, and
++// evidence each source is still present. No gallery writes or carry-over.
++@export("voice_overlap_pair")
++pub fn overlap_pair(a: [f32], b: [f32], evidence: [f32]) -> i32 {
++    if a.len()!=12 || b.len()!=12 || evidence.len()!=4 { return 0 }
++    for j in 0..12 { if !a[j].is_finite() || !b[j].is_finite() { return 0 } }
++    for j in 0..4 { if !evidence[j].is_finite() { return 0 } }
++    if a[0]==b[0] || !overlap_confident(a) || !overlap_confident(b) { return 0 }
++    if a[1]<0.34 && b[1]<0.34 { return 0 }
++    if evidence[0]<0.40 || evidence[1]<0.40 || evidence[2]<0.05 || evidence[3]<0.05 { return 0 }
++    1
++}
++
++// The short evidence only downweights stale names. Missing audio evidence
++// and valid independent lanes remain distinct states.
++@export("voice_overlap_stale")
++pub fn overlap_stale(zero: f32, speech: f32, current: f32, share: f32, both: f32) -> i32 {
++    if !zero.is_finite() || !speech.is_finite() || !current.is_finite() || !share.is_finite() || !both.is_finite() { return 0 }
++    if zero<0.0 || zero>1.0 || speech<0.0 || speech>1.0 || current<0.0 || share<0.0 || both<0.0 || both>1.0 { return 0 }
++    let decay=1.0/(1.0+current*8.0)
++    let still=zero*(1.0-speech)*decay
++    if still>0.30 { return 1 }
++    if current<0.035 && share<0.025 && both<0.8 { return 2 }
++    0
++}
++
++test "an isolated overlap spike leaves the previous path alone" {
++    let m=[0.0f32,0.0,2000.0]
++    assert overlap_plan(4,500,0.05,0.75,0.93,mut m)==0
++    assert overlap_plan(4,750,0.02,0.85,0.92,mut m)==1
++    assert overlap_plan(2,2500,0.01,0.87,0.97,mut m)==0
++    assert overlap_plan(1,2500,0.77,0.01,0.09,mut m)==0
++    assert overlap_plan(2,2500,0.03,0.75,0.95,mut m)==0
++    assert overlap_plan(2,2500,0.03,0.75,0.95,mut m)==2
++    assert overlap_plan(2,2500,0.25,0.90,0.95,mut m)==-1
++}
++test "a loud previous voice cannot supply current pair evidence" {
++    let a=[0.1f32;8000]
++    let b=[0.1f32;8000]
++    let out=[0.0f32;4]
++    assert overlap_energy(a,b,mut out)==1
++    assert out[0]>0.99 && out[0]<1.01 && out[2]>0.49
++    for i in 4000..8000 { b[i]=0.0 }
++    assert overlap_energy(a,b,mut out)==1
++    assert out[1]==0.0 && out[3]==0.0
++    assert overlap_stale(0.1,0.9,out[1],out[3],0.23)==2
++    assert overlap_stale(0.1,0.9,out[0],out[2],0.23)==0
++    assert overlap_energy(a,b[..3999],mut out)==0
++}
++test "a pair requires fresh, distinct and unambiguous identities" {
++    let a=[0.0f32,0.36,0.0,0.0,0.0,0.0,0.0,0.20,0.3,0.42,0.0,1.0]
++    let b=a
++    let active=[1.0f32,1.0,0.5,0.5]
++    assert overlap_pair(a,b,active)==0
++    b[0]=1.0
++    assert overlap_pair(a,b,active)==1
++    assert overlap_pair(b,a,active)==1
++    b[11]=0.0
++    assert overlap_pair(a,b,active)==0
++    assert overlap_stale(-1.0,0.01,0.0,0.0,0.0)==0
++}

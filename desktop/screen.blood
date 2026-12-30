@@ -54,7 +54,7 @@ fn header(x: i32, w: i32, phase: i32, diag: bool) needs { Mac } {
     let m = x+w/2
     Mac.box(x+w-34,16,34,34,11,LIME,0)
     Mac.symbol(x+w-29,21,24,BASE,"waveform")
-    Mac.text(x+w-256,13,210,40,19,INK,6,"VoiceLab Studio 1.4")
+    Mac.text(x+w-256,13,210,40,17,INK,6,"Lovely Cocktail Party")
     if phase == 1 || phase == 4 { pill(39,x+145,17,119,"מפת בקשות","map") }
     Mac.box(m-130,12,260,42,13,0x111222,EDGE)
     Mac.button(1,m+1,16,125,34,if diag { 0 } else { 3 },"זיהוי חי","waveform")
@@ -94,7 +94,7 @@ fn deck(x: i32, y: i32, w: i32, s: [i32]) -> i32 needs { Mac } {
     } else if lanes == 1 {
         voice(m-250,top,500,"active.0",r)
     } else {
-        let greeting = if unsure { "רקע יציב" } else if phase == 0 { "מפעיל את VoiceLab…" } else if phase == 6 { "המנוע לא זמין" } else if phase == 4 { "השיחה הסתיימה" } else if phase == 2 || phase == 5 { source.clone() } else if live && a > 0 { "מזהה קול…" } else if live { "מקשיב…" } else { "מי מדבר עכשיו?" }
+        let greeting = if unsure { "רקע יציב" } else if phase == 0 { "מפעיל את המנוע…" } else if phase == 6 { "המנוע לא זמין" } else if phase == 4 { "השיחה הסתיימה" } else if phase == 2 || phase == 5 { source.clone() } else if live && a > 0 { "מזהה קול…" } else if live { "מקשיב…" } else { "מי מדבר עכשיו?" }
         let hint = if unsure { "טרם זוהה דובר · ניתוח הקול ממשיך" } else if phase == 4 && num("tracks.count") > 0 { "פתחו את ההקלטה לבדיקה או שמרו את הקולות למטה." } else if phase == 4 { "לא נאספה דגימה ברורה. נסו לדבר לבד במשך כמה שניות." } else if phase == 2 { "אם תופיע בקשת גישה, אשרו אותה כדי להתחיל." } else if live { "דברו כמה שניות בקול רגיל" } else if phase == 6 { "אפשר לנסות להפעיל מחדש את מנוע הזיהוי." } else { "התחילו שיחה או נסו לזהות את הקולות בהקלטת הדוגמה." }
         Mac.text(x+20,top,w-40,52,if short { 34 } else { 42 },INK,5,greeting)
         mid(x+25,top+55,w-50,26,16,MUTED,hint)

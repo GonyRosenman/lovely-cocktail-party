@@ -1,0 +1,3032 @@
+[
+  {
+    "group": 1,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 61,
+        "take": 4,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 672,
+        "take": 4,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 908,
+        "take": 4,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1089,
+        "take": 4,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 61,
+        "take": 7,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 672,
+        "take": 7,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 908,
+        "take": 7,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1089,
+        "take": 7,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 61,
+        "take": 8,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 672,
+        "take": 8,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 908,
+        "take": 8,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1089,
+        "take": 8,
+        "tracks": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 61,
+        "take": 11,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 672,
+        "take": 11,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 908,
+        "take": 11,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1089,
+        "take": 11,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 2,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 1188,
+        "take": 4,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2300,
+        "take": 4,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2830,
+        "take": 4,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4077,
+        "take": 4,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 1188,
+        "take": 7,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2300,
+        "take": 7,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2830,
+        "take": 7,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4077,
+        "take": 7,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 1188,
+        "take": 8,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2300,
+        "take": 8,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2830,
+        "take": 8,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4077,
+        "take": 8,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 1188,
+        "take": 11,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2300,
+        "take": 11,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2830,
+        "take": 11,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4077,
+        "take": 11,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 3,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 121,
+        "take": 4,
+        "tracks": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 237,
+        "take": 4,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1221,
+        "take": 4,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1580,
+        "take": 4,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 121,
+        "take": 7,
+        "tracks": [
+          1
+        ]
+      },
+      {
+        "speaker": 237,
+        "take": 7,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1221,
+        "take": 7,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1580,
+        "take": 7,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 121,
+        "take": 8,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 237,
+        "take": 8,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1221,
+        "take": 8,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1580,
+        "take": 8,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 121,
+        "take": 11,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 237,
+        "take": 11,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1221,
+        "take": 11,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1580,
+        "take": 11,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 4,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 5,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 3570,
+        "take": 4,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 3729,
+        "take": 4,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4446,
+        "take": 4,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4507,
+        "take": 4,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 3570,
+        "take": 7,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 3729,
+        "take": 7,
+        "tracks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4446,
+        "take": 7,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4507,
+        "take": 7,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 3570,
+        "take": 8,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 3729,
+        "take": 8,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4446,
+        "take": 8,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4507,
+        "take": 8,
+        "tracks": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 3570,
+        "take": 11,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 3729,
+        "take": 11,
+        "tracks": [
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "speaker": 4446,
+        "take": 11,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4507,
+        "take": 11,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 5,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 5105,
+        "take": 1,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 7021,
+        "take": 1,
+        "tracks": [
+          2
+        ]
+      },
+      {
+        "speaker": 7176,
+        "take": 1,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8224,
+        "take": 1,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 5105,
+        "take": 5,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 7021,
+        "take": 5,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 7176,
+        "take": 5,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8224,
+        "take": 5,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 5105,
+        "take": 9,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 7021,
+        "take": 9,
+        "tracks": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 7176,
+        "take": 9,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8224,
+        "take": 9,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 5105,
+        "take": 15,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 7021,
+        "take": 15,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 7176,
+        "take": 15,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8224,
+        "take": 15,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 6,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 8230,
+        "take": 1,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 8455,
+        "take": 1,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4970,
+        "take": 1,
+        "tracks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4992,
+        "take": 1,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 8230,
+        "take": 5,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 8455,
+        "take": 5,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4970,
+        "take": 5,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4992,
+        "take": 5,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 8230,
+        "take": 9,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 8455,
+        "take": 9,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4970,
+        "take": 9,
+        "tracks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4992,
+        "take": 9,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 8230,
+        "take": 15,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 8455,
+        "take": 15,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4970,
+        "take": 15,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4992,
+        "take": 15,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 7,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 5,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 5142,
+        "take": 1,
+        "tracks": [
+          1
+        ]
+      },
+      {
+        "speaker": 5683,
+        "take": 1,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 6829,
+        "take": 1,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8555,
+        "take": 1,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 5142,
+        "take": 5,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 5683,
+        "take": 5,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 6829,
+        "take": 5,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8555,
+        "take": 5,
+        "tracks": [
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "speaker": 5142,
+        "take": 9,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 5683,
+        "take": 9,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 6829,
+        "take": 9,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8555,
+        "take": 9,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 5142,
+        "take": 15,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 5683,
+        "take": 15,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 6829,
+        "take": 15,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8555,
+        "take": 15,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 8,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 260,
+        "take": 2,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1320,
+        "take": 2,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 5639,
+        "take": 2,
+        "tracks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 6930,
+        "take": 2,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 260,
+        "take": 6,
+        "tracks": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1320,
+        "take": 6,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 5639,
+        "take": 6,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 6930,
+        "take": 6,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 260,
+        "take": 10,
+        "tracks": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1320,
+        "take": 10,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 5639,
+        "take": 10,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 6930,
+        "take": 10,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 260,
+        "take": 14,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1320,
+        "take": 14,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 5639,
+        "take": 14,
+        "tracks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 6930,
+        "take": 14,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 9,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 1995,
+        "take": 2,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2094,
+        "take": 2,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2961,
+        "take": 2,
+        "tracks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 3575,
+        "take": 2,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 1995,
+        "take": 6,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2094,
+        "take": 6,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2961,
+        "take": 6,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 3575,
+        "take": 6,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 1995,
+        "take": 10,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2094,
+        "take": 10,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2961,
+        "take": 10,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 3575,
+        "take": 10,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 1995,
+        "take": 14,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2094,
+        "take": 14,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2961,
+        "take": 14,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 3575,
+        "take": 14,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 10,
+    "tuning": true,
+    "expected": 4,
+    "estimated": 5,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 7127,
+        "take": 2,
+        "tracks": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 7729,
+        "take": 2,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1284,
+        "take": 2,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8463,
+        "take": 2,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 7127,
+        "take": 6,
+        "tracks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 7729,
+        "take": 6,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1284,
+        "take": 6,
+        "tracks": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "speaker": 8463,
+        "take": 6,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 7127,
+        "take": 10,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 7729,
+        "take": 10,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1284,
+        "take": 10,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8463,
+        "take": 10,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 7127,
+        "take": 14,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 7729,
+        "take": 14,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1284,
+        "take": 14,
+        "tracks": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8463,
+        "take": 14,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 11,
+    "tuning": false,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 61,
+        "take": 3,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2830,
+        "take": 3,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 3570,
+        "take": 3,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 7176,
+        "take": 3,
+        "tracks": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 7176,
+        "take": 12,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 3570,
+        "take": 12,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 2830,
+        "take": 12,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 61,
+        "take": 12,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 61,
+        "take": 13,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2830,
+        "take": 13,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 3570,
+        "take": 13,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 7176,
+        "take": 13,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 12,
+    "tuning": false,
+    "expected": 4,
+    "estimated": 5,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 672,
+        "take": 3,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 4077,
+        "take": 3,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 3729,
+        "take": 3,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8224,
+        "take": 3,
+        "tracks": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 8224,
+        "take": 12,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 3729,
+        "take": 12,
+        "tracks": [
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "speaker": 4077,
+        "take": 12,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 672,
+        "take": 12,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 672,
+        "take": 13,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 4077,
+        "take": 13,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 3729,
+        "take": 13,
+        "tracks": [
+          3
+        ]
+      },
+      {
+        "speaker": 8224,
+        "take": 13,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 13,
+    "tuning": false,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 908,
+        "take": 3,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 121,
+        "take": 3,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4446,
+        "take": 3,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8230,
+        "take": 3,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 8230,
+        "take": 12,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 4446,
+        "take": 12,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 121,
+        "take": 12,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 908,
+        "take": 12,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 908,
+        "take": 13,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 121,
+        "take": 13,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4446,
+        "take": 13,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8230,
+        "take": 13,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 14,
+    "tuning": false,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 1089,
+        "take": 3,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 237,
+        "take": 3,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4507,
+        "take": 3,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8455,
+        "take": 3,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 8455,
+        "take": 12,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 4507,
+        "take": 12,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 237,
+        "take": 12,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1089,
+        "take": 12,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1089,
+        "take": 13,
+        "tracks": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 237,
+        "take": 13,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 4507,
+        "take": 13,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 8455,
+        "take": 13,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 15,
+    "tuning": false,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 1188,
+        "take": 3,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1221,
+        "take": 3,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 5105,
+        "take": 3,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4970,
+        "take": 3,
+        "tracks": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 4970,
+        "take": 12,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 5105,
+        "take": 12,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1221,
+        "take": 12,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 1188,
+        "take": 12,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1188,
+        "take": 13,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1221,
+        "take": 13,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 5105,
+        "take": 13,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4970,
+        "take": 13,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "group": 16,
+    "tuning": false,
+    "expected": 4,
+    "estimated": 4,
+    "no_assignment": 0,
+    "shared_tracks": 0,
+    "turns": [
+      {
+        "speaker": 2300,
+        "take": 3,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1580,
+        "take": 3,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 7021,
+        "take": 3,
+        "tracks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4992,
+        "take": 3,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 4992,
+        "take": 12,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "speaker": 7021,
+        "take": 12,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 1580,
+        "take": 12,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 2300,
+        "take": 12,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 2300,
+        "take": 13,
+        "tracks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "speaker": 1580,
+        "take": 13,
+        "tracks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "speaker": 7021,
+        "take": 13,
+        "tracks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "speaker": 4992,
+        "take": 13,
+        "tracks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  }
+]

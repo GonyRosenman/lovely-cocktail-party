@@ -303,6 +303,9 @@ static void boot(void){
     if(worker.running)return;
     NSString *engine=resource(@"engine");
     NSString *base=[NSBundle.mainBundle.bundlePath.stringByDeletingLastPathComponent stringByAppendingPathComponent:@"VoiceLab"];
+    NSString *checkout=NSBundle.mainBundle.bundlePath.stringByDeletingLastPathComponent;
+    if([NSFileManager.defaultManager fileExistsAtPath:[checkout stringByAppendingPathComponent:@"workspace.blood"]] &&
+       [NSFileManager.defaultManager fileExistsAtPath:[checkout stringByAppendingPathComponent:@"live_room.py"]])base=checkout;
     NSString *db=[base stringByAppendingPathComponent:@"private/profiles.sqlite"];
     if(![NSFileManager.defaultManager fileExistsAtPath:[base stringByAppendingPathComponent:@"live_room.py"]]){
         NSURL *support=[NSFileManager.defaultManager URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask].firstObject;
@@ -413,7 +416,7 @@ static void authorize(void){
             if(!authorizationPending || generation!=captureGeneration)return;
             authorizationPending=NO;
             if(granted)event(-4);
-            else errorMessage(@"אין הרשאה למיקרופון. בהגדרות המערכת פתחו פרטיות ואבטחה ← מיקרופון ואפשרו גישה ל־VoiceLab.",-5);
+            else errorMessage(@"אין הרשאה למיקרופון. בהגדרות המערכת פתחו פרטיות ואבטחה ← מיקרופון ואפשרו גישה ל־Lovely Cocktail Party.",-5);
         });
     }];
 }
@@ -582,7 +585,7 @@ static void settings(void){
 static NSData *jsonData(id obj){return [NSJSONSerialization dataWithJSONObject:obj options:NSJSONWritingPrettyPrinted|NSJSONWritingSortedKeys error:nil];}
 static void saveLog(void){
     NSSavePanel *p=[NSSavePanel savePanel];
-    p.allowedContentTypes=@[UTTypeJSON];p.nameFieldStringValue=@"VoiceLab.json";
+    p.allowedContentTypes=@[UTTypeJSON];p.nameFieldStringValue=@"Lovely Cocktail Party.json";
     NSData *content=jsonData(@{@"source":state[1]?@"demo":@"mic",@"events":logRows.reverseObjectEnumerator.allObjects});
     [p beginSheetModalForWindow:window completionHandler:^(NSModalResponse r){
         if(r==NSModalResponseOK){
@@ -701,9 +704,9 @@ static void smoke(void){
     NSUInteger test=[args indexOfObject:@"--smoke-test"];
     if(test!=NSNotFound && args.count>test+1)testPath=args[test+1];
     NSMenu *menu=[NSMenu new];NSMenuItem *app=[NSMenuItem new];[menu addItem:app];
-    app.submenu=[[NSMenu alloc]initWithTitle:@"VoiceLab"];
-    [app.submenu addItemWithTitle:@"הסתרת VoiceLab" action:@selector(hide:) keyEquivalent:@"h"];
-    [app.submenu addItemWithTitle:@"סגירת VoiceLab" action:@selector(terminate:) keyEquivalent:@"q"];
+    app.submenu=[[NSMenu alloc]initWithTitle:@"Lovely Cocktail Party"];
+    [app.submenu addItemWithTitle:@"הסתרת Lovely Cocktail Party" action:@selector(hide:) keyEquivalent:@"h"];
+    [app.submenu addItemWithTitle:@"סגירת Lovely Cocktail Party" action:@selector(terminate:) keyEquivalent:@"q"];
     NSMenuItem *ed=[NSMenuItem new];[menu addItem:ed];ed.submenu=[[NSMenu alloc]initWithTitle:@"עריכה"];
     [ed.submenu addItemWithTitle:@"ביטול" action:@selector(undo:) keyEquivalent:@"z"];
     [ed.submenu addItemWithTitle:@"גזירה" action:@selector(cut:) keyEquivalent:@"x"];
@@ -718,7 +721,7 @@ static void smoke(void){
     NSRect available=NSScreen.mainScreen.visibleFrame;
     window=[[NSWindow alloc]initWithContentRect:NSMakeRect(0,0,MIN(1140,available.size.width-40),MIN(820,available.size.height-52)) styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable|NSWindowStyleMaskResizable backing:NSBackingStoreBuffered defer:NO];
     window.appearance=[NSAppearance appearanceNamed:NSAppearanceNameDarkAqua];
-    window.title=@"VoiceLab Studio 1.4";window.backgroundColor=color(0x0d0d1a);
+    window.title=@"Lovely Cocktail Party";window.backgroundColor=color(0x0d0d1a);
     window.titlebarAppearsTransparent=YES;window.titlebarSeparatorStyle=NSTitlebarSeparatorStyleNone;
     window.contentMinSize=NSMakeSize(900,550);window.releasedWhenClosed=NO;
     scroll=[[NSScrollView alloc]initWithFrame:window.contentView.bounds];

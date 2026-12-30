@@ -1,0 +1,28 @@
+[2026-12-30T14:15:29.504Z]  independent-review  Assistant
+I’ll inspect the existing meeting tests, then try an independent way to detect overlapping speakers and measure how often it accepts strangers.
+
+[2026-12-30T14:17:08.378Z]  independent-review  Assistant
+The five original calibration meetings contain no windows where everyone speaking is unregistered. I’ll create that test by withholding each participant’s profile in turn, so the model has to decide when to leave a voice unnamed.
+
+[2026-12-30T14:19:15.554Z]  independent-review  Assistant
+The short-window check reduced wrong names from 130 to 95 on the original five test meetings. It also caught both speakers in 11 of 154 eligible overlaps, up from 6. That still leaves most overlaps unresolved. I’ll verify the rule in Love and check it against the ten additional meetings.
+
+[2026-12-30T14:22:35.462Z]  independent-review  Assistant
+Independent Love candidate and [quality audit](workspace/work/fresh-agent/AUDIT.md) are complete. Across 4,800 comparison windows, wrong names fell from 234 to 139 and correct names rose from 1,281 to 1,357. Both names matched in only **20 of 651** eligible overlaps. The rule also discarded 100 correct assignments and increased undercounting.
+
+Both Love tests passed. The final timing check measured 21.3 ms median and 26.2 ms p95 additional work. Thresholds were tuned on these recordings. Keep the result advisory pending independent validation.
+
+[2026-12-30T14:29:28.424Z]  independent-review  Assistant
+I’ll compare the user’s exact requests with the integrated code and flag any gaps that affect what we can claim.
+
+[2026-12-30T14:29:42.037Z]  independent-review  Assistant
+The user confirmed **two distinct voices** in the 16:16 recording. That establishes the total number of people, not who spoke at each moment. A replay producing two tracks can still merge, split, or swap voices.
+
+Three significant caveats affect the release claim.
+
+- The new 700 ms check runs only in microphone conference mode with consensus enabled and **2–7 enrolled profiles**. Anonymous sessions rely on the separate local tracking changes. The app still supports at most two simultaneous voices.
+- `current_voice.py` permits a `paired` membership vote even when `near_review` returned no anchor. The shipped version can therefore suggest names that my standalone experiment would reject. Use the integrated test results for accuracy and stranger errors.
+- The live view uses `matched_similarity_pct`, while `desktop/moments.blood` still shows the nearest candidate’s percentage during replay. Those can belong to different people. The archive stores lane embeddings and recent scores, but the additional 700 ms embedding is not exported by `project()`.
+
+The user explicitly requested reopening Agent Wayz for testing. Include the live map link and distinguish any running older app instance from the new build.
+

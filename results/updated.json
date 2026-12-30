@@ -1,0 +1,105 @@
+{
+  "single": {
+    "clips": 64,
+    "any_false_id": 0,
+    "overlap_detected": 3,
+    "final_exact": 64,
+    "all_known_ever_seen": 64,
+    "all_in_same_tick": 64,
+    "first_all_ms": [
+      1027.14,
+      1540.55
+    ],
+    "first_any_ms": [
+      1027.14,
+      1540.55
+    ],
+    "active_compute_ms": [
+      42.53,
+      66.69
+    ],
+    "ticks_over_250ms": 0,
+    "ticks": 640,
+    "compute_rtf": 0.1528
+  },
+  "novel": {
+    "clips": 48,
+    "any_false_id": 0,
+    "overlap_detected": 4,
+    "final_exact": 48,
+    "all_known_ever_seen": 48,
+    "all_in_same_tick": 0,
+    "first_all_ms": null,
+    "first_any_ms": null,
+    "active_compute_ms": [
+      44.22,
+      78.23
+    ],
+    "ticks_over_250ms": 1,
+    "ticks": 480,
+    "compute_rtf": 0.1601
+  },
+  "pair": {
+    "clips": 48,
+    "any_false_id": 0,
+    "overlap_detected": 48,
+    "final_exact": 37,
+    "all_known_ever_seen": 39,
+    "all_in_same_tick": 39,
+    "first_all_ms": [
+      1926.47,
+      2743.17
+    ],
+    "first_any_ms": [
+      1119.13,
+      1945.52
+    ],
+    "active_compute_ms": [
+      170.46,
+      251.24
+    ],
+    "ticks_over_250ms": 21,
+    "ticks": 480,
+    "compute_rtf": 0.5054
+  },
+  "mixed": {
+    "clips": 24,
+    "any_false_id": 0,
+    "overlap_detected": 24,
+    "final_exact": 22,
+    "all_known_ever_seen": 22,
+    "all_in_same_tick": 22,
+    "first_all_ms": [
+      1233.62,
+      2202.79
+    ],
+    "first_any_ms": [
+      1233.62,
+      2202.79
+    ],
+    "active_compute_ms": [
+      155.98,
+      243.42
+    ],
+    "ticks_over_250ms": 3,
+    "ticks": 240,
+    "compute_rtf": 0.4863
+  },
+  "neither": {
+    "clips": 12,
+    "any_false_id": 0,
+    "overlap_detected": 12,
+    "final_exact": 12,
+    "all_known_ever_seen": 12,
+    "all_in_same_tick": 0,
+    "first_all_ms": null,
+    "first_any_ms": null,
+    "active_compute_ms": [
+      176.32,
+      323.18
+    ],
+    "ticks_over_250ms": 17,
+    "ticks": 120,
+    "compute_rtf": 0.5424
+  }
+}

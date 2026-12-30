@@ -1,0 +1,15 @@
+{
+  "A0": "4077-13751-0000",
+  "A1": "4077-13751-0001",
+  "A2": "4077-13751-0002",
+  "B0": "121-121726-0000",
+  "B1": "121-121726-0001",
+  "B2": "121-121726-0002",
+  "solo-a": "4077-13754-0000",
+  "solo-b": "121-123859-0001",
+  "guest": "5105-28240-0000",
+  "mix": "solo-a with solo-b, second voice +6 dB RMS",
+  "isolated-B": "Conv-TasNet estimate from mix, peak normalized",
+  "isolated-A": "Conv-TasNet estimate from mix, peak normalized",
+  "session": "A / guest / B / mix, 500 ms gaps"
+}

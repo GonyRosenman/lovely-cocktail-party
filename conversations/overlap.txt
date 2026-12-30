@@ -1,0 +1,37 @@
+[2026-12-30T15:50:38.365Z]  overlap  Owner
+Keep going please, 8 out of 22 is nowhere near flawless. Focus on overlap, zero false positives and instant recognition while keeping CPU and memory super low. Do all your testing headlessly and don't stop until it's flawless.
+
+[2026-12-30T15:50:46.424Z]  overlap  Assistant
+I’ll trace the 22 overlap windows to see where the second voice gets lost and which changes could recover it without adding false names. I’ll start with saved results, headlessly, so the analysis stays light.
+
+[2026-12-30T15:50:52.473Z]  overlap  Assistant
+This side conversation is read-only unless you explicitly authorize edits. Where should I put a tested overlap fix?
+- Build an isolated candidate and leave the main app untouched
+- Edit the shared VoiceLab source directly
+- Keep this to headless analysis and recommendations
+
+[2026-12-30T15:51:40.329Z]  overlap  Assistant
+I found three causes for the 14 missed pairs. Four windows had no voiceprints yet, four still favored the previous speaker, and six ranked both correct voices first but withheld one name. Of the 30 extra names, 25 appeared in windows labeled silent. I’ll test those failure modes separately.
+
+[2026-12-30T15:53:12.760Z]  overlap  Assistant
+A 750 ms audio window put the new speaker first in all four handoff misses. It also lost the quieter speaker in three other windows. I’ll test whether switching to shorter audio only after a pause or speaker change can recover those handoffs without introducing extra names.
+
+[2026-12-30T15:54:27.713Z]  overlap  Assistant
+The short-window experiment recovered six missed pairs in the original clips. It also proposed five false pairs across six meetings. I found a separate issue worth checking first. The Love separator closely matches the ONNX model, yet both produced unexpectedly large output levels on real meeting audio. I’ll check whether the separated signals still represent the original sound.
+
+[2026-12-30T15:55:30.304Z]  overlap  Owner and assistant
+Question
+This side conversation is read-only unless you explicitly authorize edits. Where should I put a tested overlap fix?
+
+Answer
+I authorized everything you need, but try to do it separately without bothering the main agent. And later on be able to merge it with everything that it did. Just make sure to keep working as best as possible to make as giant leaps in breakthroughs as possible
+
+[2026-12-30T15:55:35.608Z]  overlap  Assistant
+I’ll build a separate, mergeable candidate and leave the main agent’s files and app alone. The latest test recovered five pairs on the original clips but none on the ten additional AMI meetings. I’ll keep the wider results as a check against tuning only for one room.
+
+[2026-12-30T15:57:02.764Z]  overlap  Assistant
+The isolated Love module is compiling. It checks whether each separated voice still has energy in the latest 250 ms. I also confirmed that one separator output can have inverted polarity and very different gain. That explains the unusual levels, and the new checks use relative energy so they don’t depend on microphone gain.
+
+[2026-12-30T15:58:14.235Z]  overlap  Assistant
+The first build tripped the CPU guard at 572% when the linker started 16 threads. The guard stopped it and left no child running. I tightened monitoring in the isolated build only. The rebuild peaked at 61% CPU, and all three new Love tests passed.
+

@@ -1,0 +1,20 @@
+#!/bin/zsh
+set -eu
+: "${VL_GUARD_PID:?run through resource_guard.py}"
+cd "${0:A:h}/.."
+stage="$1"
+app="$stage/Lovely Cocktail Party Context.app"
+target="${2:-$PWD/../Lovely Cocktail Party Context.app}"
+if [[ -e "$target" || -e "$app" ]]; then echo "Choose an unused preview path"; exit 1; fi
+test -x "$stage/VoiceLab"
+cp -cR './Lovely Cocktail Party.app' "$app"
+cp "$stage/VoiceLab" "$app/Contents/MacOS/VoiceLab"
+plutil -replace CFBundleIdentifier -string local.voicelab.love.context "$app/Contents/Info.plist"
+plutil -replace CFBundleDisplayName -string 'Lovely Cocktail Party Context' "$app/Contents/Info.plist"
+plutil -replace CFBundleName -string 'Lovely Cocktail Party Context' "$app/Contents/Info.plist"
+/bin/zsh optional/assets.zsh "$app/Contents/Resources/optional"
+codesign --force -s - --timestamp=none "$app"
+codesign --verify --strict "$app"
+mv -n "$app" "$target"
+codesign --verify --strict "$target"
+echo "$target"

@@ -1,0 +1,42 @@
+{
+  "500": {
+    "known": 256,
+    "unknown": 192,
+    "rank1": 192,
+    "correct": 15,
+    "wrong": 0,
+    "abstained": 241,
+    "false_accepts": 0,
+    "max_unknown": 0.402826
+  },
+  "1000": {
+    "known": 256,
+    "unknown": 192,
+    "rank1": 254,
+    "correct": 178,
+    "wrong": 0,
+    "abstained": 78,
+    "false_accepts": 0,
+    "max_unknown": 0.431664
+  },
+  "1500": {
+    "known": 256,
+    "unknown": 192,
+    "rank1": 256,
+    "correct": 215,
+    "wrong": 0,
+    "abstained": 41,
+    "false_accepts": 0,
+    "max_unknown": 0.446259
+  },
+  "2500": {
+    "known": 256,
+    "unknown": 192,
+    "rank1": 256,
+    "correct": 232,
+    "wrong": 0,
+    "abstained": 24,
+    "false_accepts": 0,
+    "max_unknown": 0.447132
+  }
+}

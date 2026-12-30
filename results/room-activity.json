@@ -1,0 +1,2808 @@
+{
+ "cases": [
+  {
+   "meeting": "AMI-EN2002a",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 57,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 11,
+   "overlap_ok": 2,
+   "missed_speech": 9,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     9,
+     55,
+     5
+    ],
+    [
+     0,
+     6,
+     2
+    ],
+    [
+     0,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002a",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 31,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 62,
+   "overlap_ok": 22,
+   "missed_speech": 4,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     9,
+     5
+    ],
+    [
+     0,
+     18,
+     22
+    ],
+    [
+     0,
+     6,
+     16
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002a",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 56,
+   "quiet": 14,
+   "quiet_ok": 13,
+   "overlap": 20,
+   "overlap_ok": 9,
+   "missed_speech": 6,
+   "confusion": [
+    [
+     13,
+     1,
+     0
+    ],
+    [
+     5,
+     34,
+     7
+    ],
+    [
+     1,
+     8,
+     9
+    ],
+    [
+     0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002a",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 56,
+   "quiet": 35,
+   "quiet_ok": 33,
+   "overlap": 27,
+   "overlap_ok": 13,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     33,
+     1,
+     1
+    ],
+    [
+     1,
+     10,
+     7
+    ],
+    [
+     0,
+     3,
+     13
+    ],
+    [
+     0,
+     4,
+     7
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002b",
+   "condition": "fixed",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 62,
+   "quiet": 3,
+   "quiet_ok": 3,
+   "overlap": 3,
+   "overlap_ok": 2,
+   "missed_speech": 7,
+   "confusion": [
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     7,
+     57,
+     10
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002b",
+   "condition": "overlap",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 39,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 53,
+   "overlap_ok": 21,
+   "missed_speech": 10,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     18,
+     7
+    ],
+    [
+     5,
+     11,
+     21
+    ],
+    [
+     3,
+     3,
+     10
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002b",
+   "condition": "turns",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 54,
+   "quiet": 9,
+   "quiet_ok": 6,
+   "overlap": 22,
+   "overlap_ok": 11,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     6,
+     3,
+     0
+    ],
+    [
+     1,
+     37,
+     11
+    ],
+    [
+     0,
+     5,
+     11
+    ],
+    [
+     0,
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002b",
+   "condition": "pauses",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 24,
+   "quiet": 45,
+   "quiet_ok": 11,
+   "overlap": 8,
+   "overlap_ok": 4,
+   "missed_speech": 11,
+   "confusion": [
+    [
+     11,
+     24,
+     10
+    ],
+    [
+     10,
+     9,
+     8
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002c",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 46,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 45,
+   "overlap_ok": 13,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     33,
+     1
+    ],
+    [
+     0,
+     22,
+     13
+    ],
+    [
+     1,
+     2,
+     7
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002c",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 30,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 71,
+   "overlap_ok": 22,
+   "missed_speech": 6,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     8,
+     0
+    ],
+    [
+     5,
+     13,
+     22
+    ],
+    [
+     0,
+     5,
+     26
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002c",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 60,
+   "quiet": 29,
+   "quiet_ok": 26,
+   "overlap": 11,
+   "overlap_ok": 11,
+   "missed_speech": 8,
+   "confusion": [
+    [
+     26,
+     3,
+     0
+    ],
+    [
+     8,
+     23,
+     9
+    ],
+    [
+     0,
+     0,
+     11
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002c",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 56,
+   "quiet": 51,
+   "quiet_ok": 44,
+   "overlap": 10,
+   "overlap_ok": 4,
+   "missed_speech": 13,
+   "confusion": [
+    [
+     44,
+     7,
+     0
+    ],
+    [
+     10,
+     8,
+     1
+    ],
+    [
+     3,
+     3,
+     4
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002d",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 56,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 40,
+   "overlap_ok": 23,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     33,
+     5
+    ],
+    [
+     0,
+     15,
+     23
+    ],
+    [
+     0,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002d",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 3,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 77,
+   "overlap_ok": 1,
+   "missed_speech": 19,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     18,
+     9,
+     48
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002d",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 32,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 58,
+   "overlap_ok": 21,
+   "missed_speech": 7,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     11,
+     6
+    ],
+    [
+     2,
+     6,
+     21
+    ],
+    [
+     0,
+     4,
+     25
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-EN2002d",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 63,
+   "quiet": 43,
+   "quiet_ok": 40,
+   "overlap": 3,
+   "overlap_ok": 3,
+   "missed_speech": 10,
+   "confusion": [
+    [
+     40,
+     2,
+     1
+    ],
+    [
+     10,
+     20,
+     4
+    ],
+    [
+     0,
+     0,
+     3
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004a",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 57,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 16,
+   "overlap_ok": 7,
+   "missed_speech": 10,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     50,
+     4
+    ],
+    [
+     0,
+     7,
+     7
+    ],
+    [
+     0,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004a",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 46,
+   "quiet": 1,
+   "quiet_ok": 1,
+   "overlap": 37,
+   "overlap_ok": 13,
+   "missed_speech": 12,
+   "confusion": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     9,
+     32,
+     1
+    ],
+    [
+     3,
+     13,
+     13
+    ],
+    [
+     0,
+     0,
+     8
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004a",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 51,
+   "quiet": 5,
+   "quiet_ok": 4,
+   "overlap": 29,
+   "overlap_ok": 8,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     4,
+     1,
+     0
+    ],
+    [
+     2,
+     39,
+     5
+    ],
+    [
+     0,
+     14,
+     8
+    ],
+    [
+     0,
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004a",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 51,
+   "quiet": 36,
+   "quiet_ok": 34,
+   "overlap": 9,
+   "overlap_ok": 3,
+   "missed_speech": 9,
+   "confusion": [
+    [
+     34,
+     1,
+     1
+    ],
+    [
+     8,
+     14,
+     13
+    ],
+    [
+     1,
+     5,
+     3
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004b",
+   "condition": "fixed",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 64,
+   "quiet": 8,
+   "quiet_ok": 6,
+   "overlap": 16,
+   "overlap_ok": 11,
+   "missed_speech": 8,
+   "confusion": [
+    [
+     6,
+     2,
+     0
+    ],
+    [
+     8,
+     47,
+     1
+    ],
+    [
+     0,
+     5,
+     11
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004b",
+   "condition": "overlap",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 48,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 42,
+   "overlap_ok": 14,
+   "missed_speech": 0,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     34,
+     4
+    ],
+    [
+     0,
+     14,
+     14
+    ],
+    [
+     0,
+     1,
+     13
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004b",
+   "condition": "turns",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 57,
+   "quiet": 8,
+   "quiet_ok": 6,
+   "overlap": 24,
+   "overlap_ok": 10,
+   "missed_speech": 3,
+   "confusion": [
+    [
+     6,
+     2,
+     0
+    ],
+    [
+     3,
+     41,
+     4
+    ],
+    [
+     0,
+     9,
+     10
+    ],
+    [
+     0,
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004b",
+   "condition": "pauses",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 68,
+   "quiet": 38,
+   "quiet_ok": 36,
+   "overlap": 7,
+   "overlap_ok": 1,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     36,
+     2,
+     0
+    ],
+    [
+     2,
+     31,
+     2
+    ],
+    [
+     0,
+     3,
+     1
+    ],
+    [
+     0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004c",
+   "condition": "fixed",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 58,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 25,
+   "overlap_ok": 8,
+   "missed_speech": 8,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     50,
+     0
+    ],
+    [
+     3,
+     8,
+     8
+    ],
+    [
+     0,
+     2,
+     4
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004c",
+   "condition": "overlap",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 57,
+   "quiet": 1,
+   "quiet_ok": 1,
+   "overlap": 34,
+   "overlap_ok": 20,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     36,
+     8
+    ],
+    [
+     0,
+     9,
+     20
+    ],
+    [
+     0,
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004c",
+   "condition": "turns",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 45,
+   "quiet": 17,
+   "quiet_ok": 14,
+   "overlap": 17,
+   "overlap_ok": 10,
+   "missed_speech": 13,
+   "confusion": [
+    [
+     14,
+     3,
+     0
+    ],
+    [
+     13,
+     21,
+     12
+    ],
+    [
+     0,
+     7,
+     10
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004c",
+   "condition": "pauses",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 73,
+   "quiet": 40,
+   "quiet_ok": 39,
+   "overlap": 5,
+   "overlap_ok": 1,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     39,
+     1,
+     0
+    ],
+    [
+     2,
+     33,
+     0
+    ],
+    [
+     0,
+     4,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004d",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 66,
+   "quiet": 15,
+   "quiet_ok": 13,
+   "overlap": 2,
+   "overlap_ok": 0,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     13,
+     2,
+     0
+    ],
+    [
+     2,
+     53,
+     8
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004d",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 53,
+   "quiet": 10,
+   "quiet_ok": 9,
+   "overlap": 35,
+   "overlap_ok": 17,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     9,
+     1,
+     0
+    ],
+    [
+     2,
+     27,
+     6
+    ],
+    [
+     0,
+     13,
+     17
+    ],
+    [
+     0,
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004d",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 51,
+   "quiet": 17,
+   "quiet_ok": 14,
+   "overlap": 18,
+   "overlap_ok": 10,
+   "missed_speech": 4,
+   "confusion": [
+    [
+     14,
+     3,
+     0
+    ],
+    [
+     4,
+     27,
+     14
+    ],
+    [
+     0,
+     2,
+     10
+    ],
+    [
+     0,
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-ES2004d",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 64,
+   "quiet": 37,
+   "quiet_ok": 31,
+   "overlap": 0,
+   "overlap_ok": 0,
+   "missed_speech": 5,
+   "confusion": [
+    [
+     31,
+     6,
+     0
+    ],
+    [
+     5,
+     33,
+     5
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009a",
+   "condition": "fixed",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 70,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 12,
+   "overlap_ok": 6,
+   "missed_speech": 3,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     64,
+     1
+    ],
+    [
+     0,
+     6,
+     6
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009a",
+   "condition": "overlap",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 61,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 39,
+   "overlap_ok": 25,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     36,
+     4
+    ],
+    [
+     0,
+     4,
+     25
+    ],
+    [
+     0,
+     2,
+     8
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009a",
+   "condition": "turns",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 59,
+   "quiet": 10,
+   "quiet_ok": 6,
+   "overlap": 22,
+   "overlap_ok": 12,
+   "missed_speech": 5,
+   "confusion": [
+    [
+     6,
+     4,
+     0
+    ],
+    [
+     4,
+     41,
+     3
+    ],
+    [
+     1,
+     6,
+     12
+    ],
+    [
+     0,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009a",
+   "condition": "pauses",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 52,
+   "quiet": 39,
+   "quiet_ok": 33,
+   "overlap": 8,
+   "overlap_ok": 5,
+   "missed_speech": 6,
+   "confusion": [
+    [
+     33,
+     6,
+     0
+    ],
+    [
+     6,
+     14,
+     13
+    ],
+    [
+     0,
+     3,
+     5
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009b",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 71,
+   "quiet": 28,
+   "quiet_ok": 26,
+   "overlap": 7,
+   "overlap_ok": 4,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     26,
+     2,
+     0
+    ],
+    [
+     1,
+     41,
+     3
+    ],
+    [
+     0,
+     3,
+     4
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009b",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 44,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 43,
+   "overlap_ok": 14,
+   "missed_speech": 0,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     30,
+     7
+    ],
+    [
+     0,
+     9,
+     14
+    ],
+    [
+     0,
+     1,
+     19
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009b",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 54,
+   "quiet": 11,
+   "quiet_ok": 7,
+   "overlap": 31,
+   "overlap_ok": 15,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     7,
+     4,
+     0
+    ],
+    [
+     2,
+     32,
+     4
+    ],
+    [
+     0,
+     14,
+     15
+    ],
+    [
+     0,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009b",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 66,
+   "quiet": 57,
+   "quiet_ok": 55,
+   "overlap": 3,
+   "overlap_ok": 0,
+   "missed_speech": 7,
+   "confusion": [
+    [
+     55,
+     2,
+     0
+    ],
+    [
+     7,
+     11,
+     2
+    ],
+    [
+     0,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009c",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 74,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 0,
+   "overlap_ok": 0,
+   "missed_speech": 5,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     74,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009c",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 57,
+   "quiet": 1,
+   "quiet_ok": 0,
+   "overlap": 37,
+   "overlap_ok": 21,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     36,
+     6
+    ],
+    [
+     1,
+     8,
+     21
+    ],
+    [
+     0,
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009c",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 55,
+   "quiet": 5,
+   "quiet_ok": 2,
+   "overlap": 18,
+   "overlap_ok": 6,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     47,
+     8
+    ],
+    [
+     0,
+     6,
+     6
+    ],
+    [
+     0,
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009c",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 60,
+   "quiet": 38,
+   "quiet_ok": 27,
+   "overlap": 6,
+   "overlap_ok": 3,
+   "missed_speech": 6,
+   "confusion": [
+    [
+     27,
+     11,
+     0
+    ],
+    [
+     6,
+     30,
+     0
+    ],
+    [
+     0,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009d",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 60,
+   "quiet": 18,
+   "quiet_ok": 17,
+   "overlap": 3,
+   "overlap_ok": 0,
+   "missed_speech": 12,
+   "confusion": [
+    [
+     17,
+     1,
+     0
+    ],
+    [
+     12,
+     43,
+     4
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009d",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 49,
+   "quiet": 0,
+   "quiet_ok": 0,
+   "overlap": 32,
+   "overlap_ok": 7,
+   "missed_speech": 6,
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     42,
+     1
+    ],
+    [
+     1,
+     7,
+     7
+    ],
+    [
+     0,
+     3,
+     14
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009d",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 49,
+   "quiet": 3,
+   "quiet_ok": 3,
+   "overlap": 23,
+   "overlap_ok": 3,
+   "missed_speech": 6,
+   "confusion": [
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     5,
+     43,
+     6
+    ],
+    [
+     1,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     13
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-IS1009d",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 55,
+   "quiet": 39,
+   "quiet_ok": 29,
+   "overlap": 9,
+   "overlap_ok": 7,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     29,
+     8,
+     2
+    ],
+    [
+     2,
+     19,
+     11
+    ],
+    [
+     0,
+     1,
+     7
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003a",
+   "condition": "fixed",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 64,
+   "quiet": 56,
+   "quiet_ok": 50,
+   "overlap": 1,
+   "overlap_ok": 0,
+   "missed_speech": 6,
+   "confusion": [
+    [
+     50,
+     5,
+     1
+    ],
+    [
+     6,
+     14,
+     3
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003a",
+   "condition": "overlap",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 47,
+   "quiet": 7,
+   "quiet_ok": 5,
+   "overlap": 17,
+   "overlap_ok": 4,
+   "missed_speech": 16,
+   "confusion": [
+    [
+     5,
+     2,
+     0
+    ],
+    [
+     14,
+     38,
+     4
+    ],
+    [
+     2,
+     11,
+     4
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003a",
+   "condition": "turns",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 64,
+   "quiet": 26,
+   "quiet_ok": 23,
+   "overlap": 8,
+   "overlap_ok": 8,
+   "missed_speech": 5,
+   "confusion": [
+    [
+     23,
+     1,
+     2
+    ],
+    [
+     5,
+     33,
+     8
+    ],
+    [
+     0,
+     0,
+     8
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003a",
+   "condition": "pauses",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 60,
+   "quiet": 46,
+   "quiet_ok": 45,
+   "overlap": 10,
+   "overlap_ok": 6,
+   "missed_speech": 9,
+   "confusion": [
+    [
+     45,
+     1,
+     0
+    ],
+    [
+     8,
+     9,
+     7
+    ],
+    [
+     1,
+     3,
+     6
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003b",
+   "condition": "fixed",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 67,
+   "quiet": 30,
+   "quiet_ok": 29,
+   "overlap": 5,
+   "overlap_ok": 3,
+   "missed_speech": 10,
+   "confusion": [
+    [
+     29,
+     1,
+     0
+    ],
+    [
+     10,
+     35,
+     0
+    ],
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003b",
+   "condition": "overlap",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 52,
+   "quiet": 1,
+   "quiet_ok": 0,
+   "overlap": 25,
+   "overlap_ok": 11,
+   "missed_speech": 13,
+   "confusion": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     12,
+     41,
+     1
+    ],
+    [
+     1,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003b",
+   "condition": "turns",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 52,
+   "quiet": 4,
+   "quiet_ok": 2,
+   "overlap": 19,
+   "overlap_ok": 4,
+   "missed_speech": 7,
+   "confusion": [
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     7,
+     46,
+     4
+    ],
+    [
+     0,
+     10,
+     4
+    ],
+    [
+     0,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003b",
+   "condition": "pauses",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 63,
+   "quiet": 38,
+   "quiet_ok": 34,
+   "overlap": 0,
+   "overlap_ok": 0,
+   "missed_speech": 12,
+   "confusion": [
+    [
+     34,
+     4,
+     0
+    ],
+    [
+     12,
+     29,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003c",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 61,
+   "quiet": 8,
+   "quiet_ok": 6,
+   "overlap": 6,
+   "overlap_ok": 5,
+   "missed_speech": 14,
+   "confusion": [
+    [
+     6,
+     2,
+     0
+    ],
+    [
+     14,
+     50,
+     2
+    ],
+    [
+     0,
+     1,
+     5
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003c",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 47,
+   "quiet": 9,
+   "quiet_ok": 9,
+   "overlap": 27,
+   "overlap_ok": 11,
+   "missed_speech": 15,
+   "confusion": [
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     14,
+     27,
+     3
+    ],
+    [
+     1,
+     15,
+     11
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003c",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 58,
+   "quiet": 33,
+   "quiet_ok": 31,
+   "overlap": 14,
+   "overlap_ok": 5,
+   "missed_speech": 5,
+   "confusion": [
+    [
+     31,
+     2,
+     0
+    ],
+    [
+     5,
+     22,
+     6
+    ],
+    [
+     0,
+     7,
+     5
+    ],
+    [
+     0,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003c",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 57,
+   "quiet": 35,
+   "quiet_ok": 34,
+   "overlap": 3,
+   "overlap_ok": 1,
+   "missed_speech": 15,
+   "confusion": [
+    [
+     34,
+     1,
+     0
+    ],
+    [
+     15,
+     22,
+     5
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003d",
+   "condition": "fixed",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 61,
+   "quiet": 1,
+   "quiet_ok": 0,
+   "overlap": 17,
+   "overlap_ok": 9,
+   "missed_speech": 9,
+   "confusion": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     9,
+     52,
+     1
+    ],
+    [
+     0,
+     6,
+     9
+    ],
+    [
+     0,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003d",
+   "condition": "overlap",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 44,
+   "quiet": 24,
+   "quiet_ok": 21,
+   "overlap": 29,
+   "overlap_ok": 11,
+   "missed_speech": 9,
+   "confusion": [
+    [
+     21,
+     3,
+     0
+    ],
+    [
+     8,
+     12,
+     7
+    ],
+    [
+     1,
+     11,
+     11
+    ],
+    [
+     0,
+     5,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003d",
+   "condition": "turns",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 49,
+   "quiet": 8,
+   "quiet_ok": 5,
+   "overlap": 21,
+   "overlap_ok": 10,
+   "missed_speech": 12,
+   "confusion": [
+    [
+     5,
+     2,
+     1
+    ],
+    [
+     12,
+     34,
+     5
+    ],
+    [
+     0,
+     11,
+     10
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "AMI-TS3003d",
+   "condition": "pauses",
+   "dev": false,
+   "additional": true,
+   "frames": 80,
+   "correct": 49,
+   "quiet": 35,
+   "quiet_ok": 34,
+   "overlap": 10,
+   "overlap_ok": 1,
+   "missed_speech": 17,
+   "confusion": [
+    [
+     34,
+     0,
+     1
+    ],
+    [
+     17,
+     14,
+     4
+    ],
+    [
+     0,
+     4,
+     1
+    ],
+    [
+     0,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bdb001",
+   "condition": "fixed",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 72,
+   "quiet": 10,
+   "quiet_ok": 6,
+   "overlap": 3,
+   "overlap_ok": 1,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     6,
+     3,
+     1
+    ],
+    [
+     1,
+     65,
+     1
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bdb001",
+   "condition": "overlap",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 59,
+   "quiet": 9,
+   "quiet_ok": 5,
+   "overlap": 28,
+   "overlap_ok": 14,
+   "missed_speech": 0,
+   "confusion": [
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     0,
+     40,
+     3
+    ],
+    [
+     0,
+     14,
+     14
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bdb001",
+   "condition": "turns",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 50,
+   "quiet": 10,
+   "quiet_ok": 3,
+   "overlap": 21,
+   "overlap_ok": 6,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     3,
+     5,
+     2
+    ],
+    [
+     1,
+     41,
+     7
+    ],
+    [
+     0,
+     15,
+     6
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bdb001",
+   "condition": "pauses",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 58,
+   "quiet": 37,
+   "quiet_ok": 22,
+   "overlap": 4,
+   "overlap_ok": 2,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     22,
+     11,
+     4
+    ],
+    [
+     1,
+     34,
+     4
+    ],
+    [
+     0,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bed003",
+   "condition": "fixed",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 56,
+   "quiet": 24,
+   "quiet_ok": 11,
+   "overlap": 12,
+   "overlap_ok": 10,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     11,
+     11,
+     2
+    ],
+    [
+     1,
+     35,
+     8
+    ],
+    [
+     0,
+     2,
+     10
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bed003",
+   "condition": "overlap",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 60,
+   "quiet": 26,
+   "quiet_ok": 18,
+   "overlap": 20,
+   "overlap_ok": 14,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     18,
+     8,
+     0
+    ],
+    [
+     1,
+     28,
+     5
+    ],
+    [
+     0,
+     6,
+     14
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bed003",
+   "condition": "turns",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 65,
+   "quiet": 23,
+   "quiet_ok": 19,
+   "overlap": 8,
+   "overlap_ok": 6,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     19,
+     4,
+     0
+    ],
+    [
+     2,
+     40,
+     7
+    ],
+    [
+     0,
+     1,
+     6
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bed003",
+   "condition": "pauses",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 59,
+   "quiet": 46,
+   "quiet_ok": 37,
+   "overlap": 5,
+   "overlap_ok": 4,
+   "missed_speech": 6,
+   "confusion": [
+    [
+     37,
+     9,
+     0
+    ],
+    [
+     6,
+     18,
+     5
+    ],
+    [
+     0,
+     1,
+     4
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bmr005",
+   "condition": "fixed",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 72,
+   "quiet": 25,
+   "quiet_ok": 18,
+   "overlap": 0,
+   "overlap_ok": 0,
+   "missed_speech": 0,
+   "confusion": [
+    [
+     18,
+     7,
+     0
+    ],
+    [
+     0,
+     54,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bmr005",
+   "condition": "overlap",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 52,
+   "quiet": 9,
+   "quiet_ok": 3,
+   "overlap": 26,
+   "overlap_ok": 11,
+   "missed_speech": 4,
+   "confusion": [
+    [
+     3,
+     5,
+     1
+    ],
+    [
+     4,
+     38,
+     3
+    ],
+    [
+     0,
+     12,
+     11
+    ],
+    [
+     0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bmr005",
+   "condition": "turns",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 62,
+   "quiet": 11,
+   "quiet_ok": 6,
+   "overlap": 17,
+   "overlap_ok": 9,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     6,
+     4,
+     1
+    ],
+    [
+     0,
+     47,
+     5
+    ],
+    [
+     1,
+     6,
+     9
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bmr005",
+   "condition": "pauses",
+   "dev": true,
+   "additional": false,
+   "frames": 80,
+   "correct": 66,
+   "quiet": 37,
+   "quiet_ok": 31,
+   "overlap": 2,
+   "overlap_ok": 0,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     31,
+     5,
+     1
+    ],
+    [
+     1,
+     35,
+     5
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bro004",
+   "condition": "fixed",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 51,
+   "quiet": 20,
+   "quiet_ok": 2,
+   "overlap": 8,
+   "overlap_ok": 5,
+   "missed_speech": 2,
+   "confusion": [
+    [
+     2,
+     16,
+     2
+    ],
+    [
+     2,
+     44,
+     6
+    ],
+    [
+     0,
+     3,
+     5
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bro004",
+   "condition": "overlap",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 54,
+   "quiet": 23,
+   "quiet_ok": 11,
+   "overlap": 15,
+   "overlap_ok": 7,
+   "missed_speech": 1,
+   "confusion": [
+    [
+     11,
+     10,
+     2
+    ],
+    [
+     1,
+     36,
+     5
+    ],
+    [
+     0,
+     7,
+     7
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bro004",
+   "condition": "turns",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 59,
+   "quiet": 32,
+   "quiet_ok": 22,
+   "overlap": 4,
+   "overlap_ok": 1,
+   "missed_speech": 5,
+   "confusion": [
+    [
+     22,
+     10,
+     0
+    ],
+    [
+     5,
+     36,
+     3
+    ],
+    [
+     0,
+     3,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "meeting": "ICSI-Bro004",
+   "condition": "pauses",
+   "dev": false,
+   "additional": false,
+   "frames": 80,
+   "correct": 61,
+   "quiet": 45,
+   "quiet_ok": 29,
+   "overlap": 5,
+   "overlap_ok": 4,
+   "missed_speech": 0,
+   "confusion": [
+    [
+     29,
+     16,
+     0
+    ],
+    [
+     0,
+     28,
+     2
+    ],
+    [
+     0,
+     1,
+     4
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "all_count": 4421,
+ "all_frames": 6400,
+ "extra_count": 2105,
+ "extra_frames": 3200
+}

@@ -1,0 +1,13 @@
+{
+  "firstMic": 1,
+  "lastMic": 0,
+  "mixerBytes": 88044,
+  "videoPCM": 128000,
+  "multichannel_pcm": true,
+  "index_idempotent": true,
+  "packaged_pipeline": true,
+  "demo_events": 48,
+  "joint_proposals": 7,
+  "demo_tracks": 3,
+  "room_failure_preserves_decisions": true
+}

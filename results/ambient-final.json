@@ -1,0 +1,56 @@
+{
+  "silence": {
+    "identical": true,
+    "blocks": 10,
+    "active": 0,
+    "median_background": 0.9995,
+    "speech": 0.3807,
+    "adjusted": 0.2105
+  },
+  "static": {
+    "identical": true,
+    "blocks": 10,
+    "active": 10,
+    "median_background": 0.9793,
+    "speech": 0.6822,
+    "adjusted": 0.3902
+  },
+  "fan": {
+    "identical": true,
+    "blocks": 10,
+    "active": 10,
+    "median_background": 0.9706,
+    "speech": 0.7495,
+    "adjusted": 0.4352
+  },
+  "voice": {
+    "identical": true,
+    "blocks": 10,
+    "active": 10,
+    "median_background": 0.0027,
+    "speech": 0.9193,
+    "adjusted": 0.9141
+  },
+  "soft": {
+    "identical": true,
+    "blocks": 10,
+    "active": 7,
+    "median_background": 0.0027,
+    "speech": 0.9521,
+    "adjusted": 0.9467
+  },
+  "far": {
+    "identical": true,
+    "blocks": 10,
+    "active": 10,
+    "median_background": 0.0129,
+    "speech": 0.9205,
+    "adjusted": 0.842
+  },
+  "timing_us": {
+    "p50": 21.1,
+    "p95": 25.4
+  },
+  "injected_failure": "no change",
+  "unchanged_pcm": true
+}

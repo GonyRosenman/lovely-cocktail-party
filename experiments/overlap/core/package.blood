@@ -1,0 +1,4 @@
+Package {
+  name: "voice"
+  ffi: Ffi { symbols: ["voice_*"] }
+}

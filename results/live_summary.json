@@ -1,0 +1,137 @@
+{
+  "single": {
+    "n": 64,
+    "two": 1,
+    "raw_overlap": 3,
+    "correct_together": 64,
+    "final_exact": 64,
+    "at_least_one_known": 64,
+    "wrong_identity": 0,
+    "first_ms": [
+      1023.2,
+      1534.9
+    ],
+    "compute_ms": [
+      36.9,
+      65.7
+    ],
+    "over_budget": 0
+  },
+  "novel": {
+    "n": 48,
+    "two": 1,
+    "raw_overlap": 4,
+    "correct_together": null,
+    "final_exact": 48,
+    "at_least_one_known": 0,
+    "wrong_identity": 0,
+    "first_ms": [],
+    "compute_ms": [
+      34.9,
+      68.7
+    ],
+    "over_budget": 0
+  },
+  "pair": {
+    "n": 48,
+    "two": 48,
+    "raw_overlap": 48,
+    "correct_together": 39,
+    "final_exact": 37,
+    "at_least_one_known": 48,
+    "wrong_identity": 0,
+    "first_ms": [
+      1872.3,
+      2664.4
+    ],
+    "compute_ms": [
+      112.4,
+      169.0
+    ],
+    "over_budget": 0
+  },
+  "mixed": {
+    "n": 24,
+    "two": 23,
+    "raw_overlap": 24,
+    "correct_together": 22,
+    "final_exact": 22,
+    "at_least_one_known": 22,
+    "wrong_identity": 0,
+    "first_ms": [
+      1203.8,
+      2133.5
+    ],
+    "compute_ms": [
+      110.9,
+      173.3
+    ],
+    "over_budget": 1
+  },
+  "neither": {
+    "n": 12,
+    "two": 12,
+    "raw_overlap": 12,
+    "correct_together": null,
+    "final_exact": 12,
+    "at_least_one_known": 0,
+    "wrong_identity": 0,
+    "first_ms": [],
+    "compute_ms": [
+      116.4,
+      190.1
+    ],
+    "over_budget": 0
+  },
+  "pair2": {
+    "n": 32,
+    "two": 31,
+    "raw_overlap": 32,
+    "correct_together": 23,
+    "final_exact": 23,
+    "at_least_one_known": 32,
+    "wrong_identity": 0,
+    "first_ms": [
+      1609.6,
+      2658.9
+    ],
+    "compute_ms": [
+      114.0,
+      172.2
+    ],
+    "over_budget": 1
+  },
+  "mixed2": {
+    "n": 24,
+    "two": 24,
+    "raw_overlap": 24,
+    "correct_together": 22,
+    "final_exact": 21,
+    "at_least_one_known": 22,
+    "wrong_identity": 0,
+    "first_ms": [
+      1349.3,
+      1888.4
+    ],
+    "compute_ms": [
+      122.3,
+      182.1
+    ],
+    "over_budget": 0
+  },
+  "neither2": {
+    "n": 12,
+    "two": 12,
+    "raw_overlap": 12,
+    "correct_together": null,
+    "final_exact": 12,
+    "at_least_one_known": 0,
+    "wrong_identity": 0,
+    "first_ms": [],
+    "compute_ms": [
+      112.5,
+      160.7
+    ],
+    "over_budget": 0
+  }
+}

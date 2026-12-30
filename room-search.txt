@@ -1,0 +1,18 @@
+Room estimator candidate, development only for selection
+=======================================================
+5 leave-one-meeting-out folds on the development meetings in fit_rooms.py.
+6 feature sets x 3 L2 penalties x 3 silence weights x 4 overlap weights.
+Validation objective = correct + 0.3 * correct_silence + 0.3 * correct_pairs - 0.3 * missed_speech.
+Stats columns = [exact count, correct silence, correct pairs, missed speech, speech in silence].
+Lines 1-3 are the original estimator. Lines 4-6 are the winning development candidate.
+Each triple gives the validation objective, feature set, penalty, class weights and validation stats,
+then stats for the original 5 test meetings, and finally the 10 extra AMI meetings.
+The original estimator uses relative acoustics. The candidate adds second-order interactions.
+Both evaluated without the profile-based count floor. The app retains the original estimator.
+
+(1230.6, [0], 2.5, 1.15, 1.8, (1128, 256, 166, 80, 114))
+[1175, 327, 124, 104, 116]
+[2105, 568, 335, 279, 78]
+(1250.3, [0, 3], 2.5, 1.0, 1.0, (1154, 260, 135, 74, 110))
+[1191, 333, 94, 99, 110]
+[2144, 564, 280, 270, 82]

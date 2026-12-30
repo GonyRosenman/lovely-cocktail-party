@@ -190,7 +190,7 @@ function controls(){
  $('hold').onclick=()=>{frozen=frozen?null:events.at(-1);renderStats()}
  $('download').onclick=()=>{
   const out=new Blob([JSON.stringify({source:mode,events},null,2)],{type:'application/json'})
-  const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download='VoiceLab-'+Date.now()+'.json';a.click()
+  const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download='Lovely Cocktail Party-'+Date.now()+'.json';a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),5000)
  }
  $('close').onclick=$('cancel').onclick=()=>dialog.close()

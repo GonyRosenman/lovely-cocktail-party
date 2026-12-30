@@ -1,0 +1,78 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovely Cocktail Party • זיהוי דוברים</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1419;color:#f5f7f7;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1080px;margin:auto;padding:25px 32px 42px}
+header,.row,nav,.track,.pair{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid #324147;padding-bottom:17px}header strong{font-size:22px;letter-spacing:-.9px}header i{display:inline-block;font-style:normal;color:#70ebcc;letter-spacing:1px;margin-right:8px}
+.dim,small{color:#9fb2bb;font-size:14px}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-1.4px;line-height:1.17;margin:29px 0 5px}h2{font-size:21px;letter-spacing:-.4px;margin:0}p{margin:4px 0;color:#aec2ca}
+.panel{background:#121e25;border:1px solid #2b404a;border-radius:18px;margin:22px 0;padding:21px 24px}
+button{color:inherit;font:inherit;cursor:pointer;border:1px solid #3e5662;border-radius:10px;padding:8px 15px;background:transparent;transition:background .15s}
+button:hover,button[aria-pressed=true]{background:#253d47;border-color:#8faab6}button:focus-visible,input:focus-visible{outline:2px solid #f1d28c;outline-offset:3px}
+#play{background:#77efd1;color:#0b2b25;font-weight:700;border:0;min-width:122px}#play:hover{background:#a2ffe8}
+#clock,bdi,.num,code{font:500 14px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+#clock{font-size:18px;color:#dbe8ef}.chart{position:relative;margin:18px 0 8px;height:94px;direction:ltr}svg{width:100%;height:100%;display:block;overflow:visible}
+input{opacity:0;cursor:pointer;width:100%;height:100%;position:absolute;inset:0;margin:0}.chart:focus-within{outline:1px solid #d8ece7}
+nav{direction:ltr;gap:7px}nav button{width:25%;font-size:14px;padding:6px 0;white-space:nowrap;direction:rtl}
+#lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:13px 0 10px}
+article{background:#182932;border:1px solid #2d454f;border-radius:14px;padding:18px 20px;min-height:142px}
+article h2{font-size:23px;color:var(--c)}article .big{font:bold 26px ui-monospace,monospace;color:var(--c)}
+.meter{height:7px;position:relative;border-radius:6px;background:#324953;margin:15px 0 10px;direction:ltr}
+.meter b{height:100%;background:var(--c);border-radius:6px;display:block}.meter i{width:2px;position:absolute;background:#fff;top:-4px;bottom:-4px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 12px;padding-top:14px;border-top:1px solid #344953;gap:8px}
+.metrics span{color:#a5bec9;font-size:14px}.metrics bdi{display:block;color:#eff5fb;font-size:17px;margin-top:4px}
+#mode{color:#7ae5cb}#status{margin-top:23px}.pair{align-items:baseline;flex-wrap:wrap}
+.sources{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:15px}.sources label{background:#17262e;padding:12px 15px 9px;border-radius:12px}.sources audio{width:100%;display:block;height:36px;margin-top:8px}
+details{margin-top:18px}summary{cursor:pointer;color:#9fbac6}pre{direction:ltr;text-align:left;overflow:auto;font-size:13px;max-height:320px}
+footer{margin-top:22px;color:#8da9b4;font-size:13px;border-top:1px solid #2d4048;padding-top:16px}a{color:#97e5d4}
+@media(max-width:690px){main{padding:17px 14px}header strong{font-size:19px}.panel{padding:15px 12px}.metrics{grid-template-columns:repeat(2,1fr)}#lanes,.sources{grid-template-columns:1fr}nav button{font-size:12px}.chart{height:70px}article{padding:15px;min-height:0}.dim{font-size:13px}#clock{font-size:15px}.pair{gap:4px}}
+</style>
+<main><header><strong dir="ltr">Lovely Cocktail Party <i>╻╽┃╿╹</i></strong><span class="dim">הרצה מוקלטת · עיבוד מקומי</span></header>
+<h1>מי מדבר עכשיו?</h1>
+<p>שני קולות רשומים במאגר. אורח מצטרף באמצע, ובסוף שני הדוברים מדברים יחד.</p>
+<section class="panel">
+<audio id="session" preload="auto" src="__session__"></audio>
+<div class="row"><button id="play">▶&nbsp; ניגון</button><span id="clock" dir="ltr">00.00 / 12.00 s</span></div>
+<div class="chart"><svg viewBox="0 0 960 100" preserveAspectRatio="none" id="wave" aria-hidden="true"></svg><input id="seek" dir="ltr" type="range" min="0" max="12" step=".01" value="0" aria-label="מיקום בשניות"></div>
+<nav aria-label="מעבר לקטע"><button>דובר A</button><button>אורח</button><button>דובר B</button><button>חפיפה</button></nav>
+<div id="status" class="pair"><h2 id="mode"></h2><small id="stamp"></small></div>
+<div id="lanes"></div><small>האחוז מציין דמיון קוסינוס למועמד הקרוב. הקו הלבן מסמן את סף הדמיון. לאישור נדרשים גם פער מספיק והסכמה בין המודלים.</small>
+<div class="metrics" id="cost"></div>
+<details><summary>נתוני ההחלטה המלאים · JSON</summary><pre id="raw"></pre></details>
+</section>
+<h2>איך נשמעת ההפרדה?</h2><p class="dim">אותן 2.5 שניות בסוף הדוגמה, לפני ואחרי הפרדה באמצעות Conv‑TasNet. עוצמת הערוצים המופרדים הותאמה להאזנה.</p>
+<div class="sources"><label>שני הקולות יחד<audio controls preload="metadata" src="__mix__"></audio></label><label>קול A לאחר הפרדה<audio controls preload="metadata" src="__isolated-A__"></audio></label><label>קול B לאחר הפרדה<audio controls preload="metadata" src="__isolated-B__"></audio></label></div>
+<footer>ההדגמה מציגה החלטות שנמדדו על Apple M3 Max במרווחים של רבע שנייה. בחירת קטע קופצת לתחילתו. קטעי הדיבור נחתכו ושולבו מתוך <a href="https://www.openslr.org/12/">LibriSpeech</a> מאת Vassil Panayotov ושות׳, ברישיון <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. אין גישה למיקרופון בדף הזה.</footer>
+</main>
+<script>
+const events=__TRACE__,peaks=__PEAKS__, el=id=>document.getElementById(id), audio=el('session'), play=el('play'),seek=el('seek'),buttons=[...document.querySelectorAll('nav button')];
+const colors=['#70ebcc','#f4c47b','#93baff','#ceabff'];
+el('wave').innerHTML=peaks.map((v,i)=>{let h=Math.max(1.3,v*.94);return '<rect x="'+i*2+'" y="'+(50-h/2)+'" width="1.45" height="'+h+'" fill="'+colors[Math.floor(i/120)]+'"/>'}).join('')+'<rect id="future" fill="#0f1d26" opacity=".46" width="960" height="100"/><path id="cursor" stroke="#fff" stroke-width="2" d="M0,0 V100"/>';
+let previous=-99;
+const titles={quiet:'שקט',turn:'חילופי דוברים',pending:'איסוף דיבור',single:'קול אחד',overlap:'שני קולות בחפיפה'};
+function draw(t){
+ seek.value=t;el('clock').textContent=t.toFixed(2).padStart(5,'0')+' / 12.00 s';
+ el('cursor').setAttribute('transform','translate('+t*80+' 0)');el('future').setAttribute('x',t*80);el('future').setAttribute('width',960-t*80);
+ const idx=Math.floor(t*4)-1;if(idx===previous)return;previous=idx;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===Math.min(3,Math.floor(t/3))));
+ const e=events[idx]||{route:'pending',lanes:[],window_ms:0,cpu_wall_ms:{}};el('mode').textContent=titles[e.route];
+ el('stamp').textContent='חלון שמע של '+(e.window_ms/1000).toFixed(2)+' שניות';
+ el('raw').textContent=JSON.stringify(e,null,2);
+ el('lanes').innerHTML=e.lanes.map(l=>{
+ const top=l.nearest[0], col=l.identity==='A'?colors[0]:l.identity==='B'?colors[2]:colors[1];
+ return '<article style="--c:'+col+'"><div class="row"><h2>'+(l.identity?'זוהה דובר '+l.identity:'לא מזוהה')+'</h2><bdi class="big">'+top.similarity_pct.toFixed(1)+'%</bdi></div>'+
+ '<div class="meter"><b style="width:'+Math.max(0,top.similarity_pct)+'%"></b><i style="left:'+100*l.threshold+'%"></i></div>'+
+ '<div class="pair"><small>הקרוב ביותר · '+top.id+'</small><small>סף '+(100*l.threshold).toFixed(1)+'%</small></div>'+
+ '<div dir="ltr" class="dim">CAM++ '+l.cam.toFixed(2)+' &nbsp;·&nbsp; ReDimNet2 '+l.red.toFixed(2)+'</div></article>'}).join('')||
+ '<p style="grid-column:1/-1">אין החלטת זיהוי בחלון הזה.</p>';
+ el('cost').innerHTML=[['חלוקה לדוברים','segment'],['הפרדת שמע','separate'],['חילוץ חתימה','embed'],['סה״כ עיבוד','total']].map(([a,k])=>'<span>'+a+'<bdi dir="ltr">'+(e.cpu_wall_ms[k]===undefined?'–':e.cpu_wall_ms[k].toFixed(1)+' ms')+'</bdi></span>').join('');
+}
+function jump(t){audio.currentTime=t;draw(t)}
+buttons.forEach((b,i)=>b.onclick=()=>{jump(3*i);audio.play()});
+play.onclick=()=>{if(audio.paused){if(audio.ended)jump(0);audio.play()}else audio.pause()};
+seek.oninput=()=>jump(+seek.value);
+function animate(){draw(audio.currentTime);if(!audio.paused)requestAnimationFrame(animate)}
+audio.onplay=()=>{play.textContent='Ⅱ  השהיה';animate()};audio.onpause=()=>{play.textContent='▶  ניגון';draw(audio.currentTime)};
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause()})));
+draw(0);
+</script></html>
