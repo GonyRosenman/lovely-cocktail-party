@@ -1,0 +1,121 @@
+namespace voicelab
+
+// Sparse entry points into runs of model decisions. Preserve simultaneous
+// signals in the mask even when a single jump represents several of them.
+@export("vl_cue")
+pub fn cue(count: i32, warning: i32, changed: i32, prior: i32) -> i32 {
+    let overlapping = count >= 2
+    let p = prior % 4
+    let kind = on(overlapping) + 2 * on(warning==1)
+    let mask = on(overlapping && p%2==0) + 2 * on(warning==1 && p<2) + 4 * on(changed==1)
+    kind + 4*mask
+}
+test "flag an onset just once, retain simultaneous events, reset after quiet" {
+    assert cue(2,0,0,0)==5
+    assert cue(2,0,0,1)==1
+    assert cue(2,1,0,1)==11
+    assert cue(2,1,1,0)==31
+    assert cue(0,0,0,3)==0
+    assert cue(1,0,1,0)==16
+}
+fn moment(x: i32,y: i32,w: i32,j: i32) needs { Mac } {
+    let p = "strip.$j"
+    let flag = num("$p.mask")
+    let focus = num("$p.selected")==1
+    let paint = if flag>=8 { MINT } else if flag%4>=2 { color(3) } else if flag%2==1 { color(2) } else { LIME }
+    let kind = if flag>=8 { "סימון שלי" } else if flag%4==3 { "ספק בחפיפה" } else if flag%4>=2 { "שיוך בספק" } else if flag%2==1 { "חפיפה" } else { "שינוי שיוך" }
+    let time = fmt("$p.ms",9)
+    let icon = if flag>=8 { "bookmark.fill" } else if flag%4>=2 { "questionmark.circle" } else if flag%2==1 { "person.2.fill" } else { "arrow.left.arrow.right" }
+    Mac.button(41+j,x,y,w,38,if focus { 3 } else { 1 },"$kind   ·   $time",icon)
+    Mac.box(x+12,y+41,w-24,if focus { 4 } else { 2 },2,paint,0)
+}
+fn replay_score(path: str) -> str needs { Mac } {
+    let field = similarity_field(path)
+    let id = get("$path.identity")
+    let n = num("$path.track_number")
+    let pct = fmt(field,2)
+    if num("$path.display")==0 || get(field)=="" { "—" }
+    else if id!="" { "$id · $pct" }
+    else if get("$path.session_similarity_pct")!="" && n>0 { "דגימה זמנית $n · $pct" }
+    else { "הקרוב ביותר · $pct" }
+}
+fn replay_view(x: i32,w: i32) needs { Mac } {
+    let pos = fmt("position",7)
+    let duration = fmt("duration",7)
+    let title = get("title")
+    Mac.text(x+435,14,w-435,36,18,INK,6,"הקלטה · $title")
+    pill(35,x,16,125,"חזרה לזיהוי","arrow.turn.up.right")
+    pill(32,x+133,16,135,"בחירת הקלטה","folder")
+    Mac.button(47,x+276,16,146,32,if num("loop")==1 { 3 } else { 1 },if num("loop")==1 { "ביטול לולאה" } else { "האזנה בלולאה" },"repeat")
+    slab(x,66,w,322)
+    let name = get("d.names")
+    let mode = if num("d.active")>=2 { "חפיפה משוערת" } else if num("d.active")==1 { "קול אחד" } else if get("d.seq")=="" { "אין החלטה" } else { "שקט" }
+    Mac.text(x+22,79,200,30,14,MINT,0,mode)
+    Mac.text(x+w-208,79,186,30,14,MUTED,2,"שיוך בזמן ההקלטה")
+    Mac.text(x+205,77,w-410,37,if w<920 { 23 } else { 27 },INK,5,if name=="" { "ללא שיוך" } else { name.clone() })
+    let a = replay_score("d.lanes.0")
+    let b = replay_score("d.lanes.1")
+    mid(x+16,117,w/2-24,22,14,MUTED,"ערוץ 1    $a")
+    mid(x+w/2+8,117,w/2-24,22,14,MUTED,"ערוץ 2    $b")
+    Mac.rail(x+24,148,w-48,74)
+    Mac.text(x+24,232,215,34,14,INK,7,"$pos  /  $duration")
+    pill(37,x+w/2-163,232,92,"3− שנ׳","gobackward")
+    Mac.button(36,x+w/2-63,229,126,38,2,if num("playing")==1 { "השהיה" } else { "נגינה" },if num("playing")==1 { "pause.fill" } else { "play.fill" })
+    pill(38,x+w/2+71,232,92,"3+ שנ׳","goforward")
+    pill(46,x+w-160,232,136,if num("marked")==1 { "סומן לבדיקה" } else { "סימון לבדיקה" },"bookmark")
+    rule(x+20,278,w-40)
+    let n = num("moments")
+    let cursor = num("cursor")
+    let status = get("reviewNote")
+    let heading = if status!="" { status.clone() } else if n==0 { "לא נמצאו סימונים · אפשר לגרור את הסמן על ציר הזמן" } else { "רגעים לבדיקה    $cursor מתוך $n" }
+    Mac.text(x+210,284,w-234,28,14,INK,6,heading)
+    if n>0 {
+        Mac.text(x+24,284,200,28,12,MUTED,7,"←  /  →     SPACE     L")
+        if num("hasPrev")==1 { pill(44,x+20,321,35,"","chevron.left") }
+        if num("hasNext")==1 { pill(45,x+w-55,321,35,"","chevron.right") }
+        let width = (w-144)/3
+        let count = num("strip.count")
+        let i: i32 = 0
+        while i<count {
+            moment(x+64+(3-count)*(width+8)/2+i*(width+8),317,width,i)
+            i+=1
+        }
+    }
+    cloud(x,404,w)
+    let h = (w-16)/2
+    if num("d.lanes.count")>0 { channel(x+h+16,680,h,0) }
+    if num("d.lanes.count")>1 { channel(x,680,h,1) }
+    Mac.end(1016)
+}
+
+// Replay uses the stored mono PCM even when the analyzer skipped a decision.
+@export("vl_envelope")
+pub fn envelope(pcm: [i16], mut result: [f32]) -> i32 {
+    if result.len()==0 || pcm.len()<result.len() { return 0 }
+    for k in 0..result.len() {
+        let lo = k*pcm.len()/result.len()
+        let hi = (k+1)*pcm.len()/result.len()
+        let v: f32 = 0.0
+        for i in lo..hi {
+            let x = pcm[i].to_f32()/32768.0
+            v += x*x
+        }
+        let a = ((v/(hi-lo).to_f32()).sqrt()*5.0).sqrt()
+        result[k] = if a>1.0 { 1.0 } else { a }
+    }
+    1
+}
+@export("vl_context_edge")
+pub fn context_edge(at: i32, duration: i32, end: i32) -> i32 {
+    let point = if end==1 { at+1250 } else { at-2250 }
+    if point<0 { 0 } else if point>duration { duration } else { point }
+}
+test "physical signal and review span at both file boundaries" {
+    let samples=[0i16,0i16,16384i16,-16384i16]
+    let bars=[0.0f32;2]
+    assert envelope(samples,mut bars)==1
+    assert bars[0]==0.0 && bars[1]==1.0
+    assert context_edge(500,4000,0)==0
+    assert context_edge(3900,4000,1)==4000
+    assert context_edge(2500,8000,0)==250
+}

@@ -1,0 +1,49 @@
+namespace voice
+
+// A second, opt-in decision for repeated independent-model agreement.
+// Match by profile index across adjacent windows, never by source order.
+// A new window replaces both old lane observations. No streak survives a gap.
+// state stores [winner+1, run, filtered score, filtered gap] per source.
+priv fn evidence(one: [f32], old: [f32], mut next: [f32]) -> i32 {
+    for i in 0..4 { next[i] = 0.0 }
+    if one[11] < 0.5 || one[1] < 0.395 || one[7] < 0.135 || one[8] < 0.30 || one[9] < 0.30 { return 0 }
+    let key: f32 = one[0] + 1.0
+    next[0] = key
+    next[1] = 1.0
+    next[2] = one[1]
+    next[3] = one[7]
+    for lane in 0..2 {
+        let j = lane * 4
+        if old[j] == key && old[j+1] >= next[1] {
+            next[1] = old[j+1] + 1.0
+            next[2] = one[1] * 0.5 + old[j+2] * 0.5
+            next[3] = one[7] * 0.5 + old[j+3] * 0.5
+        }
+    }
+    if next[1] >= 3.0 && next[2] >= 0.44 && next[3] >= 0.18 && one[1] >= 0.435 { return 1 }
+    0
+}
+
+@export("voice_streak")
+pub fn streak(traces: [f32], old: [f32], mut next: [f32], rows: u64) -> i32 {
+    if old.len() != 8 || next.len() != 8 || traces.len() % 12 != 0 || traces.len() > 24 { return -1 }
+    for i in 0..8 { next[i] = 0.0 }
+    if rows < 8 || rows > 100 { return 0 }
+    let flags: i32 = 0
+    if traces.len() >= 12 { flags += evidence(traces[0..12], old, mut next[0..4]) }
+    if traces.len() == 24 { flags += 2 * evidence(traces[12..24], old, mut next[4..8]) }
+    flags
+}
+
+test "follow identity through a permutation, forget on a gap" {
+    let a = [0.0f32; 8]
+    let b = [0.0f32; 8]
+    let one = [4.0f32, 0.45, 2.0, 0.22, 1.0, 0.1, 0.5, 0.23, 0.45, 0.45, 0.1, 1.0]
+    assert streak(one, a, mut b, 16) == 0
+    assert streak(one, b, mut a, 16) == 0
+    let pair = [0.0f32; 24]
+    for i in 0..12 { pair[i+12] = one[i] }
+    assert streak(pair, a, mut b, 16) == 2
+    assert streak([], b, mut a, 16) == 0
+    assert streak(one, a, mut b, 16) == 0
+}

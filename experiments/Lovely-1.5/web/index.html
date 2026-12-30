@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceLab · זיהוי חי</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/live.css">
+<script defer src="/live.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><img width="35" height="35" alt="" src="/mark.svg"><strong dir="ltr">VoiceLab</strong></div>
+ <nav aria-label="מצב תצוגה"><button id="simple" aria-pressed="true"><i data-icon="wave"></i>זיהוי חי</button><button id="inspect" aria-pressed="false"><i data-icon="scope"></i>אבחון מלא</button></nav>
+ <div class="tools"><span class="status" id="status">מתחבר</span><button class="icon" id="settings" aria-label="הגדרות שמע" title="הגדרות שמע"><i data-icon="tune"></i></button></div>
+</div></header>
+<main class="wrap">
+ <div id="notice" hidden role="alert"></div>
+ <section id="deck">
+   <div class="line deckHead"><div class="state" id="signal"><i data-icon="off"></i><span id="source">המיקרופון כבוי</span></div>
+   <div class="clock"><span id="elapsed" dir="ltr">00:00</span><span class="divider"></span><span class="statIcon"><i data-icon="group"></i><span id="count">0 פעילים</span></span></div></div>
+   <div class="stage">
+    <div id="welcome"><h1 id="greeting">מי מדבר עכשיו?</h1><p id="hint">הפעילו את המיקרופון כדי לזהות קולות, גם כששניים מדברים יחד.</p></div>
+    <div id="now" hidden></div>
+   </div>
+   <div class="wave"><canvas id="scope" aria-label="עוצמת הקול החי"></canvas></div>
+   <div class="controls">
+    <button id="listen" class="primary" disabled><i data-icon="mic"></i>הפעלת מיקרופון</button>
+    <button id="example" class="outline" disabled><i data-icon="play"></i>ניסוי עם דוגמה</button>
+    <button id="stop" class="danger" hidden><i data-icon="stop"></i>עצירה</button>
+    <button id="clear" class="outline" hidden><i data-icon="restart"></i>שיחה חדשה</button>
+   </div>
+   <div class="caption" id="caption"><i data-icon="shield"></i>העיבוד במחשב הזה בלבד. שמירת קול דורשת אישור שלך.</div>
+ </section>
+ <div id="demoNote" hidden>מצב הדגמה · שני קולות רשומים ואורח. כל שינוי נשמר רק עד היציאה ממצב ההדגמה. <button class="text" id="leave">חזרה למאגר שלי</button></div>
+ <div class="grid" id="people">
+  <section class="panel">
+    <div class="line"><h2><i data-icon="group"></i>קולות בשיחה <span class="badge" id="trackN">0</span></h2><small>הערכה אוטומטית</small></div>
+    <div id="tracks" class="rows"></div>
+  </section>
+  <section class="panel">
+    <div class="line"><h2><i data-icon="library"></i>קולות שמורים <span class="badge" id="profileN">0</span></h2><button class="text" id="manage"><i data-icon="search"></i>חיפוש</button></div>
+    <input type="search" id="filter" placeholder="חיפוש לפי שם" aria-label="חיפוש קול" hidden>
+    <div id="profiles" class="rows"></div>
+  </section>
+ </div>
+ <section id="observability" hidden>
+  <div class="line sectionHeader"><h2>אבחון בזמן אמת</h2><div class="actions"><button id="hold" class="sub">הקפאת נתונים</button><button id="download" class="sub"><i data-icon="download"></i>ייצוא JSON</button></div></div>
+  <div class="grid metrics" id="metrics"></div>
+  <div class="grid">
+   <section class="panel"><div class="line"><h2>זמני עיבוד</h2><small>מילישניות</small></div><div id="times"></div>
+    <canvas id="chart" height="90" aria-label="זמן עיבוד לעומת תקציב של 250 מילישניות"></canvas>
+    <div class="tiny" id="percentiles"></div>
+   </section>
+   <section class="panel"><div class="line"><h2>פענוח פעילות</h2><small dir="ltr">pyannote · Conv-TasNet</small></div><div id="activity"></div></section>
+  </div>
+  <section class="panel"><div class="line"><h2>החלטות ומועמדים</h2><small>דמיון קוסינוס</small></div><div id="details"></div></section>
+  <section class="panel"><div class="line"><h2>יומן החלטות</h2><small id="logN"></small></div>
+   <div class="tablewrap"><table><thead><tr><th>זמן</th><th>מסלול</th><th>פעילים</th><th>זיהוי</th><th>החלטה</th><th>עיבוד</th></tr></thead><tbody id="events"></tbody></table></div>
+   <details><summary>פלט מלא של האירוע הנבחר</summary><pre id="raw" dir="ltr"></pre></details>
+  </section>
+ </section>
+ <footer><span>עד שני קולות בו־זמנית · אחוז ההתאמה מודד דמיון בין חתימות קוליות.</span><span dir="ltr">VoiceLab / Local</span></footer>
+</main>
+<dialog id="dialog"><form id="form"><div class="line"><h2 id="dialogTitle"></h2><button type="button" class="icon" id="close" aria-label="סגירה"><i data-icon="close"></i></button></div>
+ <p id="explain"></p><div id="fields"></div><p id="formError" role="alert"></p>
+ <div class="line"><button id="confirm" class="primary">שמירה</button><button type="button" class="text" id="cancel">ביטול</button></div>
+</form></dialog>
+<div id="toast" hidden role="status"></div>
+</body></html>

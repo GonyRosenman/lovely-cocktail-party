@@ -1,0 +1,127 @@
+namespace voice
+
+// pyannote powerset [none, A, B, C, AB, AC, BC] at ~59.26 Hz.
+// Examine only already observed PCM. Local slot numbers are not identities.
+// Returns 1 solo, 2 overlap, 3 quiet, 4 pending, 5 speaker transition.
+@export("voice_route")
+pub fn route(p: [f32], pcm: [f32], mut stats: [f32]) -> i32 {
+    let n = p.len() / 7
+    if n == 0 || p.len() != n * 7 || stats.len() != 7 || pcm.len() < 3200 { return 0 }
+    let ms = pcm.len() / 16
+    let talk: f32 = 0.0
+    let both: f32 = 0.0
+    let tail: f32 = 0.0
+    let end_talk: f32 = 0.0
+    let count = if n < 15 { n } else { 15u64 }
+    let local = [0.0f32; 3]
+    for i in 0..n {
+        let k = i * 7
+        let active: f32 = 1.0 - p[k]
+        let mixed = p[k + 4] + p[k + 5] + p[k + 6]
+        if !active.is_finite() || !mixed.is_finite() { return 0 }
+        talk += active
+        both += mixed
+        if i + count >= n {
+            end_talk += active
+            tail += mixed
+            for j in 0..3 { local[j] += p[k + j + 1] }
+        }
+    }
+    let recent: u64 = 0
+    if local[1] > local[0] { recent = 1 }
+    if local[2] > local[recent] { recent = 2 }
+    let cut: u64 = 0
+    let other: u64 = 0
+    for i in 0..n {
+        let k = i * 7
+        let rest = p[k+1] + p[k+2] + p[k+3] - p[k+recent+1]
+        if rest > 0.60 {
+            other += 1
+            if other >= 5 { cut = i + 1 }
+        } else { other = 0 }
+    }
+    let recent_energy: f32 = 0.0
+    for i in (pcm.len() - 3200)..pcm.len() { recent_energy += pcm[i] * pcm[i] }
+    let rms: f32 = (recent_energy / 3200.0).sqrt()
+    stats[0] = talk / n.to_f32()
+    stats[1] = both / n.to_f32()
+    stats[2] = end_talk / count.to_f32()
+    stats[3] = tail / count.to_f32()
+    stats[4] = rms
+    stats[5] = if cut > 0 { (cut * 270 + 495).to_f32() } else { 0.0 }
+    stats[6] = local[recent] / count.to_f32()
+    if !rms.is_finite() { return 0 }
+    if rms < 0.0004 || stats[2] < 0.22 || stats[0] < 0.19 { return 3 }
+    if ms < 500 { return 4 }
+    if ms < 900 {
+        if stats[1] > 0.18 || stats[3] > 0.28 { return 4 }
+    } else if stats[1] > 0.066 || stats[3] > 0.21 {
+        if ms < 1000 { return 4 }
+        return 2
+    }
+    if cut > 0 { return 5 }
+    1
+}
+
+@export("voice_enrollable")
+pub fn enrollable(stats: [f32], samples: u64) -> i32 {
+    if stats.len() != 7 || samples < 32000 { return 0 }
+    if stats[0] < 0.58 || stats[1] >= 0.052 || stats[5] > 0.0 { return 0 }
+    1
+}
+
+// A persistent scheduler uses a 250 ms hop with a 2.5 s upper bound.
+// Clear context on a gap, retain the newest evidence on a detected handoff.
+@export("voice_keep")
+pub fn keep(samples: u64, status: i32, cut: u64) -> u64 {
+    if status == 3 || cut >= samples { return 0 }
+    let n = if status == 5 { samples - cut } else { samples }
+    if n > 36000 { 36000 } else { n }
+}
+
+// Collapse leaked copies of the same speaker in separated tracks.
+@export("voice_resolve")
+pub fn resolve(a: i32, b: i32, one: [f32], two: [f32]) -> i32 {
+    if one.len() != 12 || two.len() != 12 { return 0 }
+    if a != 1 || b != 1 || one[0] != two[0] { return 1 }
+    if one[1] >= two[1] { 2 } else { 3 }
+}
+
+test "no identity on quiet, two lanes on overlap" {
+    let stats = [0.0f32; 7]
+    let x = [0.0f32; 16000]
+    let p = [0.0f32, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    assert route(p, x, mut stats) == 3
+    x[15999] = 0.4
+    assert route(p, x, mut stats) == 2
+    assert enrollable(stats, 32000) == 0
+    assert keep(24000, 3, 0) == 0
+    assert keep(24000, 5, 13000) == 11000
+}
+
+// When the host is behind, combine up to four microphone hops, then drop
+// only the oldest context. This keeps context on a slow CPU without ever
+// treating time-separated chunks as contiguous after an actual input gap.
+@export("voice_history")
+pub fn history(previous: u64, incoming: u64, gap: i32) -> u64 {
+    if gap != 0 || incoming >= 40000 { return 0 }
+    if previous > 40000 - incoming { 40000 - incoming } else { previous }
+}
+
+test "bounded catch-up keeps recent PCM" {
+    assert history(36000, 8000, 0) == 32000
+    assert history(36000, 4000, 1) == 0
+    assert history(12000, 4000, 0) == 12000
+}
+
+// Avoid attributing the previous turn across a low-energy pause. Suppress
+// the name without losing ranked evidence or forcing a new enrollment.
+@export("voice_fading")
+pub fn fading(stats: [f32], status: i32) -> i32 {
+    if status == 1 && stats.len() == 7 && stats[2] < 0.45 && stats[4] < 0.006 { return 1 }
+    0
+}
+test "drop an old name on a quiet tail" {
+    assert fading([0.82f32,0.01,0.29,0.01,0.0037,0.0,0.25],1) == 1
+    assert fading([0.82f32,0.01,0.91,0.01,0.0037,0.0,0.25],1) == 0
+}

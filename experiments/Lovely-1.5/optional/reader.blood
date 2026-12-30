@@ -1,0 +1,37 @@
+namespace reader
+
+// All state belongs to a single speech session. The parent closes the pipe
+// to discard the decoder. Only the external recognizer and its I/O use C.
+extern service Zipformer {
+    fn open(threads: i32) -> i32 = "vl_zip_open"
+    fn packet() -> i32 = "vl_zip_packet"
+    fn accept(rate: i32) -> i32 = "vl_zip_accept"
+    fn finish(rate: i32, pad: i32) = "vl_zip_finish"
+    fn decode() -> i32 = "vl_zip_decode"
+    fn clear(report: i32) = "vl_zip_clear"
+    fn close() = "vl_zip_close"
+}
+
+fn read_stream() -> u8 needs { Zipformer } {
+    while true {
+        let op=Zipformer.packet()
+        if op==0 { return 0 }
+        if op==3 { Zipformer.clear(1) }
+        else {
+            if op!=1 && op!=2 { return 2 }
+            if Zipformer.accept(16000)!=1 { return 3 }
+            if op==2 { Zipformer.finish(16000,24000) }
+            if Zipformer.decode()!=1 { return 4 }
+            if op==2 { Zipformer.clear(0) }
+        }
+    }
+    0
+}
+pub fn main() -> u8 {
+    provide { Zipformer } {
+        if Zipformer.open(1)!=1 { return 1 }
+        let status=read_stream()
+        Zipformer.close()
+        status
+    }
+}

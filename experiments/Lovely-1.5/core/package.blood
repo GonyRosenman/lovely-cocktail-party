@@ -1,0 +1,11 @@
+Package {
+  name: "voice"
+  ffi: Ffi {
+    symbols: ["voice_*","vl_*"]
+    macos: Link {
+      c_sources: ["accelerate.c"]
+      c_flags: ["-O3"]
+      frameworks: ["Accelerate"]
+    }
+  }
+}

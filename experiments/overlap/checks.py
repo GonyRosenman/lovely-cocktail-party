@@ -3,7 +3,7 @@ from pathlib import Path
 import os,sys
 assert os.environ.get('VL_GUARD_PID')
 base=Path(__file__).resolve().parents[2]/'work/side-overlap'
-sys.path.insert(0,str(base/'engine'))
+sys.path.insert(0,str(base/('merged' if '--merged' in sys.argv else 'engine')))
 from live_room import Room,np
 from overlap_runtime import OverlapReview,energy,plan,pair,stale
 from concurrent.futures import Future
@@ -39,6 +39,11 @@ s=Room(':memory:')
 assert s.overlap_review is None
 s.close()
 s=Room(':memory:',review_overlap=True)
+s.engine.prepare()
+s.engine.prepare_short()
+assert s.engine.shortred is s.engine.red
+s.engine.release()
+assert s.engine.shortred is None and s.engine.red is None and s.engine.pool is None
 s.overlap_review.memory[0]=1
 s.clear()
 assert s.overlap_review.memory[0]==0 and s.overlap_review.memory[2]>=2000

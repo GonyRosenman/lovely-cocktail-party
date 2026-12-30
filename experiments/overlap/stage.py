@@ -10,6 +10,11 @@ def replace(src,old,new):
     return src.replace(old,new)
 s=(orig/'service.py').read_text()
 s=replace(s,'        self.fast=fast','        self.overlap_review=None\n        self.fast=fast')
+s=replace(s,"            self.cam,self.red=Encoder('cam'),Encoder('red')",'''            # The Love executor policy serializes all red jobs. One bounded
+            # model serves both shapes, with no second session or worker pool.
+            self.cam,self.red=Encoder('cam'),Encoder('red')
+            if getattr(self,'share_encoder',False) and _workers(0)==1:
+                self.shortred=self.red''')
 s=replace(s,'        status,stats=love.route(x,self.seg(x))\n        seg_ms=', '''        status,stats=love.route(x,self.seg(x))
         review=self.overlap_review if streaming and self.fast else None
         if review and review.select(status,ms):
@@ -27,7 +32,8 @@ l=replace(l,'        self.lease=None;self.meter=None','''        self.lease=None
         self.overlap_review=None
         if review_overlap:
             from overlap_runtime import OverlapReview
-            self.overlap_review=OverlapReview()''')
+            self.overlap_review=OverlapReview()
+            self.engine.share_encoder=True''')
 l=replace(l,'        self.engine.reset()','''        self.engine.reset()
         if getattr(self,'overlap_review',None):self.overlap_review.reset()''')
 l=replace(l,'        e=self.engine.step(x,gap=bool(header[1]))','''        review=self.overlap_review
@@ -37,15 +43,27 @@ l=replace(l,'        e=self.engine.step(x,gap=bool(header[1]))','''        revie
         elif review:review.reset()
         self.engine.overlap_review=review if use_review else None
         e=self.engine.step(x,gap=bool(header[1]))''')
-l=replace(l,'        self.assign(e)','''        if use_review and f is not None and 'recent_error' not in e:
-            review.apply(e)
+l=replace(l,'        self.assign(e)','''        if use_review:
+            if f is not None and 'recent_error' not in e:
+                review.apply(e)
+            elif review.decision:
+                # A failed short check must never upgrade pending evidence.
+                e['offer']=0
+                for lane in e['lanes']:
+                    lane.update(identity=None,reason='expired')
+                if review.decision==1:
+                    e.update(lanes=[],route='pending',active=0,lane_rms=[])
+            if review.decision==1 and not e['lanes']:
+                self.engine.evidence.fill(0)
+                if self.current:self.current.previous={}
         self.assign(e)''')
+desktop=replace((orig/'build-desktop.sh').read_text(),'cp Map/review.json "$res/review.json"', 'cp overlap_runtime.py "$engine/"\ncp Map/review.json "$res/review.json"')
 patch=[]
-for name,content in [('service.py',s),('live_room.py',l),('overlap_runtime.py',(here/'overlap_runtime.py').read_text()),('core/overlap.blood',(here/'core/overlap.blood').read_text())]:
+for name,content in [('build-desktop.sh',desktop),('service.py',s),('live_room.py',l),('overlap_runtime.py',(here/'overlap_runtime.py').read_text()),('core/overlap.blood',(here/'core/overlap.blood').read_text())]:
     file=orig/name
     ref=file.read_text() if file.exists() else ''
     patch.extend(difflib.unified_diff(ref.splitlines(True),content.splitlines(True),fromfile='a/'+name if file.exists() else '/dev/null',tofile='b/'+name))
-    if not name.startswith('core/'):
+    if name.endswith('.py'):
         (engine/name).write_text(content)
 shutil.copy2(here/'liboverlap.dylib',engine/'liboverlap.dylib')
 (here/'overlap.patch').write_text(''.join(patch))

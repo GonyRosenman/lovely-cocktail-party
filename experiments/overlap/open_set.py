@@ -66,8 +66,12 @@ class Check:
                     shadow.decision=review.decision
                     shadow.posterior[:]=p
                     shadow.vad=float(f[0])
+                    shadow.falling=review.falling
+                    shadow.memory[:]=review.memory
+                    shadow.timing={'history_ms':review.timing.get('history_ms',e['window_ms'])}
                     shadow.observe(hits,xs)
                     shadow.apply(e)
+                    if not e['lanes']:judge.previous={}
                 guess={l['identity'] for l in e['lanes'] if l.get('identity') is not None}
             else:judge.previous={}
             if kind=='control':

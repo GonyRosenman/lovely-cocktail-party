@@ -1,0 +1,23 @@
+namespace voicelab
+
+fn optional_panel(x: i32, y: i32, w: i32) -> i32 needs { Mac } {
+    let mode=num("assistMode")
+    let a=if mode==0 { 3 } else { 0 }
+    let b=if mode==1 { 3 } else { 0 }
+    let c=if mode==2 { 3 } else { 0 }
+    let h=if mode>0 { 112 } else { 52 }
+    slab(x,y,w,h)
+    Mac.button(70,x+w-126,y+9,115,34,a,"קול בלבד","waveform")
+    Mac.button(71,x+w-265,y+9,133,34,b,"תמלול עברי","text.bubble")
+    Mac.button(72,x+w-428,y+9,157,34,c,"תמלול והקשר","cloud")
+    let status=if mode==0 { "עזרת ההקשר כבויה · העיבוד מקומי" } else { get("assistStatus") }
+    Mac.text(x+13,y+8,w-451,35,13,MUTED,2,status)
+    if mode>0 {
+        let caption=get("assistText")
+        let hint=get("assistHint")
+        Mac.text(x+16,y+44,w-32,32,16,INK,2,caption)
+        let line=if hint!="" { hint.clone() } else if mode==2 { "ההקשר מציע תיקון לתור שהסתיים · הזיהוי החי נשאר עצמאי" } else { "התמלול נשאר בזיכרון ונמחק בעצירה" }
+        Mac.text(x+16,y+77,w-32,24,13,MINT,2,line)
+    }
+    y+h+14
+}

@@ -1,17 +1,18 @@
 # Lovely Cocktail Party development conversations
 
-Snapshot taken 2026-12-30T15:58:54+00:00. The original project name appears in the historical discussion.
+Snapshot through 2026-12-30T16:37:54+00:00 UTC, with work still in progress. Entries are dated in UTC. Earlier messages use the original project name.
 
-[Chronological transcript](timeline.txt) · [Cross-chat messages sent to the main thread](handoffs.txt) · [Recorded agent activity](activity.txt)
+[Chronological transcript](timeline.txt) · [Messages delivered to the main chat](handoffs.txt) · [Agent activity](activity.txt)
 
 | Project discussion | Visible entries |
 | --- | ---: |
-| [main](main.txt) | 138 |
-| [comparison](comparison.txt) | 23 |
+| [main](main.txt) | 153 |
+| [comparison](comparison.txt) | 39 |
 | [resources](resources.txt) | 9 |
 | [independent-review](independent-review.txt) | 6 |
-| [overlap](overlap.txt) | 10 |
+| [overlap](overlap.txt) | 39 |
+| [publication](publication.txt) | 5 |
 
-The main discussion includes the owner's request to publish and rename the project. Comparison and overlap were active at the cutoff. The independent review includes the agent's visible replies. A separate fork contained no user or assistant messages. The resources thread covers the VoiceLab portion of a wider discussion about this Mac.
+The timeline collects 251 entries and includes 4 cross-chat handoffs. The publication thread covers this snapshot. The resources file covers the project part of a broader discussion. One additional fork has no visible messages.
 
-These are historical messages, including provisional claims and corrections. The timeline combines the other transcripts. It contains no microphone audio, no private gallery, no tool output and no internal reasoning. Paths, local links, identifiers and tracking parameters were removed or shortened. The log exposes some coordination events only by their type. Unavailable message bodies were not reconstructed. The two delivered cross-chat handoffs are included in full apart from path redactions.
+This archive preserves the owner's requests, visible replies, progress updates and corrections. Some agent interactions have an event record only. Their message bodies are unavailable in the visible conversation record. The activity file lists 13 events separately. Local links, identifiers, machine paths and tracking parameters have been removed or shortened. Private audio, profiles, internal reasoning and raw tool logs are excluded.

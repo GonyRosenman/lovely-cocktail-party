@@ -1,0 +1,83 @@
+namespace voice
+
+// Compare separated and long windows against the most recent 700 ms.
+// The host preserves the raw decisions, with no automatic enrollment.
+// Each profile row contains in order:
+// long CAM, long Red, long margin, short CAM, short Red, short margin,
+// lane energy relative to stronger lane, original label present (0 or 1).
+// Output is a per-profile ordering score, not a probability or authorization.
+@export("voice_near_review")
+pub fn near_review(rows: [f32], zero: f32, overlap: f32, mut out: [f32]) -> i32 {
+    if rows.len()!=8*out.len() || out.len()>100 { return -1 }
+    if !zero.is_finite() || !overlap.is_finite() || zero<0.0 || overlap<0.0 || zero>1.0 || overlap>1.0 { return -1 }
+    for j in 0..rows.len() { if !rows[j].is_finite() { return -1 } }
+    let best_anchor: f32 = 0.0
+    let anchor_id: u64 = 0
+    let first: f32 = 0.0
+    let second: f32 = 0.0
+    let one: u64 = 0
+    let two: u64 = 0
+    for k in 0..out.len() {
+        let i=k*8
+        out[k]=0.0
+        let long_score=(rows[i]+rows[i+1])*0.5
+        let near_score=(rows[i+3]+rows[i+4])*0.5
+        let prior=rows[i+7]
+        let strong_lane=rows[i]>=0.30 && rows[i+1]>=0.30 && rows[i+2]>=0.08
+        let concurrent=overlap>=0.40 && rows[i+6]>0.20
+        let keep=prior>0.5 && (near_score>=0.25 || (concurrent && long_score>0.50))
+        let onset=near_score>=0.50 && rows[i+3]>0.30 && rows[i+4]>0.30 && rows[i+5]>=0.09 && (long_score>=0.20 || near_score>0.54) && zero<0.50
+        let joint=long_score>=0.45 && strong_lane && near_score>=0.30 && rows[i+5]>=0.08 && zero<0.45
+        // A weaker second match can only complete an independently supported
+        // pair. It cannot nominate someone on its own in an unknown room.
+        let anchor=keep || onset || joint
+        let companion=long_score>=0.39 && strong_lane && concurrent && near_score>0.13
+        if !anchor && !companion { continue }
+        let order=long_score+near_score+prior*0.10
+        if order<0.10 { continue }
+        if anchor && order>best_anchor { best_anchor=order;anchor_id=k }
+        if order>first {
+            second=first
+            two=one
+            first=order
+            one=k
+        } else if order>second {
+            second=order
+            two=k
+        }
+    }
+    if best_anchor==0.0 { return 0 }
+    // Always order the anchor first. If both claims refer to a single
+    // separated lane, the host drops the secondary claim.
+    if one!=anchor_id { two=one;second=first }
+    out[anchor_id]=best_anchor+3.0
+    if second==0.0 { return 1 }
+    out[two]=second
+    2
+}
+test "weak current support flags a stale name without promoting a stranger" {
+    let q=[0.70f32,0.67,0.42,0.12,0.20,0.12,1.0,1.0]
+    let out=[0.0f32;1]
+    assert near_review(q,0.1,0.1,mut out)==0
+    q[3]=0.34
+    q[4]=0.36
+    assert near_review(q,0.1,0.1,mut out)==1
+    q[7]=0.0
+    q[1]=0.21
+    assert near_review(q,0.1,0.1,mut out)==0
+    assert near_review(q[..7],0.1,0.1,mut out)==-1
+}
+test "distinct overlapping speakers ranked at most twice" {
+    let q=[0.50f32,0.44,0.21,0.21,0.20,0.03,0.46,0.0]
+    let rows=[0.0f32;24]
+    for i in 0..24 { rows[i]=q[i%8] }
+    let out=[0.0f32;3]
+    assert near_review(rows,0.1,0.6,mut out)==0
+    rows[3]=0.42
+    rows[4]=0.43
+    rows[5]=0.14
+    assert near_review(rows,0.1,0.6,mut out)==2
+    assert out[2]==0.0
+    assert out[0]>out[1]
+    assert near_review(rows,0.1,0.1,mut out)==1
+}

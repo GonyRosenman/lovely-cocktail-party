@@ -1,0 +1,50 @@
+{
+  "lifecycle": [
+    {
+      "mode": "exit",
+      "status": 0,
+      "reason": "exit",
+      "child_gone": true
+    },
+    {
+      "mode": "failure",
+      "status": 5,
+      "reason": "exit",
+      "child_gone": true
+    },
+    {
+      "mode": "timeout",
+      "status": 125,
+      "reason": "timeout",
+      "child_gone": true
+    },
+    {
+      "mode": "terminate",
+      "status": 143,
+      "reason": "cancel",
+      "child_gone": true
+    },
+    {
+      "mode": "cancel",
+      "status": 130,
+      "reason": "cancel",
+      "child_gone": true
+    }
+  ],
+  "interrupted_build": {
+    "return_code": 126,
+    "reason": "cpu",
+    "cpu_avg": 45.4,
+    "cpu_peak": 572.33,
+    "rss_peak_mib": 320.78,
+    "threads_peak": 24,
+    "elapsed_s": 4.2471,
+    "app_processes": 0,
+    "left": []
+  },
+  "merged_love_tests": "ok listed=0 picked=31 executed=31 passed=31 failed=0 skipped=0 refused=0",
+  "merged_checks": [
+    "Patch and merged-source checks passed",
+    "PASS invalid evidence, fresh and stale lanes, permutation, amplitude, context reset, opt-in and failed room estimator"
+  ]
+}

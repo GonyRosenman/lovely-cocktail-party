@@ -66,8 +66,8 @@ static void receiveAssist(NSDictionary *response){
     if(!phraseBusy||!speechPackets.count||![response[@"text"] isKindOfClass:NSString.class]){assistFailed();return;}
     NSDictionary *p=speechPackets.firstObject;
     [speechPackets removeObjectAtIndex:0];phraseBusy=NO;
-    NSString *text=response[@"text"];
-    if(text.length)data[@"assistText"]=text;
+    NSString *text=[response[@"text"] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if(text.length || [p[@"op"] intValue]==2)data[@"assistText"]=text;
     int op=[p[@"op"] intValue];
     if(op==3){anchorText=nil;anchorId=0;data[@"assistText"]=@"";data[@"assistHint"]=@"";closeTurnSocket();}
     if(op==2){
@@ -101,9 +101,9 @@ static void beginAssist(void){
     NSUInteger generation=phraseGeneration;
     NSTask *child=[NSTask new];speechChild=child;
     NSString *folder=[NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"optional"];
-    child.executableURL=[NSURL fileURLWithPath:@"/opt/homebrew/bin/node"];
-    child.arguments=@[@"--permission",[@"--allow-fs-read=" stringByAppendingString:folder],@"--v8-pool-size=1",@"--max-old-space-size=80",[folder stringByAppendingPathComponent:@"purple.mjs"]];
-    child.environment=@{@"UV_THREADPOOL_SIZE":@"1",@"OMP_NUM_THREADS":@"1",@"NODE_DISABLE_COMPILE_CACHE":@"1"};
+    child.currentDirectoryURL=[NSURL fileURLWithPath:folder isDirectory:YES];
+    child.executableURL=[NSURL fileURLWithPath:[folder stringByAppendingPathComponent:@"VoiceReader"]];
+    child.environment=@{@"OMP_NUM_THREADS":@"1",@"VECLIB_MAXIMUM_THREADS":@"1",@"OPENBLAS_NUM_THREADS":@"1"};
     child.qualityOfService=NSQualityOfServiceUtility;
     NSPipe *inPipe=[NSPipe pipe],*outPipe=[NSPipe pipe];
     child.standardInput=inPipe;child.standardOutput=outPipe;child.standardError=NSFileHandle.fileHandleWithNullDevice;
@@ -148,7 +148,7 @@ static void observeAssist(NSDictionary *e,NSArray *visible){
     int op=vl_turn_step(phrase,13,f,9);
     if(!op)return;
     if(op==3||op==2){if(turnSocket)data[@"assistStatus"]=turnModel;closeTurnSocket();data[@"assistHint"]=@"";}
-    if(speechPackets.count>=6){assistFailed();return;}
+    if(speechPackets.count>=8){assistFailed();return;}
     int end=(int)header[0]*250;
     NSMutableData *packet=[frame mutableCopy];
     uint32_t *words=packet.mutableBytes;words[0]=(uint32_t)frame.length-8;words[1]=op;

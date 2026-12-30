@@ -1,0 +1,61 @@
+--- a/resource_guard.py
++++ b/resource_guard.py
+@@ -105,28 +105,36 @@
+     # Pace individual owned compiler PIDs. A group STOP can hit a newly forked
+     # subprocess just as it changes groups, leaving it unable to receive CONT.
+     import psutil
+-    targets=[]
+-    for p in list(owned):
+-        with contextlib.suppress(psutil.Error):
+-            if p.is_running() and p.name().startswith(('lovec','blood','clang','ld','lld')):
+-                targets.append(p)
+-    if not targets:
+-        time.sleep(.06)
+-        return
+     until=time.monotonic()+.12
++    root=next(p for p in owned if p.pid==proc.pid)
+     while proc.poll() is None and time.monotonic()<until:
+-        time.sleep(.005)
++        time.sleep(.003)
++        with contextlib.suppress(psutil.Error):
++            owned.update(children_of(root))
+         paused=[]
+         try:
+-            for p in targets:
++            for p in list(owned):
+                 with contextlib.suppress(psutil.Error):
+-                    if p.is_running():
++                    if p.is_running() and p.status()!=psutil.STATUS_ZOMBIE:
+                         p.suspend()
+                         paused.append(p)
+-            time.sleep(.014)
++            with contextlib.suppress(psutil.Error):
++                for p in children_of(root):
++                    if p not in owned:
++                        owned.add(p)
++                        p.suspend()
++                        paused.append(p)
++            if paused:
++                for t in paused:
++                    with contextlib.suppress(psutil.Error):
++                        if t.num_threads()>3 and t.pid not in build_slice.seen:
++                            print('compiler helper',t.pid,t.name(),t.num_threads(),flush=True)
++                            build_slice.seen.add(t.pid)
++            time.sleep(.023 if any(t.pid in build_slice.seen for t in paused) else .009)
+         finally:
+-            for p in paused:
++            for p in reversed(paused):
+                 with contextlib.suppress(psutil.Error):p.resume()
++build_slice.seen=set()
+ 
+ def supervise(command,seconds,report,build=False):
+     import psutil
+@@ -142,7 +150,7 @@
+         nonlocal stop
+         stop=s
+     for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGHUP):signal.signal(sig,cancel)
+-    mine=ROOT.parent if ROOT.name=='VoiceLab' else ROOT.parents[3]
++    mine=Path.cwd().parent
+     # Include idle app copies and their engine children in the aggregate.
+     apps=[]
+     for p in psutil.process_iter(['pid','name']):

@@ -1,0 +1,155 @@
+namespace voicelab
+
+// Read-only observer. No gallery, clock, recognition state or audio enters this API.
+// Frame = mode, active, hops, gap, confirmed ID, leading ID, next ID,
+// leading similarity and difference (in hundredths of a percentage point).
+// IDs are session-local indices. Zero means unavailable.
+// State = duration, pause, mixed, anchor, anchor hits, first, second, votes,
+// final anchor, final first, final second, final votes, duration of completed segment.
+// Actions = ignore, append, append + flush, reset stream.
+@export("vl_turn_step")
+pub fn turn_step(mut s: [i32], v: [i32]) -> i32 {
+    if s.len()!=13 || v.len()!=9 { return 0 }
+    if v[0]==0 { return 0 }
+    if v[3]!=0 || v[2]<1 || v[2]>4 || v[1]<0 || v[1]>2 {
+        for j in 0..13 { s[j]=0 }
+        return 3
+    }
+    if v[1]==0 && s[0]==0 { return 0 }
+    s[0]+=v[2]
+    s[1]=if v[1]==0 { s[1]+v[2] } else { 0 }
+    if v[1]>1 || v[2]!=1 { s[2]=1 }
+    if v[1]==1 && v[4]>0 {
+        if s[3]>0 && s[3]!=v[4] { s[2]=1 }
+        s[3]=v[4]
+        s[4]+=1
+    }
+    if v[1]==1 && v[4]==0 && v[5]>0 && v[6]>0 && v[5]!=v[6] &&
+       v[7]>=4250 && v[7]<=10000 && v[8]>=0 && v[8]<=550 {
+        if s[5]!=v[5] || s[6]!=v[6] { s[7]=0 }
+        s[5]=v[5]
+        s[6]=v[6]
+        s[7]+=1
+    } else if v[1]==1 {
+        s[7]=0
+    }
+    if s[1]<2 && s[0]<32 { return 1 }
+    let clean=s[2]==0 && s[1]>=2
+    s[8]=if clean && s[4]>=2 { s[3] } else { 0 }
+    s[9]=s[5]
+    s[10]=s[6]
+    s[11]=if clean && s[4]==0 { s[7] } else { 0 }
+    s[12]=s[0]
+    for j in 0..8 { s[j]=0 }
+    2
+}
+
+// Never ask a model to name a person. Only the pair of utterances goes
+// to the text provider. Acoustic candidates stay inside the app.
+@export("vl_turn_candidate")
+pub fn turn_candidate(mode: i32, prior: i32, first: i32, second: i32, votes: i32, gap_ms: i32) -> i32 {
+    if mode!=2 || prior<=0 || votes<2 || gap_ms<0 || gap_ms>2000 { return 0 }
+    if first<=0 || second<=0 || first==second { return 0 }
+    if prior==first { second } else if prior==second { first } else { 0 }
+}
+
+// The bonus is a ranking hint on the completed turn, never an identity
+// decision. It decays with provider latency and cannot enter the gallery.
+@export("vl_turn_bonus")
+pub fn turn_bonus(mode: i32, same_turn: i32, reply: i32, delay_ms: i32, votes: i32) -> i32 {
+    if mode!=2 || same_turn!=1 || reply!=1 || delay_ms<0 || delay_ms>=2400 || votes<2 { return 0 }
+    let strength=if votes>=4 { 300 } else { votes*75 }
+    strength*(2400-delay_ms)/2400
+}
+
+test "off, privacy, missing evidence and provider timeout leave the acoustic path alone" {
+    let s=[0i32;13]
+    assert turn_step(mut s,[0,1,1,0,8,8,5,5000,200])==0
+    assert s[0]==0
+    assert turn_candidate(1,2,2,1,3,250)==0
+    assert turn_candidate(2,2,2,1,1,250)==0
+    assert turn_candidate(2,3,2,1,4,250)==0
+    assert turn_candidate(2,2,2,1,3,2001)==0
+    assert turn_candidate(2,2,2,1,3,250)==1
+    assert turn_candidate(2,1,2,1,3,250)==2
+    assert turn_bonus(2,1,1,100,4)==287
+    assert turn_bonus(2,1,1,2400,4)==0
+    assert turn_bonus(2,0,1,50,4)==0
+    assert turn_bonus(2,1,0,50,4)==0
+    assert turn_bonus(1,1,1,50,4)==0
+}
+test "silence needs no work, two consistent observations, overlap and gaps abstain" {
+    let s=[0i32;13]
+    let quiet=[2i32,0,1,0,0,0,0,0,0]
+    let close=[2i32,1,1,0,0,8,5,4970,250]
+    assert turn_step(mut s,quiet)==0
+    for i in 0..2 { assert turn_step(mut s,[2,1,1,0,8,8,5,5200,200])==1 }
+    assert turn_step(mut s,quiet)==1
+    assert turn_step(mut s,quiet)==2
+    assert s[8]==8 && s[11]==0
+    for i in 0..2 { assert turn_step(mut s,close)==1 }
+    assert turn_step(mut s,quiet)==1
+    assert turn_step(mut s,quiet)==2
+    assert s[8]==0 && s[11]==2 && s[9]==8 && s[10]==5
+    assert turn_step(mut s,[2,2,1,0,0,8,5,5000,40])==1
+    for i in 0..2 { assert turn_step(mut s,close)==1 }
+    assert turn_step(mut s,quiet)==1
+    assert turn_step(mut s,quiet)==2
+    assert s[8]==0 && s[11]==0
+    assert turn_step(mut s,close)==1
+    assert turn_step(mut s,[2,1,1,1,8,8,5,5000,200])==3
+    assert s[0]==0 && s[8]==0
+}
+test "long monologue uses bounded chunks without extrapolating a speaker change" {
+    let s=[0i32;13]
+    for i in 0..31 { assert turn_step(mut s,[1,1,1,0,0,4,6,4950,110])==1 }
+    assert turn_step(mut s,[1,1,1,0,0,4,6,4950,110])==2
+    assert s[11]==0 && s[0]==0
+}
+@export("vl_turn_pick")
+pub fn turn_pick(choice: i32, first: i32, second: i32, margin: i32, bonus: i32) -> i32 {
+    if bonus<=0 || margin<0 || margin>550 || choice<=0 { return 0 }
+    if choice==first || (choice==second && bonus>margin) { choice } else { 0 }
+}
+test "bounded support can only break a close tie between known candidates" {
+    assert turn_pick(2,1,2,80,150)==2
+    assert turn_pick(2,1,2,250,150)==0
+    assert turn_pick(3,1,2,40,300)==0
+    assert turn_pick(1,1,2,40,0)==0
+}
+
+
+// Normalize the raw acoustic route before consulting any names or scores.
+// 0 is verified quiet, 1 is one clean voice. 2 keeps the local transcript
+// running but taints the entire turn. A discontinuity resets the decoder.
+@export("vl_turn_frame")
+pub fn turn_frame(route: i32, active: i32, raw: i32, lanes: i32, visible: i32, veto: i32, hops: i32, gap: i32) -> i32 {
+    if gap!=0 || hops<1 || hops>4 { return -1 }
+    if veto!=0 || hops!=1 { return 2 }
+    if route==3 && active==0 && raw==0 && lanes==0 && visible==0 { return 0 }
+    if route==1 && active==1 && raw==1 && lanes==1 && visible==1 { return 1 }
+    2
+}
+
+test "no overlap, hidden lane, pending turn, expiry or discontinuity can authorize a name" {
+    assert turn_frame(3,0,0,0,0,0,1,0)==0
+    assert turn_frame(1,1,1,1,1,0,1,0)==1
+    assert turn_frame(1,1,1,1,1,0,1,1)==-1
+    assert turn_frame(1,1,1,1,1,0,2,0)==2
+    assert turn_frame(1,1,2,1,1,0,1,0)==2
+    assert turn_frame(1,1,1,2,1,0,1,0)==2
+    assert turn_frame(1,1,1,1,0,0,1,0)==2
+    assert turn_frame(1,1,1,1,1,1,1,0)==2
+    assert turn_frame(2,1,1,1,1,0,1,0)==2
+    assert turn_frame(4,0,0,0,0,0,1,0)==2
+    assert turn_frame(5,1,1,1,1,0,1,0)==2
+    let s=[0i32;13]
+    for i in 0..6 {
+        let veto=if i==2 { 1 } else { 0 }
+        let kind=turn_frame(1,1,1,1,1,veto,1,0)
+        assert turn_step(mut s,[2,kind,1,0,0,2,1,4900,120])==1
+    }
+    assert turn_step(mut s,[2,0,1,0,0,0,0,0,0])==1
+    assert turn_step(mut s,[2,0,1,0,0,0,0,0,0])==2
+    assert s[8]==0 && s[11]==0
+}

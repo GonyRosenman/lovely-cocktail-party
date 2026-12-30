@@ -35,3 +35,123 @@ The isolated Love module is compiling. It checks whether each separated voice st
 [2026-12-30T15:58:14.235Z]  overlap  Assistant
 The first build tripped the CPU guard at 572% when the linker started 16 threads. The guard stopped it and left no child running. I tightened monitoring in the isolated build only. The rebuild peaked at 61% CPU, and all three new Love tests passed.
 
+[2026-12-30T15:59:23.362Z]  overlap  Assistant
+The main workspace is using the shared test slot, so the guard declined my replay and queued nothing. I’m using that time to prepare checks for two different errors, naming a stranger and keeping a known speaker’s name on screen after they stop.
+
+[2026-12-30T16:00:24.243Z]  overlap  Assistant
+The candidate now runs behind an opt-in switch. It uses a shorter separation pass in place of the long one when it detects a likely handoff. The replay also checks the same evidence against an unrelated gallery and against galleries missing one speaker, without rerunning the neural models.
+
+[2026-12-30T16:01:55.077Z]  overlap  Assistant
+The integration checks passed for resetting state, handling a failed room estimator, swapping the two voice channels, and changing volume. The main workspace is still running tests. I’ve kept the candidate isolated and confirmed its two main integration files match the versions in the newly packaged app.
+
+[2026-12-30T16:02:56.985Z]  overlap  Assistant
+The first integrated replay got both names right in **11 of 22** overlap windows, up from 8. Extra name assignments fell from 30 to 22. The unrelated gallery produced no names, but removing one real speaker from the gallery still caused two false matches. I’m checking why two pairs that passed the earlier analysis were lost in the live code path.
+
+[2026-12-30T16:05:18.390Z]  overlap  Assistant
+I traced two missed pairs to the restart logic. It was waiting for a name from the previous turn even when both current voices had strong evidence. I’ve changed that in the isolated build and will test it against speakers who are missing from the gallery. The shared test slot is occupied, so I’m leaving that run alone.
+
+[2026-12-30T16:06:40.596Z]  overlap  Assistant
+The isolated replay now gets both names right in **13 of 22** overlap windows. The two false matches disappeared when I withheld a real speaker, and an unrelated gallery still produced no names. With everyone enrolled, 20 extra name assignments remain. I’m checking how the change behaves in other meeting rooms.
+
+[2026-12-30T16:07:49.427Z]  overlap  Assistant
+The wider check caught a regression. In four other meetings, shortening the audio after a pause sometimes discarded a correct speaker, including three previously correct pairs. I’m narrowing when that shortcut can run and checking whether the longer history can safely recover the second voice. The change remains separate from the app.
+
+[2026-12-30T16:09:16.316Z]  overlap  Assistant
+The revised logic preserved all 22 previously correct pairs across those four meetings and recovered one more. Extra names fell from 101 to 83, but one room had five more missed speaker labels overall. I’m checking those misses before choosing a version to hand over.
+
+[2026-12-30T16:10:22.966Z]  overlap  Assistant
+Most remaining extra names in the original clips occur during intervals labeled as silence. I also found a separate failure when two people stop overlapping and one name lingers. I’m checking the evidence for each voice at that transition, including whether a fix would hide a quieter speaker.
+
+[2026-12-30T16:11:52.067Z]  overlap  Assistant
+The latest headless replay got **16 of 22** pairs right, double the baseline. It assigned no wrong names during labeled speech in those clips. All 15 remaining extra names occurred in intervals labeled as silence, and I’m counting them as errors. I’m checking whether that improvement holds outside these clips.
+
+[2026-12-30T16:12:55.532Z]  overlap  Assistant
+Two other rooms exposed a risk with the handoff fix. It could drop a real, quiet second speaker. I’ve tightened the check so a volume change alone can’t trigger it. I’m also testing whether the system can recognize both speakers after 500 ms when the first two audio blocks agree.
+
+[2026-12-30T16:14:12.840Z]  overlap  Assistant
+The early check recovered a pair at 500 ms, bringing the original clips to **17 of 22**. One false name returned when I removed the actual speaker from the gallery. I reproduced it in a separate replay and am checking that fix alongside a change that lets two recognition steps share one model in memory.
+
+[2026-12-30T16:15:14.929Z]  overlap  Assistant
+Sharing one model with a single worker saved memory but pushed overlap processing to 243 ms at the 95th percentile, too close to the 250 ms deadline. With the existing two-thread limit, the shared model measured 159 ms and 436 MiB peak memory. The missing-speaker check is back to zero false names on these clips. I’ll verify those timings at playback speed.
+
+[2026-12-30T16:16:24.035Z]  overlap  Assistant
+The four-room comparison now keeps every previously correct name, adds two correct pairs, and cuts extra names from 101 to 87. A separate ten-meeting check is showing some missed speech near pauses. These wider checks reuse saved fingerprints, so I’ll report them separately from the full audio replays.
+
+[2026-12-30T16:17:58.944Z]  overlap  Assistant
+The ten-meeting check found a false pair when neither speaker was enrolled. I’ve changed the logic for ongoing conversations so it can add a second name only when one already has independent support. I also changed the silence check to look for a drop from recent speech, so a steadily quiet speaker gets more protection.
+
+[2026-12-30T16:19:10.718Z]  overlap  Assistant
+Across 4,480 cached windows from 14 meetings, this revision added five correct speaker labels and removed 11 wrong ones without losing a previously correct label. The broader result is still weak. It found both names in only 44 of 651 two-speaker windows where both people were enrolled. I’m validating the patch in a disposable copy of the full engine.
+
+[2026-12-30T16:20:08.824Z]  overlap  Assistant
+All 31 Love core tests passed in the merged copy. The patch also applied cleanly in dry runs against both source trees. I’m keeping it opt-in and checking the compiled version against the original on the same 40 seconds of audio.
+
+[2026-12-30T16:21:10.041Z]  overlap  Assistant
+The compiled patch reproduced **17 of 22** pairs. On the overlap clip, the first correct pair appeared at 500 ms of audio, down from 1,000 ms. There were zero wrong names during labeled speech and 22 extra names in labeled silence. That silence result is worse than the earlier 15 because the newer check protects more quiet speech.
+
+[2026-12-30T16:22:23.081Z]  overlap  Assistant
+At playback speed, the candidate met all 160 deadlines and dropped no audio. Overlap response at the 95th percentile improved from 176 to 169 ms, and peak memory fell from 481 to 448 MiB. Average CPU fell slightly, while peak CPU rose from 286% to 291%. I’m checking five additional meetings with the patch frozen.
+
+[2026-12-30T16:23:18.791Z]  overlap  Assistant
+On the five additional meetings, the frozen patch removed 13 false labels, gained one correct pair, and missed four more individual labels overall. I’ll include that regression in the handoff. The separate replay with one speaker removed had zero false names across that person’s 12 solo windows. All five cleanup checks passed.
+
+[2026-12-30T16:24:19.746Z]  overlap  Assistant
+**Overlap recognition improved from 8/22 to 17/22**, with the changes isolated from the main project and ready to merge.
+
+| Metric | Original | New |
+|---|---:|---:|
+| Both speakers identified | 8/22 | **17/22** |
+| Wrong names during speech | 5 | **0** |
+| False names during silence | 25 | **22** |
+| First correct pair | 1,100 ms | **557 ms** |
+| Overlap response p95 | 176 ms | **169 ms** |
+| Peak memory | 481 MiB | **448 MiB** |
+| Average CPU | 108% | **105%** |
+| Peak CPU | 286% | 291% |
+| Dropped audio | 0 | **0** |
+
+**It is still far from flawless.** Across 19 additional conference recordings using cached fingerprints, correct identification of both enrolled speakers improved from 72/935 to 76/935. Five additional meetings exposed four more missed individual labels overall.
+
+All 31 Love tests passed. Testing was headless, and no test processes remain running.
+
+- [Merge-ready patch](<workspace/outputs/VoiceLab-Overlap/overlap.patch>)
+- [Complete source package](<workspace/outputs/VoiceLab-Overlap/VoiceLab-Overlap-source.zip>)
+- [Detailed findings and measurements](<workspace/outputs/VoiceLab-Overlap/README.md>)
+
+The biggest remaining opportunity is improving speaker separation and simultaneous identity selection. The existing fingerprints contain considerably more useful information than the current recognition decisions recover.
+
+[2026-12-30T16:32:32.049Z]  overlap  Owner
+העברת את הכל ונתת לו את האישור שלי למזג עם הדברים שהוא עשה? יש הרבה מיזוגים לעשות
+
+[2026-12-30T16:32:37.733Z]  overlap  Assistant
+עד עכשיו הכנתי ובדקתי את חבילת המיזוג בנפרד. עדיין לא העברתי אותה לשיחה הראשית. אבדוק עכשיו מה אפשר להעביר ישירות ואוודא שההנחיות מכסות גם את השינויים המקבילים.
+
+[2026-12-30T16:33:01.033Z]  overlap  Assistant
+כן, וידאתי עכשיו בשיחה הראשית. **האישור שלך למיזוג התקבל, והוא כבר התחיל לעבוד.**
+
+הוא קיבל הפניות לכל הרכיבים המרכזיים:
+
+- שיפורי החפיפה שלי, כולל המעבר מ־8 ל־17 מתוך 22.
+- שיפורי המהירות והזיכרון של Lean-start.
+- תוסף ההקשר והתמלול של Purple.
+- השיפורים שלו במנוע הראשי.
+
+הוא כבר קרא את הדוח והקוד שלי, ובונה גרסה משולבת נפרדת לבדיקות.
+
+**המיזוג בעבודה, עדיין לא הושלם.**
+
+[2026-12-30T16:33:57.248Z]  overlap  Owner
+יאללה אז בזמן שהוא ממזג תמשיך אתה בנפרד לעבוד על ה־overlap, 76 מתוך 935 זה רחוק מאוד מלהיות flawless. תעשה קפיצות ענק בדיוק ובמהירות בלי להעלות את צריכת המשאבים, הכל headless, ותעביר לו את השיפורים למיזוג בלי אישורים נוסיפים ממני
+
+[2026-12-30T16:34:00.144Z]  overlap  Assistant
+אעבוד בעותק חדש, כדי שהמיזוג שכבר התחיל יוכל להמשיך בלי הפרעה. אתמקד ב־935 חלונות החפיפה ואבדוק כמה זוגות אפשר לזהות בעזרת המידע שכבר מחושב, בלי להוסיף הרצה של מודל. אעביר לשיחה הראשית את השיפורים שיעברו את הבדיקות.
+
+[2026-12-30T16:35:06.439Z]  overlap  Assistant
+שמרתי עותק נפרד של הגרסה שהגיעה ל־76 מתוך 935. בבדיקה החדשה אפריד בין קבוצות ישיבות, כדי שקטעים מאותה סדרת שיחות לא ישמשו גם לכיול וגם להערכת השיפור. כרגע המיזוג משתמש במשאבי הבדיקות המשותפים, אז אני מכין את קוד ההשוואה בלי להפריע לו.
+
+[2026-12-30T16:36:39.055Z]  overlap  Assistant
+שחזרתי את 6,080 חלונות הבדיקה מ־19 הישיבות, כולל המקרים שבהם אחד הדוברים חסר במאגר. המנגנון החדש ב־Love משווה כל קול מופרד גם לתערובת הקצרה וגם לראיות מהשניות הקודמות. הוא משתמש בחתימות שכבר קיימות, בלי תמלול ובלי מודל שמע נוסף.
+
+[2026-12-30T16:37:48.944Z]  overlap  Assistant
+הוספתי גם בדיקות שבהן מחליפים את כל מאגר הקולות או מוציאים ממנו אדם אחד בכל פעם. כך אפשר לבדוק אם המנגנון מציע זוג משכנע גם כשהדובר האמיתי חסר. הבדיקות ירוצו אחת בכל פעם כשהבנייה של הגרסה הראשית תפנה את המקום.
+

@@ -34,6 +34,10 @@ python -B headless_checks.py "$check_dir"
 
 [Contribution rules](AGENTS.md) · [Recording and room evaluation](docs/MEETINGS.md) · [Public data and model credits](SOURCES.md) · [Demo attribution](demo/LICENSE.txt) · [Love Apps](https://github.com/fire17/love-apps)
 
-## In progress at the snapshot
+## Development snapshot
 
-[Overlap experiments](experiments/overlap/), the [independent recognition review](experiments/independent/) and the [optional language-context prototype](optional/) are preserved for comparison. They are excluded from the base build. The optional prototype requires separate ASR assets and includes an experimental network adapter. Its presence in the tree does not enable it. Earlier reports and the [project transcript](conversations/) preserve the original names and provisional results.
+The [1.5 source](experiments/Lovely-1.5/) is a work in progress. The root application and downloadable preview remain on 1.4. [Experiment notes](experiments/) cover overlap, pair selection, startup, independent recognition and optional context. [Read the project conversations](conversations/) or jump to the [cross-chat handoffs](conversations/handoffs.txt).
+
+## Development snapshot
+
+The [1.5 source](experiments/Lovely-1.5/) is a work in progress. The root application and downloadable preview remain on 1.4. [Experiment notes](experiments/) cover overlap, pair selection, startup, independent recognition and optional context. [Read the project conversations](conversations/) or jump to the [cross-chat handoffs](conversations/handoffs.txt).

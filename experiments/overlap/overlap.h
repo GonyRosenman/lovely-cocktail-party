@@ -22,10 +22,15 @@
 extern "C" {
 #endif
 
+extern int32_t voice_overlap_anchor(int32_t mode, int32_t recognized, float first, float second);
+extern int32_t voice_overlap_carry(float age, int32_t duration, float both, float speech, float zero);
+extern int32_t voice_overlap_confirm(float both, float first, float second);
 extern int32_t voice_overlap_energy(const float *a_ptr, size_t a_len, const float *b_ptr, size_t b_len, float *out_ptr, size_t out_len);
+extern int32_t voice_overlap_fall(float normalized, float vad, float *recent_ptr, size_t recent_len);
 extern int32_t voice_overlap_pair(const float *a_ptr, size_t a_len, const float *b_ptr, size_t b_len, const float *evidence_ptr, size_t evidence_len);
 extern int32_t voice_overlap_plan(int32_t route, int32_t duration, float zero, float both, float vad, float *state_ptr, size_t state_len);
 extern int32_t voice_overlap_stale(float zero, float speech, float current, float share, float both);
+extern int32_t voice_overlap_transition(const float *a_ptr, size_t a_len, const float *b_ptr, size_t b_len, const float *ev_ptr, size_t ev_len, float both, float first, float second);
 
 /* Embedding runtime: a foreign thread registers its exit hook (its arena is adopted
    by its first allocation), and every refused call leaves a zero sentinel plus this

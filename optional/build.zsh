@@ -25,15 +25,15 @@ sed -i '' -e '/^fn dispatch(k: /a\
 ' desktop/main.blood
 sed -i '' -e '/^    recording_bar(x,y,w,s\[2\])/a\
     y = optional_panel(x,y+48,w)-48
-' -e 's/VoiceLab Studio 1.4/VoiceLab · Context/g' desktop/screen.blood
-sed -i '' -e '/^#include "recording.inc"/a\
+' -e 's/VoiceLab Studio 1.4/VoiceLab · Context/g;s/Lovely Cocktail Party/Lovely · Context/g' desktop/screen.blood
+sed -i '' -e 's/Lovely Cocktail Party/Lovely Cocktail Party Context/g' -e '/^#include "recording.inc"/a\
 #include "optional.inc"
 ' -e '/^        captureEvent(e);/i\
         if(speechChild)observeAssist(e,visible);
 ' -e '/^    \[pending removeAllObjects\];busy=YES/i\
     if(speechChild)speechFrame=packet;
 ' -e '/^static void stopAudio(void){/a\
-    if(streaming \&\& phraseMode==2){turnKey=nil;turnModel=nil;phraseMode=1;data[@"assistMode"]=@1;}\
+    if(streaming && phraseMode==2){turnKey=nil;turnModel=nil;phraseMode=1;data[@"assistMode"]=@1;}\
     endAssist();
 ' -e '/^    streaming=YES;position=0;/a\
     if(phraseMode \&\& !testPath \&\& !example)beginAssist();

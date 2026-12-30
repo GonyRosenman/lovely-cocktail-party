@@ -1,0 +1,222 @@
+namespace voicelab
+
+const INK: i32 = 0xf6f6ff
+const MUTED: i32 = 0xb5b6cd
+const QUIET: i32 = 0x9396af
+const LIME: i32 = 0xa79aff
+const MINT: i32 = 0x65e6db
+const CARD: i32 = 0x171827
+const EDGE: i32 = 0x303145
+const BASE: i32 = 0x0f1020
+
+fn color(n: i32) -> i32 {
+    let j = n % 5
+    if j == 2 { 0x61ddff } else if j == 3 { 0xffbd79 } else if j == 4 { 0xff8bbe } else if j == 0 { MINT } else { LIME }
+}
+fn small(x: i32, y: i32, w: i32, t: str) needs { Mac } { Mac.text(x,y,w,20,13,MUTED,2,t) }
+fn mid(x: i32, y: i32, w: i32, h: i32, sz: i32, ink: i32, t: str) needs { Mac } { Mac.text(x,y,w,h,sz,ink,1,t) }
+fn slab(x: i32, y: i32, w: i32, h: i32) needs { Mac } { Mac.box(x,y,w,h,17,CARD,EDGE) }
+fn rule(x: i32, y: i32, w: i32) needs { Mac } { Mac.box(x,y,w,1,0,EDGE,0) }
+fn pill(k: i32, x: i32, y: i32, w: i32, title: str, icon: str) needs { Mac } {
+    Mac.button(k,x,y,w,32,1,title,icon)
+}
+fn progress(x: i32, y: i32, w: i32, v: i32, ink: i32) needs { Mac } {
+    Mac.box(x,y,w,5,2,0x32334b,0)
+    let n = if v > 100 { 100 } else if v < 0 { 0 } else { v }
+    if n > 0 { Mac.box(x,y,n*w/100,5,2,ink,0) }
+}
+// One source of truth for both live and stored decisions.
+fn similarity_field(path: str) -> str needs { Mac } {
+    if get("$path.session_similarity_pct")!="" { "$path.session_similarity_pct" }
+    else if get("$path.matched_similarity_pct")!="" { "$path.matched_similarity_pct" }
+    else { "$path.nearest.0.similarity_pct" }
+}
+fn voice(x: i32, y: i32, w: i32, path: str, ink: i32) needs { Mac } {
+    let id = get("$path.identity")
+    let n = num("$path.track_number")
+    let candidate = get("$path.pending_profile")
+    let name = if id != "" && num("$path.check_turn")==1 { "$id ?" } else if id != "" { id.clone() } else if candidate != "" || get("$path.nearest.0.id")!="" { "בודק התאמה…" } else { "קול לא מזוהה" }
+    let temp = get("$path.session_similarity_pct") != ""
+    let score = similarity_field(path)
+    let other = get("$path.nearest.0.id")
+    let hint = if num("$path.check_turn")==1 { "התאמה לקול קודם · ייתכן שהדובר התחלף" } else if get("$path.reason")=="recent" { "השוואה לדיבור האחרון · התאמה משוערת" } else if get("$path.reason")=="paired" { "התאמה משוערת בחפיפה" } else if id != "" { "התאמה לקול שמור" } else if candidate!="" { "ייתכן שזה $candidate · הזיהוי טרם אושר" } else if temp { "דמיון לדגימה זמנית בשיחה" } else if other != "" { "הקרוב ביותר · $other · לא אושר" } else if n > 0 { "דגימה זמינה לשמירה" } else { "אוסף דיבור להשוואה" }
+    if get(score) != "" {
+        let a = if w > 400 { 34 } else { 28 }
+        Mac.text(x+10,y,w/2-18,50,a,ink,8,fmt(score,2))
+        Mac.text(x+w/2+6,y,w/2-16,50,a,INK,4,name)
+        progress(x+w/6,y+83,w*2/3,num(score),ink)
+    } else {
+        Mac.text(x+4,y,w-8,50,32,INK,5,name)
+    }
+    mid(x,y+49,w,23,14,if num("$path.check_turn")==1 { color(3) } else { MUTED },hint)
+}
+fn header(x: i32, w: i32, phase: i32, diag: bool) needs { Mac } {
+    let m = x+w/2
+    Mac.box(x+w-34,16,34,34,11,LIME,0)
+    Mac.symbol(x+w-29,21,24,BASE,"waveform")
+    Mac.text(x+w-256,13,210,40,17,INK,6,"Lovely Cocktail Party")
+    if phase == 1 || phase == 4 { pill(39,x+145,17,119,"מפת בקשות","map") }
+    Mac.box(m-130,12,260,42,13,0x111222,EDGE)
+    Mac.button(1,m+1,16,125,34,if diag { 0 } else { 3 },"זיהוי חי","waveform")
+    Mac.button(2,m-126,16,125,34,if diag { 3 } else { 0 },"אבחון מלא","waveform.path.ecg")
+    if phase != 2 && phase != 3 && phase != 5 { pill(7,x,17,35,"","slider.horizontal.3") }
+    let status = if phase == 0 { "בטעינה" } else if phase == 6 { "מנותק" } else { "מנוע מקומי" }
+    Mac.text(x+44,16,83,34,13,MUTED,1,status)
+    Mac.box(x+130,30,7,7,4,if phase == 6 { 0xff988c } else if phase == 0 { QUIET } else { MINT },0)
+    rule(0,65,Mac.width())
+}
+fn deck(x: i32, y: i32, w: i32, s: [i32]) -> i32 needs { Mac } {
+    let m = x+w/2
+    let phase = s[2]
+    let live = phase == 3
+    let demo = s[1] == 1
+    let short = s[0] == 1
+    let h = if short { 292 } else { 380 }
+    let top = if short { y+36 } else { y+45 }
+    let a = if live { num("e.active") } else { 0 }
+    let unsure = live && num("active.count")<2 && num("e.ambient.available")==1 && Mac.number("e.ambient.background",100)>Mac.number("e.ambient.adjusted",100) && get("active.0.identity")=="" && num("active.0.track_number")==0
+    let count = if num("e.room.available")==1 && live && a == 2 && num("active.count")<2 { "חפיפה משוערת" } else if unsure { "רקע אפשרי" } else if a == 2 { "2 קולות יחד" } else if a == 1 { "קול אחד" } else { "0 פעילים" }
+    Mac.box(x,y,w,h,22,0x111126,0x373659)
+    Mac.text(x+24,y+13,74,22,14,INK,7,fmt("e.audio_ms",4))
+    Mac.symbol(x+104,y+15,17,MUTED,"person.2")
+    Mac.text(x+129,y+12,115,24,13,MUTED,0,count)
+    let source = if phase == 0 { "מכין את המנוע" } else if phase == 2 { "מתחבר למקור השמע" } else if phase == 5 { "מסיים…" } else if live && demo { "דוגמה בזמן אמת" } else if live { "המיקרופון פעיל" } else if phase == 4 { "ההאזנה הסתיימה" } else { "המיקרופון כבוי" }
+    let ink = if live { LIME } else { MUTED }
+    Mac.symbol(x+w-41,y+14,17,ink,if live && demo { "play.fill" } else if live { "mic.fill" } else { "mic.slash" })
+    Mac.text(x+w-265,y+10,216,26,13,ink,2,source)
+    let lanes = if live && !unsure { num("active.count") } else { 0 }
+    let l = color(num("active.1.track_number"))
+    let r = color(num("active.0.track_number"))
+    if lanes == 2 {
+        voice(x+32,top,w/2-48,"active.1",l)
+        voice(m+16,top,w/2-48,"active.0",r)
+        Mac.box(m,top+8,1,68,0,EDGE,0)
+    } else if lanes == 1 {
+        voice(m-250,top,500,"active.0",r)
+    } else {
+        let greeting = if unsure { "רקע יציב" } else if phase == 0 { "מפעיל את המנוע…" } else if phase == 6 { "המנוע לא זמין" } else if phase == 4 { "השיחה הסתיימה" } else if phase == 2 || phase == 5 { source.clone() } else if live && a > 0 { "מזהה קול…" } else if live { "מקשיב…" } else { "מי מדבר עכשיו?" }
+        let hint = if unsure { "טרם זוהה דובר · ניתוח הקול ממשיך" } else if phase == 4 && num("tracks.count") > 0 { "פתחו את ההקלטה לבדיקה או שמרו את הקולות למטה." } else if phase == 4 { "לא נאספה דגימה ברורה. נסו לדבר לבד במשך כמה שניות." } else if phase == 2 { "אם תופיע בקשת גישה, אשרו אותה כדי להתחיל." } else if live { "דברו כמה שניות בקול רגיל" } else if phase == 6 { "אפשר לנסות להפעיל מחדש את מנוע הזיהוי." } else { "התחילו שיחה או נסו לזהות את הקולות בהקלטת הדוגמה." }
+        Mac.text(x+20,top,w-40,52,if short { 34 } else { 42 },INK,5,greeting)
+        mid(x+25,top+55,w-50,26,16,MUTED,hint)
+    }
+    let signal = if !live { 0 } else if lanes==2 { 3 } else if lanes==1 { 2 } else { 1 }
+    Mac.wave(x+1,top+91,w-2,h-94-(top-y)-91,signal,if lanes == 2 { l } else { MINT },if lanes > 0 { r } else { LIME })
+    let by = y+h-86
+    if phase == 1 || phase == 4 {
+        let delta = if phase == 4 { 67 } else { 0 }
+        Mac.button(3,m-6+delta,by,181,44,2,"הפעלת מיקרופון","mic.fill")
+        Mac.button(4,m-175+delta,by,157,44,1,"ניסוי עם דוגמה","play.fill")
+        if phase == 4 { Mac.button(40,m-243,by,123,44,5,"בדיקה","play.rectangle") }
+    }
+    if phase == 3 || phase == 2 { Mac.button(5,m-6,by,181,44,4,"עצירה","stop.fill") }
+    if phase == 3 { Mac.button(31,m-175,by,157,44,1,"סימון רגע","bookmark") }
+    if phase == 6 { Mac.button(17,m-74,by,148,44,2,"הפעלה מחדש","arrow.clockwise") }
+    let caption = if live { "ההקלטה נשמרת במחשב · האחוזים מציינים דמיון בין חתימות קוליות" } else { "כל הפעלה מוקלטת במחשב. לפני הפעלת המיקרופונים יש לקבל את הסכמת המשתתפים." }
+    mid(x+8,y+h-38,w-16,24,13,MUTED,caption)
+    y+h
+}
+fn person(x: i32, y: i32, w: i32, row: str, j: i32, saved: bool, live: bool) needs { Mac } {
+    let label = get("$row.label")
+    let name = if saved { label.clone() } else { track_name(row) }
+    let ready = num("$row.ready") == 1
+    let n = if saved { num("$row.n") } else { num("$row.number") }
+    let tint = if saved { MINT } else { color(n) }
+    let key = if saved { label.clone() } else { get("$row.key") }
+    let field = if saved { "identity" } else { "track" }
+    let lane = if key == get("active.0.$field") { "active.0" } else { "active.1" }
+    let linked = live && key != "" && key == get("$lane.$field")
+    let uncertain = linked && (num("$lane.check_turn")==1 || (label!="" && get("$lane.identity") != label))
+    let talking = linked && !uncertain
+    let detail = if saved && n == 1 { "דגימה אחת" } else if saved { "$n דגימות" } else if label != "" { "קול שמור" } else if num("$row.split") == 1 { "מופרד מחפיפה" } else { "דיבור נפרד" }
+    Mac.box(x+w-54,y+12,38,38,19,if talking { 0x323051 } else { 0x26273c },0)
+    Mac.symbol(x+w-45,y+21,20,if uncertain { color(3) } else { tint },if uncertain { "questionmark.circle" } else if talking { "waveform" } else { "person" })
+    let offset = if saved { 16 } else { 178 }
+    Mac.text(x+offset,y+8,w-offset-67,23,16,INK,6,name)
+    let sub = if uncertain { "שיוך בספק" } else if talking { "מדבר עכשיו · $detail" } else { detail.clone() }
+    small(x+offset,y+32,w-offset-67,sub)
+    if saved {
+        let anonymous = num("$row.anonymous")==1
+        let by = y+59
+        let right = x+w-16
+        Mac.button(500+j,right-99,by,99,30,5,if anonymous { "הוספת שם" } else { "שינוי שם" },"pencil")
+        if !anonymous { Mac.button(800+j,right-219,by,113,30,1,"הסרת שם בלבד","") }
+        Mac.button(600+j,x+16,by,130,30,6,"מחיקת דגימות","trash")
+    } else {
+        let bx = if label == "" { x+56 } else { x+16 }
+        if label == "" { pill(300+j,x+16,y+15,34,"","xmark") }
+        if ready {
+            if label == "" { Mac.button(100+j,bx,y+15,73,32,5,"שמירה","plus") }
+            else { pill(400+j,bx,y+15,73,"חיזוק","plus") }
+            if !live { pill(200+j,bx+79,y+15,34,"","headphones") }
+        }
+    }
+}
+fn people(x: i32, y: i32, w: i32, page: i32, saved: bool, live: bool) -> i32 needs { Mac } {
+    let path = if saved { "profiles" } else { "tracks" }
+    let n = num("$path.count")
+    let rows = if n-page*6 > 6 { 6 } else { n-page*6 }
+    let stride = if saved { 102 } else { 62 }
+    let h = if n == 0 { 176 } else { 63 + stride*rows + (if n>6 { 42 } else { 0 }) }
+    slab(x,y,w,h)
+    let title = if saved { "קולות שמורים" } else { "מעקב בשיחה" }
+    Mac.symbol(x+w-41,y+18,20,MUTED,if saved { "books.vertical" } else { "person.2" })
+    Mac.text(x+w-205,y+12,155,32,18,INK,6,title)
+    Mac.box(x+w-213,y+16,38,24,8,BASE,EDGE)
+    mid(x+w-213,y+16,38,24,13,INK,"$n")
+    if saved && (n > 0 || get("filter") != "") {
+        pill(16,x+16,y+12,106,if get("filter") == "" { "חיפוש" } else { "סינון פעיל" },"magnifyingglass")
+    }
+    if !saved { small(x+12,y+19,126,"כולל דגימות זמניות") }
+    rule(x+18,y+56,w-36)
+    if n == 0 {
+        Mac.symbol(x+w-63,y+98,30,QUIET,if saved { "books.vertical" } else { "waveform" })
+        let empty = if !saved { "כאן יופיעו הדוברים" } else if get("filter") != "" { "אין תוצאות לחיפוש" } else { "המאגר ריק" }
+        Mac.text(x+16,y+84,w-95,26,16,INK,6,empty)
+        let help = if !saved { "אחרי כמה שניות אפשר לשמור קול גם בלי שם." } else if get("filter") != "" { "לחצו על סינון פעיל כדי לשנות את החיפוש." } else { "קול שתשמרו יזוהה גם בשיחות הבאות." }
+        small(x+16,y+115,w-95,help)
+    }
+    let j: i32 = 0
+    while j < rows {
+        let ry = y+57+j*stride
+        if j > 0 { rule(x+18,ry,w-36) }
+        person(x,ry,w,"$path.${page*6+j}",j,saved,live)
+        j += 1
+    }
+    if n > 6 {
+        let first = page * 6 + 1
+        let last = page * 6 + rows
+        mid(x+50,y+h-42,w-100,30,13,MUTED,"$first–$last מתוך $n")
+        if page > 0 { pill(if saved { 14 } else { 12 },x+w-55,y+h-43,34,"","chevron.right") }
+        if last < n { pill(if saved { 15 } else { 13 },x+18,y+h-43,34,"","chevron.left") }
+    }
+    y+h
+}
+fn screen(s: [i32]) needs { Mac } {
+    Mac.begin()
+    let w = if Mac.width() > 1216 { 1152 } else { Mac.width()-64 }
+    let x = (Mac.width()-w)/2
+    if num("showMap")==1 { ways(x,w); return }
+    if num("review")==1 { replay_view(x,w); return }
+    let diag = s[0] == 1
+    header(x,w,s[2],diag)
+    let y = deck(x,87,w,s)+16
+    recording_bar(x,y,w,s[2])
+    y = optional_panel(x,y+48,w)-48
+    y += 48
+    let notice = get("note")
+    if notice != "" || s[1] == 1 {
+        Mac.box(x,y,w,44,10,0x202039,0x3a3b59)
+        let msg = if notice != "" { notice.clone() } else { "דוגמה מקומית · שני קולות רשומים ואורח. שינויים בדוגמה לא ישפיעו על המאגר שלך." }
+        Mac.text(x+150,y+5,w-168,34,14,INK,2,msg)
+        if s[1] == 1 && s[2] == 4 { pill(6,x+8,y+6,141,"חזרה למאגר שלי","arrow.uturn.right") }
+        y += 58
+    }
+    if diag { cloud(x,y,w); y+=276; y = diagnostics(x,y,w,s[3] == 1)+16 }
+    let half = (w-16)/2
+    let a = people(x+half+16,y,half,s[4],false,s[2] == 3)
+    let b = people(x,y,half,s[5],true,s[2] == 3)
+    let foot = if a > b { a+14 } else { b+14 }
+    Mac.text(x,foot,200,24,11,QUIET,7,"VOICELAB  /  LOVE")
+    small(x+200,foot+2,w-200,"עד שני קולות בו־זמנית · האחוזים מודדים דמיון בין חתימות קוליות")
+    Mac.end(foot+44)
+}
