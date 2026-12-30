@@ -1,15 +1,17 @@
 // Portable single-threaded FP32 tensor primitives for the Love Conv-TasNet separator.
 // Used on Linux and Windows targets; macOS keeps core/accelerate.c with Apple Accelerate.
 // Exact FP32 weights, activations, and caller-owned slab layout as accelerate.c.
-// Uses 4x4 register-blocked AVX2+FMA micro-kernel when compiled with -mavx2 -mfma,
-// with a clean ISO C11 4x4 fallback on all other architectures.
+// Uses a single-pass 3x4 AVX2+FMA micro-kernel when compiled with -mavx2 -mfma
+// (host-only default: VOICE_PORTABLE_ARCH=native), with a clean ISO C11 scalar
+// fallback on other architectures or when compiled with -DVL_PORTABLE_SCALAR=1
+// (portable build: VOICE_PORTABLE_ARCH=generic).
 // Strictly single-threaded (respects AGENTS.md shared-laptop CPU bounds).
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
 
-#if defined(__AVX2__) && defined(__FMA__)
+#if defined(__AVX2__) && defined(__FMA__) && !defined(VL_PORTABLE_SCALAR)
 #include <immintrin.h>
 static inline float hsum256_ps(__m256 v) {
     __m128 lo = _mm256_castps256_ps128(v);
@@ -27,7 +29,7 @@ typedef size_t N;
 // Note: in is always a multiple of 32 (32, 128, or 512) and out is a multiple of 128 (128, 512, 1024).
 static void product_nt(N t, N in, N out, const float *restrict a,
                        const float *restrict b, float *restrict c, float keep) {
-#if defined(__AVX2__) && defined(__FMA__)
+#if defined(__AVX2__) && defined(__FMA__) && !defined(VL_PORTABLE_SCALAR)
     if ((in & 7) == 0 && (out & 3) == 0) {
         // Single-pass 3x4 AVX2+FMA micro-kernel: 12 YMM accumulators + 4 scratch YMMs = 16 YMMs.
         // Reads each A row once per 4 B columns and each B column once per 3 A rows (3x less bandwidth).
@@ -130,7 +132,7 @@ static void product_nn_strided(N t, const float *restrict a, N lda,
     for (N j = 0; j < t; j++) {
         const float *aj = a + j * lda;
         float *cj = c + j * 32;
-#if defined(__AVX2__) && defined(__FMA__)
+#if defined(__AVX2__) && defined(__FMA__) && !defined(VL_PORTABLE_SCALAR)
         __m256 v0 = _mm256_setzero_ps();
         __m256 v1 = _mm256_setzero_ps();
         __m256 v2 = _mm256_setzero_ps();
@@ -184,7 +186,7 @@ static void norm(N t, float *restrict x, const float *restrict g, const float *r
         gain[i] = g[i] * inv;
         shift[i] = b[i] - mean * gain[i];
     }
-#if defined(__AVX2__) && defined(__FMA__)
+#if defined(__AVX2__) && defined(__FMA__) && !defined(VL_PORTABLE_SCALAR)
     for (N j = 0; j < t; j++) {
         float *p = x + 512 * j;
         for (int i = 0; i < 512; i += 8) {
@@ -207,7 +209,7 @@ static inline float activate_f32(float v, float alpha) {
 }
 
 static void prelu(N t, float *restrict x, const float *restrict b, float alpha) {
-#if defined(__AVX2__) && defined(__FMA__)
+#if defined(__AVX2__) && defined(__FMA__) && !defined(VL_PORTABLE_SCALAR)
     __m256 va = _mm256_set1_ps(alpha);
     __m256 vz = _mm256_setzero_ps();
     for (N j = 0; j < t; j++) {
@@ -265,7 +267,7 @@ void vl_temporal(N t, N d, const float *restrict w, N wn, float *restrict z, N z
     const float *w2 = w + 1024;
     const float *wb = w + 1536;
     float alpha = w[2048];
-#if defined(__AVX2__) && defined(__FMA__)
+#if defined(__AVX2__) && defined(__FMA__) && !defined(VL_PORTABLE_SCALAR)
     __m256 va = _mm256_set1_ps(alpha);
     __m256 vz = _mm256_setzero_ps();
     for (N j = 0; j < t; j++) {

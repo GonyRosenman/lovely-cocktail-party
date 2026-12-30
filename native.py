@@ -1,7 +1,8 @@
 """C ABI bindings for the Love core, using the generated voice.h."""
+import resource_guard
+resource_guard.enter()
 import ctypes as ct
 import numpy as np
-import resource_guard
 lib=ct.CDLL(str(resource_guard.voice_library()))
 u=ct.c_uint64
 i=ct.c_int32
