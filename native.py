@@ -118,3 +118,14 @@ local_reference=bind('local_reference',buf*3)
 local_update=bind('local_update',buf*2+[i,i,f])
 membership=bind('membership',buf*4)
 near_review=bind('near_review',buf+[f,f]+buf)
+
+# Promoted overlap review, joint duet pairs, Love-native gradient descent,
+# instant observability telemetry, and pure-Love Conv-TasNet kernel.
+duet_features=bind('duet_features',buf*7)
+duet_score=bind('duet_score',buf*2+[f,f]+buf*2)
+gd_logistic_step=bind('gd_logistic_step',buf*5+[f,f,f,f]+buf)
+gd_logistic_fit=bind('gd_logistic_fit',buf*5+[f,f,f,i,f]+buf)
+trace_record=bind('trace_record',buf*3)
+trace_record_batch=bind('trace_record_batch',buf*3)
+trace_summary=bind('trace_summary',buf*4)
+separator_love=bind('separator_love',buf*4)

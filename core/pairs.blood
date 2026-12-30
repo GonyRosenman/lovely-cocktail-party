@@ -1,0 +1,266 @@
+namespace voice
+
+// Promoted from experiments/VoiceLab-Pairs/core/pairs.blood with Love-native
+// calibrated joint pair scoring and explicit abstention.
+priv fn duet_inner(a: [f32], b: [f32]) -> f32 {
+    let p=0.0f32
+    let q=0.0f32
+    let r=0.0f32
+    let s=0.0f32
+    for k in 0..48 {
+        let i=k*4
+        p+=a[i]*b[i]
+        q+=a[i+1]*b[i+1]
+        r+=a[i+2]*b[i+2]
+        s+=a[i+3]*b[i+3]
+    }
+    (p+q)+(r+s)
+}
+priv fn duet_high(a: f32, b: f32) -> f32 { if a>b { a } else { b } }
+priv fn duet_low(a: f32, b: f32) -> f32 { if a<b { a } else { b } }
+priv fn duet_avg(d: [f32], i: u64) -> f32 { 0.5*(d[i]+d[i+1]) }
+priv fn duet_sigmoid(z: f32) -> f32 {
+    if z >= 0.0 { 1.0 / (1.0 + room_exp(0.0 - z)) } else {
+        let e = room_exp(z)
+        e / (1.0 + e)
+    }
+}
+priv fn duet_sim(db: [f32], x: [f32], mut v: [f32]) -> bool {
+    for i in 0..(db.len()/384) {
+        let t=i*384
+        let a=duet_inner(db[t..(t+192)],x[..192])
+        let b=duet_inner(db[(t+192)..(t+384)],x[192..384])
+        if !a.is_finite() || !b.is_finite() || a< -1.01 || b< -1.01 || a>1.01 || b>1.01 { return false }
+        v[i*2]=a
+        v[i*2+1]=b
+    }
+    true
+}
+
+// m = source count, duration/2500, room zero/two, 13 acoustic features,
+// 2 relative RMS levels, 7 segmentation stats, correlation, 4 energy ratios.
+// History is keyed by person and contains no reusable voice signature.
+@export("voice_duet_features")
+pub fn duet_features(db: [f32], a: [f32], b: [f32], tail: [f32], m: [f32], mut history: [f32], mut out: [f32]) -> i32 {
+    let n=db.len()/384
+    if n<2 || n>7 || db.len()!=384*n || a.len()!=384 || b.len()!=384 || tail.len()!=384 { return 0 }
+    if m.len()!=31 || history.len()!=28 || out.len()!=n*52 { return 0 }
+    for j in 0..31 { if !m[j].is_finite() { return 0 } }
+    if m[0]!=1.0 && m[0]!=2.0 { return 0 }
+    if m[2]<0.0 || m[3]<0.0 || m[2]+m[3]>1.001 { return 0 }
+    let dual=m[0]==2.0
+    let sim=[0.0f32;42]
+    if !duet_sim(db,a,mut sim[..14]) || !duet_sim(db,tail,mut sim[28..42]) { return 0 }
+    if dual && !duet_sim(db,b,mut sim[14..28]) { return 0 }
+    let both=m[3]
+    let zero=m[2]
+    for i in 0..n {
+        let lane=if dual && duet_avg(sim,14+2*i)>duet_avg(sim,2*i) { 1u64 } else { 0u64 }
+        let at=lane*14+2*i
+        let other=(1-lane)*14+2*i
+        let u=28+2*i
+        let l=duet_avg(sim,at)
+        let x=duet_avg(sim,other)
+        let r=duet_avg(sim,u)
+        let rival= -2.0f32
+        let second= -2.0f32
+        let partner= -2.0f32
+        let joint= -2.0f32
+        let cam= -2.0f32
+        let red= -2.0f32
+        let mix= -2.0f32
+        for j in 0..n {
+            if i==j { continue }
+            let j0=lane*14+2*j
+            let j1=(1-lane)*14+2*j
+            let v=duet_avg(sim,28+2*j)
+            let w=duet_avg(sim,j1)
+            rival=duet_high(rival,duet_avg(sim,j0))
+            partner=duet_high(partner,w)
+            second=duet_high(second,v)
+            joint=duet_high(joint,w+v)
+            cam=duet_high(cam,sim[j0])
+            red=duet_high(red,sim[j0+1])
+            mix=duet_high(mix,duet_avg(sim,j0)+v)
+        }
+        let lm=l-rival
+        let rm=r-second
+        let rel=if dual { m[17+lane] } else { 1.0 }
+        let power=if dual { m[29+lane] } else { 1.0 }
+        let fresh=duet_low(2.0,m[27+lane])
+        let h=i*4
+        let prev=history[h]
+        let old=history[h+1]
+        let sustain=history[h+2]
+        let prev_margin=history[h+3]
+        let z=52*i
+        out[z]=l
+        out[z+1]=r
+        out[z+2]=x
+        out[z+3]=lm
+        out[z+4]=rm
+        out[z+5]=r+l-mix
+        out[z+6]=rival
+        out[z+7]=partner
+        out[z+8]=joint
+        out[z+9]=second
+        out[z+10]=duet_low(sim[at],sim[at+1])
+        out[z+11]=duet_low(sim[u],sim[u+1])
+        out[z+12]=duet_low(sim[at]-cam,sim[at+1]-red)
+        out[z+13]=sim[at]-sim[at+1]
+        out[z+14]=sim[u]-sim[u+1]
+        out[z+15]=duet_low(r,l)
+        out[z+16]=rel
+        out[z+17]=power
+        out[z+18]=fresh
+        out[z+19]=m[1]
+        out[z+20]=both
+        out[z+21]=zero
+        out[z+22]=m[4]
+        out[z+23]=m[6]
+        out[z+24]=m[8]
+        out[z+25]=m[10]
+        out[z+26]=m[13]
+        out[z+27]=m[14]
+        out[z+28]=m[21]
+        out[z+29]=m[22]
+        out[z+30]=m[26]
+        out[z+31]=prev
+        out[z+32]=old
+        out[z+33]=sustain
+        out[z+34]=prev_margin
+        out[z+35]=l*both
+        out[z+36]=r*both
+        out[z+37]=rm*both
+        out[z+38]=lm*both
+        out[z+39]=power*l
+        out[z+40]=power*both
+        out[z+41]=rel*l
+        out[z+42]=rel*both
+        out[z+43]=fresh*l
+        out[z+44]=m[1]*l
+        out[z+45]=prev*both
+        out[z+46]=l*r
+        out[z+47]=r*sustain
+        out[z+48]=duet_high(0.0,rm)
+        out[z+49]=duet_high(0.0,lm)
+        out[z+50]=duet_high(0.0,r-0.2)
+        out[z+51]=lane.to_f32()
+        history[h]=r
+        history[h+1]=l
+        history[h+2]=duet_high(r,sustain*0.82)
+        history[h+3]=rm
+    }
+    1
+}
+
+// Joint distinct-lane calibrated pair scoring with explicit abstention.
+// feats: n * 52 output from voice_duet_features (2 <= n <= 7).
+// weights: 52 floats = [intercept, w0..w50] (fitted via voice_gd_logistic_fit).
+// thresholds: [strong_min, weak_min, both_min, zero_max].
+// out: 6 floats = [top_id, peer_id, strong_logit, weak_logit, strong_prob, weak_prob].
+// Returns: 2 (joint pair), 1 (single anchor), 0 (abstain), -1 (invalid input).
+@export("voice_duet_score")
+pub fn duet_score(feats: [f32], weights: [f32], room_zero: f32, room_both: f32, thresholds: [f32], mut out: [f32]) -> i32 {
+    if weights.len()!=52 || thresholds.len()!=4 || out.len()!=6 { return -1 }
+    if feats.len()%52!=0 { return -1 }
+    let n=feats.len()/52
+    if n<2 || n>7 { return -1 }
+    if !room_zero.is_finite() || !room_both.is_finite() || room_zero<0.0 || room_both<0.0 || room_zero+room_both>1.001 { return -1 }
+    for j in 0..52 { if !weights[j].is_finite() { return -1 } }
+    for j in 0..4 { if !thresholds[j].is_finite() { return -1 } }
+    for j in 0..6 { out[j]=0.0 }
+
+    let logits=[0.0f32;7]
+    let lanes=[0.0f32;7]
+    let top_id: u64 = 0
+    let top_val: f32 = -100000.0
+    for i in 0..n {
+        let base=i*52
+        let z=weights[0]
+        for k in 0..51 {
+            let fv=feats[base+k]
+            if !fv.is_finite() { return -1 }
+            z+=fv*weights[k+1]
+        }
+        if !z.is_finite() { return -1 }
+        logits[i]=z
+        lanes[i]=feats[base+51]
+        if z>top_val {
+            top_val=z
+            top_id=i
+        }
+    }
+
+    let peer_id: u64 = 0
+    let peer_found=false
+    let peer_val: f32 = -100000.0
+    for i in 0..n {
+        if i==top_id || lanes[i]==lanes[top_id] { continue }
+        if !peer_found || logits[i]>peer_val {
+            peer_found=true
+            peer_val=logits[i]
+            peer_id=i
+        }
+    }
+
+    out[0]=top_id.to_f32()
+    out[1]=if peer_found { peer_id.to_f32() } else { -1.0 }
+    out[2]=top_val
+    out[3]=if peer_found { peer_val } else { -100.0 }
+    out[4]=duet_sigmoid(top_val)
+    out[5]=if peer_found { duet_sigmoid(peer_val) } else { 0.0 }
+
+    if room_zero>thresholds[3] { return 0 }
+    if top_val<thresholds[0] || feats[top_id*52]<0.25 { return 0 }
+    if peer_found && peer_val>=thresholds[1] && room_both>=thresholds[2] && feats[peer_id*52]>=0.25 { return 2 }
+    1
+}
+
+test "features are permutation equivariant and reject corrupt input" {
+    let db=[0.0f32;768]
+    db[0]=1.0
+    db[384+1]=1.0
+    let m=[0.0f32;31]
+    m[0]=2.0
+    let h=[0.0f32;28]
+    let y=[0.0f32;104]
+    assert duet_features(db,db[..384],db[384..768],db[..384],m,mut h,mut y)==1
+    assert y[0]==0.5 && y[52]==0.5 && y[1]==0.5 && y[53]==0.0
+    assert y[51]==0.0 && y[103]==1.0
+    assert duet_features(db,db[384..768],db[..384],db[..384],m,mut h,mut y)==1
+    assert y[0]==0.5 && y[52]==0.5 && y[51]==1.0 && y[103]==0.0
+    m[3]=1.3
+    assert duet_features(db,db[..384],db[384..768],db[..384],m,mut h,mut y)==0
+}
+
+test "joint duet scoring enforces distinct lanes and explicit abstention" {
+    let feats=[0.0f32;156]
+    // Speaker 0 on lane 0 (strong), Speaker 1 on lane 0 (stronger rival on same lane), Speaker 2 on lane 1 (peer)
+    feats[0]=0.90; feats[51]=0.0
+    feats[52]=0.95; feats[103]=0.0
+    feats[104]=0.80; feats[155]=1.0
+    let w=[0.0f32;52]
+    w[0]= -1.0; w[1]=3.0
+    let thr=[1.0f32, 0.5, 0.4, 0.12]
+    let out=[0.0f32;6]
+    // Must pick Speaker 1 (lane 0) and Speaker 2 (lane 1), never Speaker 0 (same lane 0)
+    assert duet_score(feats,w,0.02,0.75,thr,mut out)==2
+    assert out[0]==1.0 && out[1]==2.0 && out[4]>0.8 && out[5]>0.7
+    // High silence must abstain (0)
+    assert duet_score(feats,w,0.30,0.40,thr,mut out)==0
+    // Low room_both falls back to single anchor (1)
+    assert duet_score(feats,w,0.02,0.10,thr,mut out)==1
+}
+
+test "strangers with low cosine cannot be promoted by room energy alone" {
+    let feats=[0.0f32;104]
+    // Both speakers have high room_both feature (idx 20) but tiny voice cosine (idx 0 = 0.08)
+    feats[0]=0.08; feats[20]=0.95; feats[51]=0.0
+    feats[52]=0.09; feats[72]=0.95; feats[103]=1.0
+    let w=[0.0f32;52]
+    w[0]=0.5; w[21]=3.0
+    let thr=[0.8f32, 0.4, 0.3, 0.15]
+    let out=[0.0f32;6]
+    assert duet_score(feats,w,0.01,0.95,thr,mut out)==0
+}

@@ -1,0 +1,312 @@
+{
+  "meeting": "ICSI-Bns001",
+  "clips": [
+    "fixed",
+    "overlap"
+  ],
+  "paced_ms": 250,
+  "runs": {
+    "love_14": {
+      "combined_160_windows": {
+        "frames": 160,
+        "count_ok": 117,
+        "overcount": 38,
+        "undercount": 5,
+        "quiet": 47,
+        "quiet_ok": 17,
+        "overlap": 22,
+        "overlap_ok": 17,
+        "speaker_frames": 135,
+        "correct_labels": 107,
+        "false_labels": 30,
+        "missed_labels": 28,
+        "exact": 100,
+        "out_of_scope": 0,
+        "both_labels": 8,
+        "enrolled": 135,
+        "known_overlap": 22,
+        "unknown_frames": 0,
+        "false_on_unknown": 0
+      },
+      "clips": {
+        "fixed": {
+          "score": {
+            "frames": 80,
+            "count_ok": 66,
+            "overcount": 14,
+            "undercount": 0,
+            "quiet": 24,
+            "quiet_ok": 11,
+            "overlap": 2,
+            "overlap_ok": 2,
+            "speaker_frames": 58,
+            "correct_labels": 51,
+            "false_labels": 11,
+            "missed_labels": 7,
+            "exact": 61,
+            "out_of_scope": 0,
+            "both_labels": 0,
+            "enrolled": 58,
+            "known_overlap": 2,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "p50_ms": 252.75,
+          "p95_ms": 1024.61,
+          "response_p95_ms": 7622.23,
+          "late": 45,
+          "deadline_misses": 70,
+          "rss_mib": 379.53,
+          "cpu_avg": 183.6,
+          "stage": {
+            "segment": 16.55,
+            "separate": 659.29,
+            "embed": 279.92,
+            "search": 0.12,
+            "total": 972.23
+          },
+          "love_telemetry": {
+            "available": true,
+            "hops": 80,
+            "routes": {
+              "solo": 62,
+              "overlap": 11,
+              "quiet": 2,
+              "pending": 5,
+              "turn": 0
+            },
+            "deadline_misses": 45,
+            "overlap_plan_triggers": 0,
+            "two_active_hops": 3,
+            "mean_ms": 326.358,
+            "p50_ms": 252.373,
+            "p95_ms": 1024.045,
+            "max_ms": 1300.945,
+            "mean_top1_pct": 60.82,
+            "mean_margin_pct": 38.52,
+            "flagged_hops": 5
+          }
+        },
+        "overlap": {
+          "score": {
+            "frames": 80,
+            "count_ok": 51,
+            "overcount": 24,
+            "undercount": 5,
+            "quiet": 23,
+            "quiet_ok": 6,
+            "overlap": 20,
+            "overlap_ok": 15,
+            "speaker_frames": 77,
+            "correct_labels": 56,
+            "false_labels": 19,
+            "missed_labels": 21,
+            "exact": 39,
+            "out_of_scope": 0,
+            "both_labels": 8,
+            "enrolled": 77,
+            "known_overlap": 20,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "p50_ms": 871.74,
+          "p95_ms": 1298.38,
+          "response_p95_ms": 35980.63,
+          "late": 55,
+          "deadline_misses": 77,
+          "rss_mib": 380.21,
+          "cpu_avg": 160.5,
+          "stage": {
+            "segment": 18.42,
+            "separate": 697.07,
+            "embed": 298.76,
+            "search": 0.11,
+            "total": 1006.67
+          },
+          "love_telemetry": {
+            "available": true,
+            "hops": 80,
+            "routes": {
+              "solo": 28,
+              "overlap": 48,
+              "quiet": 0,
+              "pending": 3,
+              "turn": 1
+            },
+            "deadline_misses": 55,
+            "overlap_plan_triggers": 0,
+            "two_active_hops": 23,
+            "mean_ms": 698.324,
+            "p50_ms": 851.601,
+            "p95_ms": 1297.739,
+            "max_ms": 1416.823,
+            "mean_top1_pct": 55.14,
+            "mean_margin_pct": 33.07,
+            "flagged_hops": 12
+          }
+        }
+      },
+      "guard": {
+        "return_code": 0,
+        "reason": "exit",
+        "cpu_avg": 171.2,
+        "cpu_peak": 314.02,
+        "rss_peak_mib": 395.91,
+        "threads_peak": 6,
+        "elapsed_s": 92.0785,
+        "left": []
+      }
+    },
+    "love_overlap": {
+      "combined_160_windows": {
+        "frames": 160,
+        "count_ok": 123,
+        "overcount": 34,
+        "undercount": 3,
+        "quiet": 47,
+        "quiet_ok": 20,
+        "overlap": 22,
+        "overlap_ok": 19,
+        "speaker_frames": 135,
+        "correct_labels": 119,
+        "false_labels": 22,
+        "missed_labels": 16,
+        "exact": 113,
+        "out_of_scope": 0,
+        "both_labels": 17,
+        "enrolled": 135,
+        "known_overlap": 22,
+        "unknown_frames": 0,
+        "false_on_unknown": 0
+      },
+      "clips": {
+        "fixed": {
+          "score": {
+            "frames": 80,
+            "count_ok": 67,
+            "overcount": 13,
+            "undercount": 0,
+            "quiet": 24,
+            "quiet_ok": 12,
+            "overlap": 2,
+            "overlap_ok": 2,
+            "speaker_frames": 58,
+            "correct_labels": 53,
+            "false_labels": 10,
+            "missed_labels": 5,
+            "exact": 63,
+            "out_of_scope": 0,
+            "both_labels": 1,
+            "enrolled": 58,
+            "known_overlap": 2,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "p50_ms": 201.28,
+          "p95_ms": 889.4,
+          "response_p95_ms": 3826.2,
+          "late": 16,
+          "deadline_misses": 70,
+          "rss_mib": 337.06,
+          "cpu_avg": 178.3,
+          "stage": {
+            "segment": 20.29,
+            "separate": 480.95,
+            "embed": 197.74,
+            "search": 0.17,
+            "total": 698.29
+          },
+          "love_telemetry": {
+            "available": true,
+            "hops": 80,
+            "routes": {
+              "solo": 62,
+              "overlap": 12,
+              "quiet": 2,
+              "pending": 4,
+              "turn": 0
+            },
+            "deadline_misses": 16,
+            "overlap_plan_triggers": 2,
+            "two_active_hops": 3,
+            "mean_ms": 259.083,
+            "p50_ms": 200.925,
+            "p95_ms": 889.096,
+            "max_ms": 994.574,
+            "mean_top1_pct": 61.21,
+            "mean_margin_pct": 38.61,
+            "flagged_hops": 6
+          }
+        },
+        "overlap": {
+          "score": {
+            "frames": 80,
+            "count_ok": 56,
+            "overcount": 21,
+            "undercount": 3,
+            "quiet": 23,
+            "quiet_ok": 8,
+            "overlap": 20,
+            "overlap_ok": 17,
+            "speaker_frames": 77,
+            "correct_labels": 66,
+            "false_labels": 12,
+            "missed_labels": 11,
+            "exact": 50,
+            "out_of_scope": 0,
+            "both_labels": 16,
+            "enrolled": 77,
+            "known_overlap": 20,
+            "unknown_frames": 0,
+            "false_on_unknown": 0
+          },
+          "p50_ms": 521.76,
+          "p95_ms": 989.02,
+          "response_p95_ms": 23911.85,
+          "late": 49,
+          "deadline_misses": 78,
+          "rss_mib": 339.03,
+          "cpu_avg": 161.4,
+          "stage": {
+            "segment": 19.95,
+            "separate": 610.27,
+            "embed": 251.15,
+            "search": 0.16,
+            "total": 886.04
+          },
+          "love_telemetry": {
+            "available": true,
+            "hops": 80,
+            "routes": {
+              "solo": 28,
+              "overlap": 50,
+              "quiet": 0,
+              "pending": 1,
+              "turn": 1
+            },
+            "deadline_misses": 49,
+            "overlap_plan_triggers": 7,
+            "two_active_hops": 24,
+            "mean_ms": 549.343,
+            "p50_ms": 496.895,
+            "p95_ms": 988.708,
+            "max_ms": 1116.853,
+            "mean_top1_pct": 55.35,
+            "mean_margin_pct": 32.65,
+            "flagged_hops": 17
+          }
+        }
+      },
+      "guard": {
+        "return_code": 0,
+        "reason": "exit",
+        "cpu_avg": 167.9,
+        "cpu_peak": 304.72,
+        "rss_peak_mib": 354.77,
+        "threads_peak": 6,
+        "elapsed_s": 67.8856,
+        "left": []
+      }
+    }
+  }
+}

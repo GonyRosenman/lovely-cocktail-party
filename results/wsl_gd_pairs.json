@@ -1,0 +1,67 @@
+{
+  "train_meetings": [
+    "ICSI-Bed003 (overlap)",
+    "ICSI-Bro004 (overlap)"
+  ],
+  "held_out_test": "ICSI-Bns001 (fixed + overlap, 160 windows)",
+  "love_gd_fit": {
+    "fit_ms": 5.197,
+    "epochs": 123,
+    "initial_loss": 0.69315,
+    "final_loss": 0.25816,
+    "final_grad_norm": 0.0001,
+    "n_train_rows": 380,
+    "n_pos": 90
+  },
+  "selected_thresholds_from_train_only": [
+    0.6,
+    0.0,
+    0.25,
+    0.15
+  ],
+  "held_out_love_overlap_baseline": {
+    "frames": 160,
+    "count_ok": 123,
+    "overcount": 34,
+    "undercount": 3,
+    "quiet": 47,
+    "quiet_ok": 20,
+    "overlap": 22,
+    "overlap_ok": 19,
+    "speaker_frames": 135,
+    "correct_labels": 119,
+    "false_labels": 22,
+    "missed_labels": 16,
+    "exact": 113,
+    "out_of_scope": 0,
+    "both_labels": 17,
+    "enrolled": 135,
+    "known_overlap": 22,
+    "unknown_frames": 0,
+    "false_on_unknown": 0
+  },
+  "held_out_love_overlap_plus_gd_duet": {
+    "frames": 160,
+    "count_ok": 123,
+    "overcount": 34,
+    "undercount": 3,
+    "quiet": 47,
+    "quiet_ok": 20,
+    "overlap": 22,
+    "overlap_ok": 19,
+    "speaker_frames": 135,
+    "correct_labels": 120,
+    "false_labels": 23,
+    "missed_labels": 15,
+    "exact": 114,
+    "out_of_scope": 0,
+    "both_labels": 18,
+    "enrolled": 135,
+    "known_overlap": 22,
+    "unknown_frames": 0,
+    "false_on_unknown": 0
+  },
+  "gd_pair_promotions_on_bns001": 2,
+  "counterfactual_unrelated_gallery_false_promotions": 0,
+  "counterfactual_unrelated_gallery_false_labels": 0
+}

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovely Cocktail Party · Windows/WSL2 Live Studio</title>
+<style>
+  :root {
+    --bg: #0b101b; --panel: #121a2b; --panel2: #18233a; --border: #253453;
+    --text: #e8eefc; --muted: #93a4c7; --accent: #5eead4; --blue: #60a5fa;
+    --purple: #c084fc; --amber: #fbbf24; --rose: #fb7185; --green: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 24px; border-bottom: 1px solid var(--border); background: #0e1524;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); box-shadow: 0 0 12px rgba(94,234,212,.2); }
+  .dot.live { background: var(--green); box-shadow: 0 0 14px rgba(52,211,153,.8); }
+  h1 { margin: 0; font-size: 18px; letter-spacing: .2px; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  select, button, label.chk {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px; font-size: 13px; cursor: pointer;
+  }
+  button.primary { background: linear-gradient(135deg, #0d9488, #2563eb); border: none; font-weight: 600; }
+  button.danger { background: #3b1824; border-color: #7f1d1d; color: #fecdd3; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; padding: 20px 24px; max-width: 1440px; margin: 0 auto; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .hero { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #1e293b; color: var(--text); }
+  .pill.single { background: #064e3b; color: #a7f3d0; }
+  .pill.overlap { background: #4c1d95; color: #e9d5ff; }
+  .pill.quiet { background: #1e293b; color: #94a3b8; }
+  .pill.pending { background: #78350f; color: #fde68a; }
+  .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .lane { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .lane.named { border-color: var(--accent); }
+  .lane .name { font-size: 20px; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .bar-wrap { height: 8px; background: #0b101b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .bar { height: 100%; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .15s; }
+  .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; }
+  .timeline { display: flex; gap: 4px; align-items: flex-end; height: 48px; margin-top: 12px; padding: 8px; background: #0b101b; border-radius: 10px; overflow: hidden; }
+  .hop { flex: 1; min-width: 6px; border-radius: 3px; transition: height .1s; }
+  .hop.single { background: var(--green); }
+  .hop.overlap { background: var(--purple); }
+  .hop.quiet { background: #334155; }
+  .hop.pending { background: var(--amber); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kv { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .kv .k { font-size: 11px; color: var(--muted); }
+  .kv .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .log { max-height: 220px; overflow: auto; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #0b101b; border-radius: 10px; padding: 10px; line-height: 1.5; color: #cbd5e1; margin-top: 12px; }
+  .pair-banner { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(192,132,252,.12); border: 1px solid rgba(192,132,252,.4); font-size: 13px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div id="dot" class="dot"></div>
+    <div>
+      <h1>Lovely Cocktail Party · Windows/WSL2 Live Studio</h1>
+      <div class="sub">Love Core (<code>libvoice.so</code> · 3×4 AVX2+FMA · <code>tas.f32</code>) · Local Loopback · Zero Mic Opened</div>
+    </div>
+  </div>
+  <div class="controls">
+    <select id="clip"></select>
+    <label class="chk"><input type="checkbox" id="reviewOverlap" checked> Love Overlap Review</label>
+    <label class="chk"><input type="checkbox" id="useDuetGd"> Love GD Pairs (opt-in)</label>
+    <label class="chk"><input type="checkbox" id="paced"> Real-time 250ms pace</label>
+    <button id="startBtn" class="primary">Start Replay</button>
+    <button id="stopBtn" class="danger" disabled>Stop</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Live Speaker Recognition <span id="routePill" class="pill quiet">idle</span></h2>
+    <div class="hero">
+      <div class="stat"><div class="k">Active Voices</div><div id="activeVal" class="v">0</div></div>
+      <div class="stat"><div class="k">Audio Time</div><div id="audioVal" class="v">0.00 s</div></div>
+      <div class="stat"><div class="k">Hop Latency</div><div id="latVal" class="v">—</div></div>
+      <div class="stat"><div class="k">Ambient BG</div><div id="bgVal" class="v">—</div></div>
+    </div>
+    <div id="lanes" class="lanes">
+      <div class="lane"><div class="name" style="color:var(--muted)">Ready for local replay</div><div class="meta">Choose an approved clip above and press Start Replay.</div></div>
+    </div>
+    <div id="pairBanner" class="pair-banner"></div>
+    <h2 style="margin-top:16px">250 ms Hop Timeline <span id="hopCount" class="sub">0 hops</span></h2>
+    <div id="timeline" class="timeline"></div>
+  </section>
+
+  <section class="card">
+    <h2><span>Love Observability Ring (<code>core/telemetry.blood</code>)</span> <span id="rssVal" class="sub">—</span></h2>
+    <div class="grid2">
+      <div class="kv"><div class="k">p50 / p95 Latency</div><div id="p5095" class="v">—</div></div>
+      <div class="kv"><div class="k">Max / Over 250ms</div><div id="maxMiss" class="v">—</div></div>
+      <div class="kv"><div class="k">Routes (S / O / Q / P)</div><div id="routesVal" class="v">—</div></div>
+      <div class="kv"><div class="k">2-Active / Plan / Flags</div><div id="ovStats" class="v">—</div></div>
+      <div class="kv"><div class="k">Mean Top-1 Sim</div><div id="top1Val" class="v">—</div></div>
+      <div class="kv"><div class="k">Mean Margin</div><div id="marginVal" class="v">—</div></div>
+    </div>
+    <h2 style="margin-top:16px">Live Decision Log</h2>
+    <div id="log" class="log"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const timeline = [];
+let es = null;
+
+async function loadClips() {
+  const res = await fetch('/api/clips');
+  const data = await res.json();
+  const sel = $('clip');
+  sel.innerHTML = '';
+  for (const c of data.clips) {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.label;
+    sel.appendChild(opt);
+  }
+}
+
+function renderEvent(msg) {
+  if (msg.type === 'state') {
+    const live = msg.running;
+    $('dot').className = 'dot' + (live ? ' live' : '');
+    $('startBtn').disabled = live;
+    $('stopBtn').disabled = !live;
+    if (msg.love_telemetry) renderTelemetry(msg.love_telemetry, msg.rss_mib);
+    return;
+  }
+  if (msg.type !== 'hop') return;
+  const e = msg.event;
+  $('activeVal').textContent = e.active;
+  $('audioVal').textContent = (e.audio_ms / 1000).toFixed(2) + ' s';
+  $('latVal').textContent = e.runtime_ms.toFixed(1) + ' ms';
+  $('bgVal').textContent = e.ambient && e.ambient.available ? (e.ambient.background * 100).toFixed(1) + '%' : 'n/a';
+  const pill = $('routePill');
+  pill.textContent = e.route;
+  pill.className = 'pill ' + e.route;
+
+  const lanesEl = $('lanes');
+  if (!e.lanes || e.lanes.length === 0) {
+    lanesEl.innerHTML = `<div class="lane"><div class="name" style="color:var(--muted)">No active speech (${e.route})</div><div class="meta">rms_db=${e.rms_db}</div></div>`;
+  } else {
+    lanesEl.innerHTML = e.lanes.map((l, idx) => {
+      const top = (l.nearest && l.nearest[0]) || null;
+      const pct = top ? Math.max(0, Math.min(100, top.similarity_pct)) : 0;
+      const name = l.identity || (top ? `Unconfirmed (${top.id}?)` : 'Unknown voice');
+      const namedCls = l.identity ? ' named' : '';
+      return `<div class="lane${namedCls}">
+        <div class="name"><span>${name}</span><span class="pill">${l.reason}</span></div>
+        <div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div>
+        <div class="meta">
+          <span>Lane ${idx + 1}</span>
+          <span>Top1: ${top ? top.similarity_pct.toFixed(1) + '%' : '—'}</span>
+          <span>Margin: ${l.margin != null ? (l.margin * 100).toFixed(1) + '%' : '—'}</span>
+          <span>Agree: ${l.agree ? 'CAM+Red' : 'split'}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const pb = $('pairBanner');
+  if (e.pair_hypothesis && e.pair_hypothesis.length === 2) {
+    pb.style.display = 'block';
+    pb.textContent = `Joint Pair Hypothesis: ${e.pair_hypothesis[0].id} (${e.pair_hypothesis[0].similarity_pct}%) + ${e.pair_hypothesis[1].id} (${e.pair_hypothesis[1].similarity_pct}%)`;
+  } else {
+    pb.style.display = 'none';
+  }
+
+  timeline.push({ route: e.route, active: e.active });
+  if (timeline.length > 60) timeline.shift();
+  $('hopCount').textContent = `${e.seq} hops`;
+  $('timeline').innerHTML = timeline.map(h => {
+    const ht = h.active >= 2 ? 42 : h.active === 1 ? 26 : 10;
+    return `<div class="hop ${h.route}" style="height:${ht}px" title="${h.route} (${h.active})"></div>`;
+  }).join('');
+
+  if (msg.love_telemetry) renderTelemetry(msg.love_telemetry, msg.rss_mib);
+  const names = (e.lanes || []).filter(l => l.identity).map(l => l.identity).join(' + ') || '—';
+  const line = `[#${String(e.seq).padStart(2,'0')} ${(e.audio_ms/1000).toFixed(2)}s] ${e.route.padEnd(7)} active=${e.active} names=[${names}] ${e.runtime_ms.toFixed(1)}ms`;
+  const log = $('log');
+  log.textContent = line + '\n' + log.textContent.split('\n').slice(0, 60).join('\n');
+}
+
+function renderTelemetry(t, rss) {
+  if (!t || !t.available) return;
+  $('p5095').textContent = `${t.p50_ms.toFixed(1)} / ${t.p95_ms.toFixed(1)} ms`;
+  $('maxMiss').textContent = `${t.max_ms.toFixed(1)} ms / ${t.deadline_misses}`;
+  $('routesVal').textContent = `${t.routes.solo} / ${t.routes.overlap} / ${t.routes.quiet} / ${t.routes.pending}`;
+  $('ovStats').textContent = `${t.two_active_hops} / ${t.overlap_plan_triggers} / ${t.flagged_hops}`;
+  $('top1Val').textContent = `${t.mean_top1_pct.toFixed(1)}%`;
+  $('marginVal').textContent = `${t.mean_margin_pct.toFixed(1)}%`;
+  if (rss != null) $('rssVal').textContent = `RSS ${rss.toFixed(1)} MiB`;
+}
+
+function connectSSE() {
+  if (es) es.close();
+  es = new EventSource('/api/events');
+  es.onmessage = ev => renderEvent(JSON.parse(ev.data));
+}
+
+$('startBtn').onclick = async () => {
+  timeline.length = 0;
+  $('log').textContent = '';
+  await fetch('/api/start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      clip: $('clip').value,
+      review_overlap: $('reviewOverlap').checked,
+      use_duet_gd: $('useDuetGd').checked,
+      paced: $('paced').checked,
+    }),
+  });
+};
+$('stopBtn').onclick = async () => { await fetch('/api/stop', { method: 'POST' }); };
+
+loadClips().then(connectSSE);
+</script>
+</body>
+</html>

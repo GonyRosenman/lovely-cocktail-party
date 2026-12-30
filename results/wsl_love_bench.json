@@ -1,0 +1,107 @@
+{
+  "environment": {
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.11.14",
+    "voice_library": "libvoice.so",
+    "voice_library_bytes": 288896,
+    "voice_library_kib": 282.1,
+    "threads_env": {
+      "BLOOD_JOBS": "1",
+      "BLOOD_THREADS": "1",
+      "BLOOD_JOBSERVER_SLOTS": "1",
+      "RAYON_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "note_rust_comparison": "No Rust implementation was compiled or benchmarked here; do not infer any general speed advantage over Rust from these Love vs NumPy/C measurements."
+  },
+  "overlap_runtime_check": {
+    "overlap_energy_demo_a_b": [
+      1.9935,
+      2.0,
+      0.6841,
+      0.3159
+    ],
+    "overlap_plan_onset_triggered": true
+  },
+  "benchmarks": {
+    "rank": {
+      "workload": "voice_rank: 400 queries against 50-speaker gallery (384-d dual cosine)",
+      "a_label": "NumPy",
+      "b_label": "Love (libvoice.so)",
+      "parity_index_mismatches": 0,
+      "parity_max_score_diff": 3e-08,
+      "a_median_ms": 7.3613,
+      "a_p95_ms": 9.6697,
+      "b_median_ms": 7.8828,
+      "b_p95_ms": 12.3658,
+      "speedup_b_over_a": 0.934,
+      "repeats": 15
+    },
+    "ambience": {
+      "workload": "voice_ambience: 48 real 250ms hops from demo/session.flac",
+      "a_label": "NumPy",
+      "b_label": "Love (libvoice.so)",
+      "parity_max_abs_diff": 1e-07,
+      "final_background_prob": 0.92114,
+      "final_adjusted_speech": 0.43912,
+      "a_median_ms": 5.0232,
+      "a_p95_ms": 8.7461,
+      "b_median_ms": 0.8249,
+      "b_p95_ms": 1.3974,
+      "speedup_b_over_a": 6.089,
+      "repeats": 19
+    },
+    "duet_and_gd": {
+      "workload": "voice_gd_logistic_fit: 320 samples x 51 features, up to 120 epochs",
+      "a_label": "NumPy",
+      "b_label": "Love (libvoice.so)",
+      "love_initial_loss": 0.69315,
+      "love_final_loss": 0.24904,
+      "numpy_final_loss": 0.24908,
+      "love_train_accuracy": 0.9781,
+      "numpy_train_accuracy": 0.9781,
+      "duet_score_verified_pair": [
+        3,
+        0
+      ],
+      "a_median_ms": 6.4609,
+      "a_p95_ms": 9.0411,
+      "b_median_ms": 2.6695,
+      "b_p95_ms": 2.9709,
+      "speedup_b_over_a": 2.42,
+      "repeats": 15
+    },
+    "telemetry": {
+      "workload": "voice_trace_record_batch (600 hops into 512-hop ring) + voice_trace_summary",
+      "a_label": "Python+NumPy",
+      "b_label": "Love (libvoice.so)",
+      "ring_bytes": 16384,
+      "p50_ms": 154.482,
+      "p95_ms": 260.978,
+      "deadline_misses_in_ring": 55,
+      "single_hop_ffi_note": "600 separate Python ctypes calls took 7.16 ms (~11.9 us/call); batch crossing eliminates per-hop FFI overhead.",
+      "a_median_ms": 0.4158,
+      "a_p95_ms": 0.5862,
+      "b_median_ms": 0.1051,
+      "b_p95_ms": 0.1819,
+      "speedup_b_over_a": 3.956,
+      "repeats": 19
+    },
+    "conv_tasnet_separator": {
+      "workload": "Full 24-block Conv-TasNet FP32 (5,001,265 weights, 250ms = 4,000 samples from demo/mix.flac)",
+      "a_label": "Portable C (-O3 gcc tensor_portable.c)",
+      "b_label": "Pure Love (-O3 libllvm separator_love.blood)",
+      "relative_l2_diff": 4.7e-07,
+      "max_abs_diff": 0.0,
+      "note": "Exact single-threaded FP32 parity check; C vs Pure Love on identical weights and slab.",
+      "a_median_ms": 60.9629,
+      "a_p95_ms": 68.6473,
+      "b_median_ms": 1093.2733,
+      "b_p95_ms": 1172.5626,
+      "speedup_b_over_a": 0.056,
+      "repeats": 5
+    }
+  },
+  "process_rss_mib_end": 44.39
+}

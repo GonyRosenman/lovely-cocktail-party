@@ -1,0 +1,157 @@
+{
+  "fixture": "demo/mix.flac and demo/session.flac (public LibriSpeech excerpts, 16 kHz mono)",
+  "separator_parity_and_speed": [
+    {
+      "samples": 4000,
+      "window_ms": 250,
+      "relative_l2_pct": 0.00128,
+      "onnx_median_ms": 56.29,
+      "love_median_ms": 58.74,
+      "speedup_love_over_onnx": 0.958
+    },
+    {
+      "samples": 16000,
+      "window_ms": 1000,
+      "relative_l2_pct": 0.00234,
+      "onnx_median_ms": 196.87,
+      "love_median_ms": 241.59,
+      "speedup_love_over_onnx": 0.815
+    },
+    {
+      "samples": 24000,
+      "window_ms": 1500,
+      "relative_l2_pct": 0.00432,
+      "onnx_median_ms": 300.2,
+      "love_median_ms": 355.95,
+      "speedup_love_over_onnx": 0.843
+    },
+    {
+      "samples": 40000,
+      "window_ms": 2500,
+      "relative_l2_pct": 0.00545,
+      "onnx_median_ms": 699.46,
+      "love_median_ms": 628.73,
+      "speedup_love_over_onnx": 1.112
+    }
+  ],
+  "session_replay_modes": [
+    {
+      "mode": "onnx_14",
+      "conference": true,
+      "review_overlap": false,
+      "separator": "onnx_tas",
+      "hops_processed": 48,
+      "pcm_continuity_ok": true,
+      "total_wall_s": 8.263,
+      "solo_a_exact_hops": 8,
+      "stranger_false_name_hops": 0,
+      "solo_b_exact_hops": 3,
+      "mix_both_names_hops": 6,
+      "mix_any_name_hops": 7,
+      "first_both_names_audio_ms": 10000,
+      "separate_calls": 7,
+      "separate_median_ms": 397.16,
+      "separate_max_ms": 604.5,
+      "love_telemetry": {
+        "available": true,
+        "hops": 48,
+        "routes": {
+          "solo": 25,
+          "overlap": 7,
+          "quiet": 11,
+          "pending": 5,
+          "turn": 0
+        },
+        "deadline_misses": 7,
+        "overlap_plan_triggers": 0,
+        "two_active_hops": 8,
+        "mean_ms": 172.081,
+        "p50_ms": 123.938,
+        "p95_ms": 582.877,
+        "max_ms": 883.686,
+        "mean_top1_pct": 48.76,
+        "mean_margin_pct": 43.86,
+        "flagged_hops": 1
+      }
+    },
+    {
+      "mode": "love_14",
+      "conference": true,
+      "review_overlap": false,
+      "separator": "love_avx2_tas_f32",
+      "hops_processed": 48,
+      "pcm_continuity_ok": true,
+      "total_wall_s": 8.147,
+      "solo_a_exact_hops": 8,
+      "stranger_false_name_hops": 0,
+      "solo_b_exact_hops": 3,
+      "mix_both_names_hops": 6,
+      "mix_any_name_hops": 7,
+      "first_both_names_audio_ms": 10000,
+      "separate_calls": 7,
+      "separate_median_ms": 413.98,
+      "separate_max_ms": 652.32,
+      "love_telemetry": {
+        "available": true,
+        "hops": 48,
+        "routes": {
+          "solo": 25,
+          "overlap": 7,
+          "quiet": 11,
+          "pending": 5,
+          "turn": 0
+        },
+        "deadline_misses": 7,
+        "overlap_plan_triggers": 0,
+        "two_active_hops": 8,
+        "mean_ms": 169.67,
+        "p50_ms": 110.239,
+        "p95_ms": 600.597,
+        "max_ms": 925.36,
+        "mean_top1_pct": 48.76,
+        "mean_margin_pct": 43.86,
+        "flagged_hops": 1
+      }
+    },
+    {
+      "mode": "love_overlap",
+      "conference": true,
+      "review_overlap": true,
+      "separator": "love_avx2_tas_f32",
+      "hops_processed": 48,
+      "pcm_continuity_ok": true,
+      "total_wall_s": 9.468,
+      "solo_a_exact_hops": 7,
+      "stranger_false_name_hops": 0,
+      "solo_b_exact_hops": 3,
+      "mix_both_names_hops": 6,
+      "mix_any_name_hops": 6,
+      "first_both_names_audio_ms": 10000,
+      "separate_calls": 8,
+      "separate_median_ms": 451.04,
+      "separate_max_ms": 574.34,
+      "love_telemetry": {
+        "available": true,
+        "hops": 48,
+        "routes": {
+          "solo": 25,
+          "overlap": 7,
+          "quiet": 11,
+          "pending": 5,
+          "turn": 0
+        },
+        "deadline_misses": 10,
+        "overlap_plan_triggers": 1,
+        "two_active_hops": 8,
+        "mean_ms": 197.198,
+        "p50_ms": 138.691,
+        "p95_ms": 731.499,
+        "max_ms": 849.577,
+        "mean_top1_pct": 47.23,
+        "mean_margin_pct": 42.74,
+        "flagged_hops": 2
+      }
+    }
+  ],
+  "process_rss_mib_end": 359.91
+}

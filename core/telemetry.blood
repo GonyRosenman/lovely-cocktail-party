@@ -1,0 +1,145 @@
+namespace voice
+
+// Love-native instant observability ring buffer and summary engine.
+// Each hop record occupies 8 floats (32 bytes):
+//   [0] seq, [1] route (1..5), [2] active_count, [3] latency_ms,
+//   [4] top1_similarity_pct, [5] margin_pct, [6] overlap_plan (0..2), [7] flags (0=ok, >0=abstain/veto/gap).
+// meta: 4 floats = [write_idx, count, capacity, deadline_ms].
+// Zero heap allocations; caller owns ring, meta, scratch, and summary slabs.
+
+@export("voice_trace_record")
+pub fn trace_record(rec: [f32], mut ring: [f32], mut meta: [f32]) -> i32 {
+    if rec.len() != 8 || meta.len() != 4 { return 0 }
+    let cap = meta[2].to_u64()
+    if cap == 0 || cap > 4096 || ring.len() != cap * 8 { return 0 }
+    for j in 0..8 { if !rec[j].is_finite() { return 0 } }
+    if rec[3] < 0.0 || !meta[3].is_finite() || meta[3] <= 0.0 { return 0 }
+    let idx = meta[0].to_u64() % cap
+    let base = idx * 8
+    for j in 0..8 { ring[base + j] = rec[j] }
+    meta[0] = ((idx + 1) % cap).to_f32()
+    let prev = meta[1].to_u64()
+    let next = if prev < cap { prev + 1 } else { cap }
+    meta[1] = next.to_f32()
+    1
+}
+
+// Batch-record N hops (N * 8 floats) in a single FFI crossing for replay/audit loops.
+@export("voice_trace_record_batch")
+pub fn trace_record_batch(recs: [f32], mut ring: [f32], mut meta: [f32]) -> i32 {
+    if recs.len() % 8 != 0 || meta.len() != 4 { return 0 }
+    let cap = meta[2].to_u64()
+    if cap == 0 || cap > 4096 || ring.len() != cap * 8 || !meta[3].is_finite() || meta[3] <= 0.0 { return 0 }
+    let n = recs.len() / 8
+    for i in 0..recs.len() { if !recs[i].is_finite() { return 0 } }
+    for i in 0..n { if recs[i * 8 + 3] < 0.0 { return 0 } }
+    let idx = meta[0].to_u64() % cap
+    let count = meta[1].to_u64()
+    for i in 0..n {
+        let src = i * 8
+        let dst = idx * 8
+        for j in 0..8 { ring[dst + j] = recs[src + j] }
+        idx = (idx + 1) % cap
+        if count < cap { count += 1 }
+    }
+    meta[0] = idx.to_f32()
+    meta[1] = count.to_f32()
+    1
+}
+
+// Compute live observability summary directly in compiled Love.
+// scratch must have length >= count (used for exact in-place quantile sorting).
+// out (16 floats):
+//   0:count, 1:solo, 2:overlap, 3:quiet, 4:pending, 5:turn,
+//   6:deadline_misses, 7:overlap_plan_triggers, 8:two_active_hops,
+//   9:mean_ms, 10:p50_ms, 11:p95_ms, 12:max_ms,
+//   13:mean_top1_pct, 14:mean_margin_pct, 15:flagged_hops
+@export("voice_trace_summary")
+pub fn trace_summary(ring: [f32], meta: [f32], mut scratch: [f32], mut out: [f32]) -> i32 {
+    if meta.len() != 4 || out.len() != 16 { return 0 }
+    let cap = meta[2].to_u64()
+    let count = meta[1].to_u64()
+    if cap == 0 || cap > 4096 || ring.len() != cap * 8 || count > cap || scratch.len() < count { return 0 }
+    for j in 0..16 { out[j] = 0.0 }
+    if count == 0 { return 1 }
+
+    let deadline = meta[3]
+    let sum_ms: f32 = 0.0
+    let max_ms: f32 = 0.0
+    let sum_top1: f32 = 0.0
+    let sum_margin: f32 = 0.0
+    let active_hops: f32 = 0.0
+
+    for i in 0..count {
+        let base = i * 8
+        let route = ring[base + 1].to_i32()
+        let active = ring[base + 2]
+        let ms = ring[base + 3]
+        let top1 = ring[base + 4]
+        let margin = ring[base + 5]
+        let plan = ring[base + 6]
+        let flags = ring[base + 7]
+        if !ms.is_finite() { return 0 }
+        if route >= 1 && route <= 5 { out[route.to_u64()] += 1.0 }
+        if ms > deadline { out[6] += 1.0 }
+        if plan > 0.5 { out[7] += 1.0 }
+        if active >= 1.5 { out[8] += 1.0 }
+        if flags > 0.5 { out[15] += 1.0 }
+        sum_ms += ms
+        if ms > max_ms { max_ms = ms }
+        if active > 0.5 {
+            sum_top1 += top1
+            sum_margin += margin
+            active_hops += 1.0
+        }
+        scratch[i] = ms
+    }
+
+    // In-place insertion sort on scratch[0..count] (fast & zero-allocation for bounded rings).
+    for i in 1..count {
+        let key = scratch[i]
+        let j = i
+        while j > 0 && scratch[j - 1] > key {
+            scratch[j] = scratch[j - 1]
+            j -= 1
+        }
+        scratch[j] = key
+    }
+
+    let i50 = (count - 1) / 2
+    let i95 = ((count - 1) * 95) / 100
+    out[0] = count.to_f32()
+    out[9] = sum_ms / count.to_f32()
+    out[10] = scratch[i50]
+    out[11] = scratch[i95]
+    out[12] = max_ms
+    out[13] = if active_hops > 0.0 { sum_top1 / active_hops } else { 0.0 }
+    out[14] = if active_hops > 0.0 { sum_margin / active_hops } else { 0.0 }
+    1
+}
+
+test "telemetry ring wraps cleanly and computes exact quantiles and deadline misses" {
+    let ring = [0.0f32; 32] // capacity 4
+    let meta = [0.0f32, 0.0, 4.0, 250.0]
+    let scratch = [0.0f32; 4]
+    let out = [0.0f32; 16]
+    // Write 5 hops into capacity-4 ring so hop 1 (999 ms) is overwritten.
+    let h1 = [1.0f32, 1.0, 1.0, 999.0, 50.0, 10.0, 0.0, 0.0]
+    let h2 = [2.0f32, 2.0, 2.0, 180.0, 62.0, 18.0, 1.0, 0.0]
+    let h3 = [3.0f32, 2.0, 2.0, 265.0, 66.0, 22.0, 2.0, 1.0]
+    let h4 = [4.0f32, 1.0, 1.0, 110.0, 70.0, 20.0, 0.0, 0.0]
+    let h5 = [5.0f32, 3.0, 0.0,  40.0,  0.0,  0.0, 0.0, 0.0]
+    assert trace_record(h1, mut ring, mut meta) == 1
+    assert trace_record(h2, mut ring, mut meta) == 1
+    assert trace_record(h3, mut ring, mut meta) == 1
+    assert trace_record(h4, mut ring, mut meta) == 1
+    assert trace_record(h5, mut ring, mut meta) == 1
+    assert trace_summary(ring, meta, mut scratch, mut out) == 1
+    assert out[0] == 4.0
+    assert out[1] == 1.0 && out[2] == 2.0 && out[3] == 1.0
+    assert out[6] == 1.0 // only h3 (265 ms) exceeds 250 ms; h1 was evicted
+    assert out[7] == 2.0 // h2 and h3 had overlap_plan > 0
+    assert out[8] == 2.0 // h2 and h3 had 2 active speakers
+    assert out[12] == 265.0
+    assert out[15] == 1.0 // h3 flagged
+}

@@ -10,13 +10,35 @@ def wav(x):
     return b.getvalue()
 
 class Room:
-    def __init__(self,path):
+    def __init__(self,path,*,review_overlap=False,use_duet_gd=False):
         self.main=Profiles(path)
         self.demo=None
         self.conference=None;self.use_conference=False;self.current=None
         self.engine=Pipeline(self.main,consensus=True,fast=True)
         self.running=False
         self.source='mic'
+        self._trace_ring=np.zeros(512*8,'f')
+        self._trace_meta=np.array([0.0,0.0,512.0,250.0],'f')
+        self._trace_scratch=np.zeros(512,'f')
+        self._trace_out=np.zeros(16,'f')
+        self._trace_rec=np.zeros(8,'f')
+        self.overlap_review=None
+        if review_overlap:
+            from overlap_runtime import OverlapReview
+            self.overlap_review=OverlapReview()
+            self.engine.share_encoder=True
+        self.duet_gd=None
+        self._duet_hist=np.zeros(28,'f')
+        if use_duet_gd:
+            import json
+            p=ROOT/'models'/'duet_gd.json'
+            if p.is_file():
+                cfg=json.loads(p.read_text())
+                t=cfg['thresholds']
+                self.duet_gd=(
+                    np.array(cfg['weights'],'f'),
+                    np.array([t['strong_min'],t['weak_min'],t['both_min'],t['zero_max']],'f'),
+                )
         self.clear()
         self.lease=None;self.meter=None
 
@@ -25,6 +47,9 @@ class Room:
 
     def clear(self):
         self.engine.reset()
+        if getattr(self,'overlap_review',None):self.overlap_review.reset()
+        self._trace_meta[0]=0.0;self._trace_meta[1]=0.0
+        self._duet_hist.fill(0)
         if self.conference:self.conference.model.reset()
         if self.current:self.current.previous={}
         self.tracks={}
@@ -202,6 +227,26 @@ class Room:
             e['raw_active']=2;e['active']=1
             for j in order:lanes[j]['display']=j==keep
 
+    def telemetry(self):
+        if not love.trace_summary(self._trace_ring,self._trace_meta,self._trace_scratch,self._trace_out):
+            return dict(available=False)
+        o=self._trace_out
+        return dict(
+            available=True,
+            hops=int(o[0]),
+            routes=dict(solo=int(o[1]),overlap=int(o[2]),quiet=int(o[3]),pending=int(o[4]),turn=int(o[5])),
+            deadline_misses=int(o[6]),
+            overlap_plan_triggers=int(o[7]),
+            two_active_hops=int(o[8]),
+            mean_ms=round(float(o[9]),3),
+            p50_ms=round(float(o[10]),3),
+            p95_ms=round(float(o[11]),3),
+            max_ms=round(float(o[12]),3),
+            mean_top1_pct=round(float(o[13]),2),
+            mean_margin_pct=round(float(o[14]),2),
+            flagged_hops=int(o[15]),
+        )
+
     def feed(self,data):
         if not self.running:return {'type':'ignored'}
         if len(data) not in [16008,32008,48008,64008]:raise ValueError('גודל מקטע שגוי')
@@ -214,6 +259,12 @@ class Room:
         if self.use_conference and self.conference:
             aux_job=self.engine.pool.submit(self.conference.features,x,bool(header[1]))
         self.engine.prefetch_recent=bool(aux_job and 2<=len(self.book.labels)<=7 and self.engine.consensus)
+        review=self.overlap_review
+        use_review=review is not None and self.engine.prefetch_recent and not changed and not header[1] and len(x)==4000
+        if use_review:
+            review.prepare(aux_job,self.conference.weights)
+        elif review:review.reset()
+        self.engine.overlap_review=review if use_review else None
         e=self.engine.step(x,gap=bool(header[1]))
         e['seq']=int(header[0]);e['gap']=bool(header[1])
         e['peak']=round(float(np.abs(x).max()),5)
@@ -250,15 +301,71 @@ class Room:
                     e['recent_error']=type(err).__name__
                     if self.current:self.current.previous={}
             elif self.current:self.current.previous={}
+        if use_review:
+            if f is not None and 'recent_error' not in e:
+                review.apply(e)
+            elif review.decision:
+                e['offer']=0
+                for lane in e['lanes']:
+                    lane.update(identity=None,reason='expired')
+                if review.decision==1:
+                    e.update(lanes=[],route='pending',active=0,lane_rms=[])
+            if review.decision==1 and not e['lanes']:
+                self.engine.evidence.fill(0)
+                if self.current:self.current.previous={}
         self.assign(e)
         if self.use_conference and f is not None:
             try:self.conference.apply(e,f,elapsed)
             except Exception:e['room']=dict(available=False)
+        if self.duet_gd is not None and self.engine.last and len(self.engine.last[1])==2 and 2<=len(self.book.labels)<=7:
+            try:
+                xs,qs=self.engine.last
+                n_spk=len(self.book.labels)
+                m=np.zeros(31,'f')
+                m[0]=2.0;m[1]=float(e['window_ms'])/2500.0
+                rm=e.get('room',{})
+                z=float(rm.get('zero',1.0-e['activity']['tail_speech']))
+                b=float(rm.get('overlap',max(e['activity']['overlap'],e['activity']['tail_overlap'])))
+                m[2]=min(1.0,max(0.0,z));m[3]=min(1.0-m[2],max(0.0,b))
+                lrms=e.get('lane_rms') or []
+                if len(lrms)==2 and max(lrms)>1e-8:
+                    hi=max(lrms);m[17]=float(lrms[0])/hi;m[18]=float(lrms[1])/hi
+                else:m[17]=m[18]=1.0
+                for idx,k in enumerate(love.STATS):m[19+idx]=float(e['activity'][k])
+                m[26]=float(e.get('correlation',0.0))
+                fresh=e.get('overlap_review',{}).get('fresh')
+                if fresh and len(fresh)==4:m[27:31]=[float(v) for v in fresh]
+                else:m[27:31]=[1.0,1.0,0.5,0.5]
+                tail_q=qs[0]
+                if e.get('recent_embedding_f32'):
+                    tail_q=np.frombuffer(base64.b64decode(e['recent_embedding_f32']),'<f4').copy()
+                feats=np.zeros(n_spk*52,'f');out=np.zeros(6,'f')
+                if love.duet_features(self.book.db,qs[0],qs[1],tail_q,m,self._duet_hist,feats)==1:
+                    w_raw,thr=self.duet_gd
+                    if love.duet_score(feats,w_raw,m[2],m[3],thr,out)==2:
+                        pair=[self.book.labels[int(out[0])],self.book.labels[int(out[1])]]
+                        existing={l['identity'] for l in e['lanes'] if l['identity'] is not None}
+                        if existing<=set(pair) and len(existing)<2:
+                            lane0=int(feats[int(out[0])*52+51])
+                            ordered=[pair[0],pair[1]] if lane0==0 else [pair[1],pair[0]]
+                            for j,lane in enumerate(e['lanes']):
+                                if lane['identity']!=ordered[j]:
+                                    lane.update(identity=ordered[j],reason='duet_gd',display=True)
+                            e['active']=max(e['active'],2);e['duet_gd_pair']=pair
+            except Exception:pass
+        elif self.duet_gd is not None:self._duet_hist.fill(0)
         if getattr(self,'diagnostics',False):self.project(e);love.pair_guess(e)
         if self.meter:
             try:e['resources']=self.meter.sample()
             except Exception:self.meter=None
         e['runtime_ms']=millis(start)
+        route_code=love.ROUTES.index(e['route']) if e['route'] in love.ROUTES else 0
+        top1=max((l['nearest'][0]['similarity_pct'] for l in e['lanes'] if l.get('nearest')),default=0.0)
+        margin=max(((l.get('margin') or 0.0)*100.0 for l in e['lanes']),default=0.0)
+        plan=float(e.get('overlap_review',{}).get('plan',0))
+        flag=1.0 if (e.get('gap') or any(l.get('reason') in ('freshness_veto','expired','duplicate','weak_tail') for l in e['lanes'])) else 0.0
+        self._trace_rec[:]=(float(e['seq']),float(route_code),float(e.get('active',0)),float(e['runtime_ms']),float(top1),float(margin),plan,flag)
+        love.trace_record(self._trace_rec,self._trace_ring,self._trace_meta)
         return {**self.state('event',include_profiles=changed),'event':e}
 
     @staticmethod
@@ -318,7 +425,9 @@ class Room:
             self.engine.release()
             self.conference=None
             self.release_lease()
-            return self.state('stopped')
+            return dict(self.state('stopped'),love_telemetry=self.telemetry())
+        if op=='telemetry':
+            return dict(type='telemetry',love_telemetry=self.telemetry())
         if op=='clear':
             self.running=False
             self.source='mic'

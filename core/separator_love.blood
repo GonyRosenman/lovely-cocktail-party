@@ -1,0 +1,296 @@
+namespace voice
+
+// Pure-Love FP32 Conv-TasNet DSP kernel (zero C / Accelerate / ONNX calls).
+// Shares the exact 5,001,265-float weight layout and caller-owned slab work[]
+// with core/separator.blood so controlled Love-vs-C-vs-NumPy benchmarks and
+// numerical parity checks run on identical inputs.
+
+priv fn love_gemm_nt(t: u64, in_dim: u64, out_dim: u64, a: [f32], a_off: u64, b: [f32], b_off: u64, mut c: [f32], c_off: u64, keep: f32) {
+    for j in 0..t {
+        let aj = a_off + j * in_dim
+        let cj = c_off + j * out_dim
+        for o in 0..out_dim {
+            let bo = b_off + o * in_dim
+            let s0: f32 = 0.0
+            let s1: f32 = 0.0
+            let s2: f32 = 0.0
+            let s3: f32 = 0.0
+            let groups = in_dim / 4
+            for g in 0..groups {
+                let k = g * 4
+                s0 += a[aj + k] * b[bo + k]
+                s1 += a[aj + k + 1] * b[bo + k + 1]
+                s2 += a[aj + k + 2] * b[bo + k + 2]
+                s3 += a[aj + k + 3] * b[bo + k + 3]
+            }
+            let sum = (s0 + s1) + (s2 + s3)
+            if keep == 0.0 { c[cj + o] = sum } else { c[cj + o] = keep * c[cj + o] + sum }
+        }
+    }
+}
+
+priv fn love_bias(t: u64, width: u64, mut x: [f32], x_off: u64, b: [f32], b_off: u64) {
+    for j in 0..t {
+        let xj = x_off + j * width
+        for k in 0..width { x[xj + k] += b[b_off + k] }
+    }
+}
+
+priv fn love_norm512(t: u64, mut x: [f32], x_off: u64, w: [f32], g_off: u64, b_off: u64) {
+    let total = t * 512
+    let sum: f64 = 0.0
+    let sq: f64 = 0.0
+    for i in 0..total {
+        let v = x[x_off + i].to_f64()
+        sum += v
+        sq += v * v
+    }
+    let inv_n = 1.0 / total.to_f64()
+    let mean_d = sum * inv_n
+    let var_d = sq * inv_n - mean_d * mean_d
+    let var_f: f32 = if var_d > 0.0 { var_d.to_f32() } else { 0.0 }
+    let inv: f32 = 1.0 / (var_f + 0.00000001).sqrt()
+    let mean = mean_d.to_f32()
+    let gain = [0.0f32; 512]
+    let shift = [0.0f32; 512]
+    for i in 0..512 {
+        gain[i] = w[g_off + i] * inv
+        shift[i] = w[b_off + i] - mean * gain[i]
+    }
+    for j in 0..t {
+        let p = x_off + j * 512
+        for i in 0..512 { x[p + i] = x[p + i] * gain[i] + shift[i] }
+    }
+}
+
+priv fn love_prelu512(t: u64, mut x: [f32], x_off: u64, w: [f32], b_off: u64, alpha: f32) {
+    for j in 0..t {
+        let p = x_off + j * 512
+        for i in 0..512 {
+            let v = x[p + i] + w[b_off + i]
+            x[p + i] = if v < 0.0 { v * alpha } else { v }
+        }
+    }
+}
+
+@export("voice_separator_love")
+pub fn separator_love(x: [f32], weights: [f32], mut work: [f32], mut y: [f32]) -> i32 {
+    if x.len() < 4000 || x.len() > 160000 || y.len() != x.len() * 2 { return 0 }
+    let t = x.len() / 16 - 1
+    if work.len() < t * 1792 || weights.len() != 5001265 { return 0 }
+
+    let r_off = 512 * t
+    let skip_off = 640 * t
+    let a_off = 768 * t
+    let b_off = 1280 * t
+
+    // Analysis: frame x into [t, 32] at b_off (work[1280*t..])
+    for j in 0..t {
+        let dst = b_off + j * 32
+        let src = j * 16
+        for k in 0..32 { work[dst + k] = x[src + k] }
+    }
+    // z[0..512*t] = frames * w_enc^T
+    for j in 0..t {
+        let fj = b_off + j * 32
+        let zj = j * 512
+        for o in 0..512 {
+            let bo = o * 32
+            let s0: f32 = 0.0
+            let s1: f32 = 0.0
+            let s2: f32 = 0.0
+            let s3: f32 = 0.0
+            for g in 0..8 {
+                let k = g * 4
+                s0 += work[fj + k] * weights[bo + k]
+                s1 += work[fj + k + 1] * weights[bo + k + 1]
+                s2 += work[fj + k + 2] * weights[bo + k + 2]
+                s3 += work[fj + k + 3] * weights[bo + k + 3]
+            }
+            work[zj + o] = (s0 + s1) + (s2 + s3)
+        }
+    }
+    let at: u64 = 16384
+    for i in 0..(t * 512) { work[a_off + i] = work[i] }
+    love_norm512(t, mut work, a_off, weights, at, at + 512)
+    at += 1024
+    // r = a * w_bottleneck^T + bias
+    for j in 0..t {
+        let aj = a_off + j * 512
+        let rj = r_off + j * 128
+        for o in 0..128 {
+            let bo = at + o * 512
+            let s0: f32 = 0.0
+            let s1: f32 = 0.0
+            let s2: f32 = 0.0
+            let s3: f32 = 0.0
+            for g in 0..128 {
+                let k = g * 4
+                s0 += work[aj + k] * weights[bo + k]
+                s1 += work[aj + k + 1] * weights[bo + k + 1]
+                s2 += work[aj + k + 2] * weights[bo + k + 2]
+                s3 += work[aj + k + 3] * weights[bo + k + 3]
+            }
+            work[rj + o] = ((s0 + s1) + (s2 + s3)) + weights[at + 65536 + o]
+        }
+    }
+    at += 65536 + 128
+    for i in 0..(t * 128) { work[skip_off + i] = 0.0 }
+
+    // 24 TCN blocks (3 repeats x 8 dilations)
+    for layer in 0..24 {
+        // Project r[t,128] -> a[t,512]
+        for j in 0..t {
+            let rj = r_off + j * 128
+            let aj = a_off + j * 512
+            for o in 0..512 {
+                let bo = at + o * 128
+                let s0: f32 = 0.0
+                let s1: f32 = 0.0
+                let s2: f32 = 0.0
+                let s3: f32 = 0.0
+                for g in 0..32 {
+                    let k = g * 4
+                    s0 += work[rj + k] * weights[bo + k]
+                    s1 += work[rj + k + 1] * weights[bo + k + 1]
+                    s2 += work[rj + k + 2] * weights[bo + k + 2]
+                    s3 += work[rj + k + 3] * weights[bo + k + 3]
+                }
+                work[aj + o] = (s0 + s1) + (s2 + s3)
+            }
+        }
+        at += 65536
+        love_prelu512(t, mut work, a_off, weights, at, weights[at + 512])
+        at += 513
+        love_norm512(t, mut work, a_off, weights, at, at + 512)
+        at += 1024
+
+        // Temporal depthwise 3-tap dilated conv a -> b
+        let d = dilation(layer)
+        let alpha = weights[at + 2048]
+        for j in 0..t {
+            let has_l = j >= d
+            let has_r = j + d < t
+            let lp = if has_l { a_off + (j - d) * 512 } else { 0u64 }
+            let pp = a_off + j * 512
+            let rp = if has_r { a_off + (j + d) * 512 } else { 0u64 }
+            let qp = b_off + j * 512
+            for k in 0..512 {
+                let lv = if has_l { work[lp + k] } else { 0.0 }
+                let rv = if has_r { work[rp + k] } else { 0.0 }
+                let v = lv * weights[at + k] + work[pp + k] * weights[at + 512 + k] + rv * weights[at + 1024 + k] + weights[at + 1536 + k]
+                work[qp + k] = if v < 0.0 { v * alpha } else { v }
+            }
+        }
+        love_norm512(t, mut work, b_off, weights, at + 2049, at + 2561)
+        at += 1536 + 512 + 1 + 1024
+
+        // Accumulate into skip
+        for j in 0..t {
+            let bj = b_off + j * 512
+            let sj = skip_off + j * 128
+            for o in 0..128 {
+                let wo = at + o * 512
+                let s0: f32 = 0.0
+                let s1: f32 = 0.0
+                let s2: f32 = 0.0
+                let s3: f32 = 0.0
+                for g in 0..128 {
+                    let k = g * 4
+                    s0 += work[bj + k] * weights[wo + k]
+                    s1 += work[bj + k + 1] * weights[wo + k + 1]
+                    s2 += work[bj + k + 2] * weights[wo + k + 2]
+                    s3 += work[bj + k + 3] * weights[wo + k + 3]
+                }
+                work[sj + o] += ((s0 + s1) + (s2 + s3)) + weights[at + 65536 + o]
+            }
+        }
+        at += 65536 + 128
+
+        if layer < 23 {
+            // Accumulate into residual r
+            for j in 0..t {
+                let bj = b_off + j * 512
+                let rj = r_off + j * 128
+                for o in 0..128 {
+                    let wo = at + o * 512
+                    let s0: f32 = 0.0
+                    let s1: f32 = 0.0
+                    let s2: f32 = 0.0
+                    let s3: f32 = 0.0
+                    for g in 0..128 {
+                        let k = g * 4
+                        s0 += work[bj + k] * weights[wo + k]
+                        s1 += work[bj + k + 1] * weights[wo + k + 1]
+                        s2 += work[bj + k + 2] * weights[wo + k + 2]
+                        s3 += work[bj + k + 3] * weights[wo + k + 3]
+                    }
+                    work[rj + o] += ((s0 + s1) + (s2 + s3)) + weights[at + 65536 + o]
+                }
+            }
+            at += 65536 + 128
+        }
+    }
+
+    if at + 1 + 131072 + 1024 + 16384 != weights.len() { return 0 }
+
+    // Synthesis
+    let s_alpha = weights[at]
+    for i in 0..(t * 128) {
+        if work[skip_off + i] < 0.0 { work[skip_off + i] *= s_alpha }
+    }
+    at += 1
+    // a[t, 1024] = skip[t, 128] * w_mask^T
+    for j in 0..t {
+        let sj = skip_off + j * 128
+        let aj = a_off + j * 1024
+        for o in 0..1024 {
+            let wo = at + o * 128
+            let s0: f32 = 0.0
+            let s1: f32 = 0.0
+            let s2: f32 = 0.0
+            let s3: f32 = 0.0
+            for g in 0..32 {
+                let k = g * 4
+                s0 += work[sj + k] * weights[wo + k]
+                s1 += work[sj + k + 1] * weights[wo + k + 1]
+                s2 += work[sj + k + 2] * weights[wo + k + 2]
+                s3 += work[sj + k + 3] * weights[wo + k + 3]
+            }
+            work[aj + o] = (s0 + s1) + (s2 + s3)
+        }
+    }
+    at += 131072
+    let half = y.len() / 2
+    let dec_off = at + 1024
+    for lane in 0..2 {
+        let y_base = lane * half
+        for i in 0..half { y[y_base + i] = 0.0 }
+        let b_lane = at + lane * 512
+        for j in 0..t {
+            let v_off = a_off + j * 1024 + lane * 512
+            let z_off = j * 512
+            for k in 0..512 {
+                let m = work[v_off + k] + weights[b_lane + k]
+                work[v_off + k] = (if m > 0.0 { m } else { 0.0 }) * work[z_off + k]
+            }
+            let dst = y_base + j * 16
+            for k in 0..512 {
+                let av = work[v_off + k]
+                if av != 0.0 {
+                    let dk = dec_off + k * 32
+                    for o in 0..32 { y[dst + o] += av * weights[dk + o] }
+                }
+            }
+        }
+    }
+    1
+}
+
+test "pure Love separator rejects invalid lengths and short slabs" {
+    let x = [0.0f32; 4]
+    let w = [0.0f32; 4]
+    let a = [0.0f32; 4]
+    let y = [0.0f32; 8]
+    assert separator_love(x, w, mut a, mut y) == 0
+}

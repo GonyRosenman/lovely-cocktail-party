@@ -58,6 +58,7 @@ class Profiles:
 
 class Pipeline:
     def __init__(self,profiles,consensus=False,fast=False):
+        self.overlap_review=None
         self.fast=fast
         self.sensitivity=50
         self.consensus=consensus
@@ -69,6 +70,8 @@ class Pipeline:
     def prepare(self):
         if self.pool is None:
             self.cam,self.red=Encoder('cam'),Encoder('red')
+            if getattr(self,'share_encoder',False) and _workers(0)==1:
+                self.shortred=self.red
             self.seg=Graph('pyannote')
             self.sep=Separator()
             self.pool=ThreadPoolExecutor(max_workers=_workers(0))
@@ -108,6 +111,11 @@ class Pipeline:
         if ms<250:raise ValueError('need >=250 ms')
         if ms>10000:raise ValueError('use streaming for long recordings')
         status,stats=love.route(x,self.seg(x))
+        review=self.overlap_review if streaming and self.fast else None
+        if review and review.select(status,ms):
+            x=x[-12000:]
+            ms=len(x)//16
+            status=2
         seg_ms=millis(start)
         event=dict(window_ms=ms,profiles=len(self.book.labels),route=love.ROUTES[status],
                    activity={k:round(float(v),5) for k,v in zip(love.STATS,stats)},lanes=[])
@@ -141,6 +149,7 @@ class Pipeline:
             stage['embed']=millis(tick)
             tick=time.perf_counter()
             hits=[love.rank(self.book.db,q,ms,status==2) for q in qs]
+            if review:review.observe(hits,xs)
             promoted=[]
             if streaming and self.consensus:
                 flags,self.evidence=love.streak(hits,self.evidence,len(self.book.labels))

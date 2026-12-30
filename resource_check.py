@@ -6,15 +6,15 @@ from pathlib import Path
 from live_room import Room,read,np,love
 from meetings import summarize
 import psutil
-def replay(folder,clips,limit,pace,engine,cache,out):
+def replay(folder,clips,limit,pace,engine,cache,out,review_overlap=False):
     proc=psutil.Process()
     def cpu():
         x=proc.cpu_times()
         return x.user+x.system
     def rss():return round(proc.memory_info().rss/1048576,2)
     progress=love.bind('progress',[love.i]*4)
-    r=Room(':memory:')
-    data={'initial_rss_mib':rss(),'engine':engine,'clips':{}}
+    r=Room(':memory:',review_overlap=review_overlap)
+    data={'initial_rss_mib':rss(),'engine':engine,'review_overlap':review_overlap,'clips':{}}
     meta=json.loads((folder/'case.json').read_text())
     cache=cache/folder.name
     cache.mkdir(parents=True,exist_ok=True)
@@ -63,6 +63,7 @@ def replay(folder,clips,limit,pace,engine,cache,out):
             deadline_misses=sum(x>250 for x in response),
             p50=round(float(np.median(runtime)),2),p95=round(float(np.percentile(runtime,95)),2),
             response_p95=round(float(np.percentile(response,95)),2),late=sum(x>250 for x in runtime),
+            love_telemetry=r.telemetry(),
             stage={k:round(float(np.median([v[k] for v in backend if v['separate']])),2) for k in backend[0]} if any(v['separate'] for v in backend)else {})
         assert processed==n*4000
         data['clips'][clip]=report
@@ -78,4 +79,5 @@ if __name__=='__main__':
     p.add_argument('--limit',type=int,default=80)
     p.add_argument('--pace',action='store_true')
     p.add_argument('--engine',choices=['working-tree','reference'],default='working-tree')
+    p.add_argument('--review-overlap',action='store_true')
     replay(**vars(p.parse_args()))
